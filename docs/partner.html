@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="了解 HanDocs 算力伙伴联测的设备要求、受邀安装、配对、两页试单和模拟记账规则。">
+ <meta name="referrer" content="no-referrer">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+ <title>提供算力 · HanDocs</title>
+ <link rel="icon" href="./brand.svg">
+ <link rel="stylesheet" href="./base.css">
+ <link rel="stylesheet" href="./partner.css">
+ <script defer src="./shell.js"></script>
+ <script defer src="./partner.js"></script>
+</head>
+<body>
+<header class="site-head" data-page="partner"></header>
+<main>
+ <section class="wrap intro" aria-labelledby="partner-title">
+  <div>
+   <p class="kicker">算力伙伴　/　邀请内测</p>
+   <h1 class="display" id="partner-title">让空闲电脑<br>参与<span>文档解析。</span></h1>
+   <p class="deck">在网页上激活账号、确认设备。接单端在你的电脑上运行 MinerU，识别页面并回传结果。你可以随时暂停接单。</p>
+   <div class="actions">
+    <a class="cta" href="#steps">查看接入流程 <span aria-hidden="true">↓</span></a>
+    <a class="jump" href="#billing">怎么算分成 <span aria-hidden="true">↘</span></a>
+   </div>
+   <p class="minor">本次只用公开模拟样本，不接收客户文件，不涉及真实付款。</p>
+  </div>
+  <div class="equipment">
+   <div class="choice-bar" role="group" aria-label="选择设备系统">
+    <button type="button" data-os="windows" aria-pressed="true" aria-controls="windows-panel">Windows</button>
+    <button type="button" data-os="mac" aria-pressed="false" aria-controls="mac-panel">Mac</button>
+    <button type="button" data-os="linux" aria-pressed="false" aria-controls="linux-panel">Linux 服务器</button>
+   </div>
+   <div aria-live="polite">
+    <article id="windows-panel" data-panel="windows">
+     <div class="system">
+      <h2>Windows x64</h2><span>两页试单通过</span>
+     </div>
+     <dl>
+      <div><dt>算力</dt><dd>CPU 即可，无需独立显卡。以两页自检和平台校准为准。</dd></div>
+      <div><dt>磁盘</dt><dd>建议系统盘留出 6 GB，另备解压空间。</dd></div>
+      <div><dt>网络</dt><dd>保持在线和唤醒。首次配对时，浏览器和接单端使用同一网络出口。</dd></div>
+     </dl>
+     <a href="./guide.html#windows" class="jump">核对系统组件 <span aria-hidden="true">→</span></a>
+    </article>
+    <article id="mac-panel" data-panel="mac" hidden>
+     <div class="system">
+      <h2>Apple 芯片 Mac</h2><span>本机已验证</span>
+     </div>
+     <dl>
+      <div><dt>算力</dt><dd>已在本机用 CPU 完成识别与回传。第二台实体 Mac 待验证。</dd></div>
+      <div><dt>环境</dt><dd>使用原生终端和 Python 3.11 或 3.12，首次需准备依赖和模型。</dd></div>
+      <div><dt>接入</dt><dd>先联系运营预约受控内网联测。当前使用专用脚本，暂无通用安装包。</dd></div>
+     </dl>
+     <a href="#steps" class="jump">了解 Mac 自检 <span aria-hidden="true">↓</span></a>
+    </article>
+    <article id="linux-panel" data-panel="linux" hidden>
+     <div class="system">
+      <h2>Linux 服务器</h2><span class="pending">独立服务器待测</span>
+     </div>
+     <dl>
+      <div><dt>实测</dt><dd>已验证同机 ARM64 虚拟机的 CPU 识别和回传。</dd></div>
+      <div><dt>范围</dt><dd>独立服务器、x86_64 Linux 和 GPU 加速均待验证。</dd></div>
+      <div><dt>接入</dt><dd>由管理员与运营约定受控网络和测试时段。暂不提供一键安装包。</dd></div>
+     </dl>
+     <a href="#steps" class="jump">查看联测准备 <span aria-hidden="true">↓</span></a>
+    </article>
+   </div>
+  </div>
+ </section>
+ <section class="wrap stage" id="steps" aria-label="联测流程">
+  <p class="kicker">联测流程</p>
+  <div data-steps="windows">
+   <h2 class="subhead">Windows 第一次接单</h2>
+   <p class="deck">先拿到安装包，再请邀请人发激活链接。无需自行安装 Python、MinerU 或 Tailscale。</p>
+   <ol>
+    <li><h3>获取专用离线包</h3><p>向邀请人索取约 627 MB 的 ZIP 和单独提供的 SHA-256 校验值。核对一致后完整解压。</p></li>
+    <li><h3>登录并自检</h3><p>在默认浏览器打开邀请，15 分钟内激活。以普通用户双击 <code>HanDocs-Start.cmd</code>，等待两页自检通过。</p></li>
+    <li><h3>核对并绑定</h3><p>在新打开的网页确认站点和账号，核对两端六位数字。全部一致后，在 10 分钟内确认绑定。</p></li>
+    <li><h3>校准后接试单</h3><p>保持接单端运行。运营确认两页校准通过后，安排两页定向试单，测试客户负责核对和验收。</p></li>
+   </ol>
+   <div class="advice"><div><h3>已获邀，想下载联网版？</h3><p>有下载权限的伙伴可在受邀网页获取，首次另需下载约 625 MB。与离线包二选一。公开站不直接分发客户端。</p></div>
+    <a class="jump" href="./guide.html#install">安装与校验说明 <span aria-hidden="true">→</span></a>
+   </div>
+   <p class="minor">当前内测版未签名。遇到系统拦截、证书异常或校验值不符，请停止并联系邀请人。</p>
+  </div>
+  <div data-steps="mac" hidden>
+   <h2 class="subhead">Mac 先做离线自检</h2>
+   <p class="deck">第一步只验证本机能否运行模型。只有经运营安排的受控联测，才需要配对接单。</p>
+   <ol>
+    <li><h3>预约联测</h3><p>向运营提供芯片型号、系统版本和可用时间，确认你有权在这台设备安装程序。</p></li>
+    <li><h3>获取专用脚本</h3><p>向运营索取可信的完整项目副本，确认模型来源和文件校验值。首次准备依赖和模型需联网。</p></li>
+    <li><h3>自检两页</h3><p>双击 <code>Mac接单端.command</code>，选择 3 做离线自检。此操作不会绑定设备或产生账款。</p></li>
+    <li><h3>预约配对</h3><p>通过自检后，与运营确认受控内网和站点指纹，再按邀请说明配对、校准和接收测试样本。</p></li>
+   </ol>
+  </div>
+  <div data-steps="linux" hidden>
+   <h2 class="subhead">与管理员一起准备联测</h2>
+   <p class="deck">仅面向已有服务器的合作方。确认兼容性和受控测试条件后，再决定是否安装。</p>
+   <ol>
+    <li><h3>核对环境</h3><p>向运营提供系统版本、处理器架构、内存、测试时间和受控网络条件。</p></li>
+    <li><h3>隔离测试目录</h3><p>管理员准备独立普通用户、私有目录和 Python 环境。无需公开服务器管理端口。</p></li>
+    <li><h3>验证模型</h3><p>与运营核对程序来源、许可和模型校验值。先在本机用 CPU 读取公开样本。</p></li>
+    <li><h3>约定试单</h3><p>确认本机自检完成后，再与运营验证配对、校准、定向试单及撤销设备的流程。</p></li>
+   </ol>
+  </div>
+ </section>
+ <section class="accounting" id="billing" aria-labelledby="fee-title">
+  <div class="wrap balance">
+   <div>
+    <p class="kicker">Windows 试单　/　模拟记账</p>
+    <h2 class="subhead" id="fee-title">只计验收通过的试单页。</h2>
+    <p class="deck">同一组样本先自检，再校准，最后跑定向试单。只有最后两页通过客户验收，才记到这台设备名下。</p>
+    <a class="jump" href="./index.html#examples">查看这次试单结果 <span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="statement">
+    <dl>
+     <div><dt>本机自检和平台校准</dt><dd>不计入</dd></div>
+     <div><dt>定向试单</dt><dd>2 页 × 0.003 元 / 页</dd></div>
+     <div class="amount"><dt>本次模拟分成</dt><dd>0.006 元</dd></div>
+    </dl>
+    <p class="minor">没有真实付款，不可提现。正式单价、支付周期和合作条款尚未确定。</p>
+   </div>
+  </div>
+ </section>
+ <section class="wrap support" aria-labelledby="help-title">
+  <div>
+   <p class="kicker">使用与退出</p>
+   <h2 class="subhead" id="help-title">接单由你掌握。</h2>
+   <a class="jump" href="./guide.html#troubleshoot">查看 Windows 故障排查 <span aria-hidden="true">→</span></a>
+  </div>
+  <div>
+   <details open><summary>Windows 如何暂停或退出？</summary>
+    <p>在接单端点「暂停接单」，等待当前页回传完成，再点「退出」。关闭网页不会停止本地接单端。结束合作时，先在网页撤销设备，再在接单端解除绑定。</p>
+    <a class="jump" href="./guide.html#quit">暂停与解绑说明 <span aria-hidden="true">→</span></a>
+   </details>
+   <details><summary>电脑会收到什么，平台能看到什么？</summary>
+    <p>本次只下发公开模拟页图。首次连接会提交随机设备昵称、逻辑核数、可读内存容量和自检总耗时。请勿分享账号密码、邀请链接、核对码或远程控制权限。</p>
+   </details>
+   <details><summary>重试和待机也会产生分成吗？</summary>
+    <p>待机不产生分成。按当前模拟规则，重试不重复记账，失败或转由平台重做的页面不计入该设备的有效页数。内测不承诺订单量和收入。</p>
+    <a class="jump" href="./guide.html#billing">查看记账规则 <span aria-hidden="true">→</span></a>
+   </details>
+  </div>
+ </section>
+</main>
+</body>
+</html>

@@ -3,116 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HanDocs · 用边缘算力解析大批量文档</title>
-<meta name="description" content="HanDocs 探索用空闲电脑协作解析成批 PDF。查看一次 Windows 节点试单的扫描原件、Markdown 结果和验收记录，试算万页项目的处理时间。">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta property="og:type" content="website">
+<title>HanDocs · 基于 MinerU 的大批量文档解析</title>
+<meta name="description" content="用边缘算力协作处理成批 PDF。从资料清点、按页复核到知识库交付，先看实测，再规划批次。">
+<meta property="og:title" content="HanDocs · 基于 MinerU 的大批量文档解析">
+<meta property="og:description" content="用边缘算力协作处理成批 PDF。从资料清点、按页复核到知识库交付，先看实测，再规划批次。">
 <meta property="og:image" content="https://hanmosheng-coder.github.io/handocs/preview.png">
-<meta property="og:image:alt" content="HanDocs 项目首页，右侧为模拟设备协作示意图">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="HanDocs · 海量文档，并行解析">
-<meta property="og:description" content="一份文档如何从边缘设备回到客户手中？对照两页扫描原件，查看实际交付的 Markdown。">
-<meta property="og:url" content="https://hanmosheng-coder.github.io/handocs/">
-<link rel="canonical" href="https://hanmosheng-coder.github.io/handocs/">
 <link rel="icon" href="./brand.svg">
-<link rel="stylesheet" href="./home.css">
-<script src="./home.js" defer></script>
+<link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./home.css">
+<script src="./shell.js" defer></script><script src="./home.js" defer></script>
 </head>
-<body id="top">
+<body>
+<header class="site-head" data-page="home"></header>
 <svg width="0" height="0" aria-hidden="true" class="icons">
- <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
- <symbol id="compare" viewBox="0 0 24 24"><path d="M3 5h18v14H3zm9 0v14m-6-9h3m6 4h3"/></symbol>
- <symbol id="md" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM6 15V9l3 3 3-3v6m4-6v6m-2-2 2 2 2-2"/></symbol>
  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
- <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
- <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10m-10-9 3-3m0 4 4-4"/></symbol>
- <symbol id="doc" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zm8 0v6h6M9 13h6m-6 4h4"/></symbol>
 </svg>
-<header class="wrap top">
- <a class="brand" href="#top"><img src="./brand.svg" width="36" height="36" alt=""><span class="wordmark">HanDocs</span></a>
- <nav aria-label="网站导航">
-  <a class="desk-link" href="#edge">边缘算力</a>
-  <a class="desk-link" href="#examples">试单结果</a>
-  <a href="#join">算力合作</a>
-  <button class="button ink" data-show="guide">内测说明 <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
- </nav>
-</header>
 <main>
-<section class="wrap hero" aria-labelledby="mainTitle">
- <div class="lead">
-  <div class="eyebrow">边缘算力网络　/　技术预览</div>
-  <h1 id="mainTitle">海量文档，<br><em>并行</em>解析。</h1>
-  <p>整理上万页的档案、教材和论文时，HanDocs 让多台空闲电脑协作运行 MinerU，按原页码汇总结果，方便核对并导入知识库。</p>
-  <div class="actions"><a class="button fire" href="#examples">查看试单结果 <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
-   <button data-show="estimate">试算处理时间 <svg class="ico" aria-hidden="true"><use href="#out"/></svg></button></div>
- </div>
- <div class="scale" id="scale">
-  <div class="scale-head"><span>规模模拟</span>
-   <div class="seg" role="group" aria-label="选择计划页数">
-    <button data-pages="10000" aria-pressed="true">1 万页</button><button data-pages="100000" aria-pressed="false">10 万页</button><button data-pages="300000" aria-pressed="false">30 万页</button>
+ <section class="wrap hero" aria-labelledby="hero">
+  <div class="lead">
+   <div class="kicker">边缘算力协作　/　邀请内测</div>
+   <h1 id="hero">基于 MinerU 的<br><em>大批量</em>文档解析</h1>
+   <p class="deck">将成批的公开 PDF 分给多台授权设备并行处理。逐份跟踪进度，按原页码复核，再分批下载 Markdown 和知识库文件。</p>
+   <div class="actions"><a class="cta" href="./project.html">规划我的批次 <span>→</span></a><a class="jump" href="./partner.html">我有空闲电脑 <span>↗</span></a></div>
+  </div>
+  <div class="scene">
+   <div class="scene-head"><span>边缘设备协作示意</span><button id="motion" type="button" aria-label="暂停流程演示"><i></i>暂停</button></div>
+   <svg class="routing" viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="整批 PDF 分给多台边缘设备，处理结果按顺序汇入交付包。动图为流程示意。">
+<defs>
+ <pattern id="grid" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b7c4b9" opacity=".65"/></pattern>
+ <radialGradient id="fade"><stop offset=".55" stop-color="white"/><stop offset="1"/></radialGradient>
+ <mask id="gridFade"><ellipse cx="310" cy="210" rx="335" ry="211" fill="url(#fade)"/></mask>
+ <linearGradient id="folder" x1="0" x2=".8" y2="1"><stop stop-color="#ff9051"/><stop offset=".57" stop-color="#f85922"/><stop offset="1" stop-color="#db3e0c"/></linearGradient>
+ <linearGradient id="case" x2="1" y2=".9"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf0e8"/></linearGradient>
+ <linearGradient id="done" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#275649"/><stop offset=".85" stop-color="#12352e"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#edf7ec"/><stop offset="1" stop-color="#c9e1d1"/></linearGradient>
+ <path id="lineA" d="M128 213 C207 213 173 80 247 80 H362 C437 80 404 213 486 213" pathLength="200"/>
+ <path id="lineB" d="M128 213H486" pathLength="200"/>
+ <path id="lineC" d="M128 213 C207 213 173 346 247 346 H362 C437 346 404 213 486 213" pathLength="200"/>
+ <g id="node">
+  <rect x="236" y="32" width="140" height="100" rx="24" fill="#becbc0" stroke="#adbcaf"/>
+  <rect x="236" y="26" width="140" height="100" rx="24" fill="url(#case)" stroke="#c0ccc0"/>
+  <rect x="241" y="30" width="130" height="92" rx="20" fill="none" stroke="#fff"/>
+  <rect x="263" y="45" width="86" height="51" rx="8" fill="#234437"/>
+  <rect x="267" y="49" width="78" height="42" rx="5" fill="url(#glass)"/>
+  <path d="M267 54q0-5 5-5h54l-43 42h-11q-5 0-5-5z" fill="#f9fff7" opacity=".5"/>
+  <path d="M298 102h16M289 107h34" stroke="#7a9285" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="352" cy="107" r="3.6" fill="#22976d"/>
+  <path d="M277 63h28m-28 7h14m5 0h24m-43 7h9m5 0h15" stroke="#47745d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M324 76l5-8 4 5 4-11" fill="none" stroke="#dc5324" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#f4783e" stroke="#fffefa" stroke-width="2"><circle cx="236" cy="80" r="5.5"/><circle cx="376" cy="80" r="5.5"/></g>
+ </g>
+ <g id="sheet">
+  <path d="M0 9Q0 0 9 0H68L87 19V107Q87 116 78 116H9Q0 116 0 107Z" fill="#fff" stroke="#bcc7bb" stroke-width="1.3"/>
+  <path d="M68 0v13q0 6 6 6h13" stroke="#bdc7ba" fill="#e6eee5"/>
+  <path d="M14 24h30" stroke="#a9b8ae" stroke-width="4" stroke-linecap="round"/>
+  <path d="M14 36h56m-56 8h56m-56 8h35M14 66h44" stroke="#cad4c9" stroke-width="3" stroke-linecap="round"/>
+ </g>
+</defs>
+<ellipse cx="310" cy="210" rx="335" ry="211" fill="url(#grid)" mask="url(#gridFade)"/>
+<g stroke="#b5c2b7" fill="none" stroke-width="2"><use href="#lineA"/><use href="#lineB"/><use href="#lineC"/></g>
+<g class="pulses" fill="none" stroke-linecap="round" stroke="#ec5620" stroke-width="3"><use href="#lineA"/><use href="#lineB"/><use href="#lineC"/></g>
+<g class="port"><g class="machine"><use href="#node"/></g></g>
+<g class="port" transform="translate(0 133)"><g class="machine"><use href="#node"/></g></g>
+<g class="port" transform="translate(0 266)"><g class="machine"><use href="#node"/></g></g>
+<g transform="translate(17 130)" class="drop">
+ <path d="M1 65q0-10 10-10h34l9 10h68v79H1z" fill="#cc4217"/>
+ <g class="papers"><use href="#sheet" transform="translate(2 20) rotate(-13 44 58)"/><use href="#sheet" transform="translate(34 13) rotate(9 44 58)"/><use href="#sheet" x="17" y="5"/></g>
+ <path d="M0 82q0-11 11-11h42l9 9h60q8 0 7 10l-7 56q-1 10-12 10H17q-12 0-12-11Z" fill="url(#folder)" stroke="#ed5a22" stroke-width="1.4"/>
+ <path d="M4 82q0-8 8-8h40l9 9h58" stroke="#ffb183" stroke-width="2" fill="none"/>
+ <text x="64" y="130" text-anchor="middle" font-size="25" font-weight="750" fill="white">PDF</text>
+</g>
+<g class="drop"><g class="outbox">
+ <use href="#sheet" transform="translate(497 147) rotate(-10 44 58)"/><use href="#sheet" transform="translate(505 149) rotate(6 44 58)"/>
+ <rect x="484" y="160" width="108" height="131" rx="15" fill="url(#done)"/>
+ <rect x="490" y="166" width="96" height="119" rx="10" stroke="#77ab98" stroke-opacity=".36" fill="none"/>
+ <path d="M505 202v20m0-20 12 13 12-13v20m23-21v21m-7-8 7 8 7-8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M506 243h58m-58 9h46m-46 9h52" stroke="#b5d3c2" stroke-width="3" stroke-linecap="round"/>
+ <g class="seal"><circle cx="580" cy="157" r="21" fill="#318563" stroke="#fffefa" stroke-width="4"/><path d="m571 157 6 6 11-12" fill="none" stroke-width="3.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g></g>
+</svg>
+   <div class="steps"><span>成批 PDF</span><i></i><span>多机并行</span><i></i><span>按页归档</span></div>
+  </div>
+ </section>
+ <aside class="wrap facts" aria-label="当前验证范围">
+  <div><i></i>已验证</div><span>Mac 单机识别 <b>656 页</b>模拟扫描件</span><span>Windows 定向试单 <b>2 页</b></span><a href="#evidence">万页解析仍待验证 <span>↓</span></a>
+ </aside>
+ <section id="edge">
+  <div class="wrap story">
+   <div>
+    <div class="kicker">为什么选择 HanDocs</div>
+    <h2 class="subhead">200 份 PDF，<br>怎么知道都交齐了？</h2>
+    <p>有现成的算力和验收流程，可以直接用 <a href="https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md" target="_blank" rel="noreferrer">MinerU</a> 批量转换。需要协调多台设备、找出漏件、追溯原页时，可以先用 HanDocs 清点整批资料，再按计划逐份验收。</p>
+    <a class="jump" href="./project.html#inventory">体验整批清点 <span>→</span></a>
    </div>
-  </div>
-  <div class="network">
-   <canvas width="1200" height="688" aria-hidden="true" id="globe"></canvas>
-   <div class="net-label"><i></i><b id="nodeN">10,000</b> 台模拟设备</div>
-  </div>
-  <div class="controls">
-   <input type="range" min="0" max="4" step="1" value="4" aria-label="模拟并行节点数" id="power">
-   <div class="ticks"><button data-tick="0">1 台</button><button data-tick="1">10</button><button data-tick="2">100</button><button data-tick="3">1,000</button><button data-tick="4">10,000 台</button></div>
-   <div class="figures" aria-live="polite"><span id="waveText">每台处理 1 页</span><strong id="passN">1 轮识别</strong></div>
-   <small>图中为假设的设备数量。万页规模尚未实测，轮次不含传输和合并。</small>
-  </div>
- </div>
-</section>
-<section id="edge" aria-labelledby="edgeTitle">
- <div class="wrap split">
-  <div class="words">
-   <div class="eyebrow">边缘算力</div>
-   <h2 id="edgeTitle">分给空闲设备，<br>按原页码交付。</h2>
-   <p>文档多了，单台电脑只能排队处理。客户授权后，空闲设备可以同时识别公开资料。哪一页先完成都不影响最终顺序，客户能对照原文检查表格，再下载 Markdown。</p>
-   <button class="light" data-show="plan">规划文档批次 <svg class="ico"><use href="#arr"/></svg></button>
-   <button class="light" data-show="privacy">分发与隐私 <svg class="ico"><use href="#arr"/></svg></button>
-  </div>
-  <div class="diagram" id="diagram" data-route="peers">
-   <div class="choice" role="group" aria-label="处理方式示意">
-    <button data-route="desk" aria-pressed="false">仅平台处理</button>
-    <button data-route="peers" aria-pressed="true">边缘协作</button>
-   </div>
-   <div class="flow" aria-hidden="true">
-    <div class="end"><div class="papericon"><svg class="ico"><use href="#doc"/></svg></div><strong>32 页 PDF</strong></div>
-    <svg class="wires" viewBox="0 0 100 120" preserveAspectRatio="none">
-     <path class="fork" d="M0 60H20Q49 60 49 31T78 2H100M0 60H20Q49 60 49 89T78 118H100"/>
-     <path class="single" d="M0 60H100"/>
-    </svg>
-    <div class="nodes">
-     <div class="machine"><svg class="ico"><use href="#screen"/></svg><div><b id="deviceA">Mac</b><span id="loadA">22 页</span></div><i></i></div>
-     <div class="machine fork"><svg class="ico"><use href="#screen"/></svg><div><b>Linux 虚拟机</b><span>10 页</span></div><i></i></div>
+   <div class="sample-project">
+    <div class="project-label"><b>技术手册归档</b><span>交付演示 · 模拟数据</span></div>
+    <div class="issues" role="group" aria-label="切换文件状态">
+     <button data-tab="delivered" aria-pressed="false">已交付 <b>197</b></button>
+     <button data-tab="review" aria-pressed="true">待复核 <b>2</b></button>
+     <button data-tab="missing" aria-pressed="false">待补件 <b>1</b></button>
     </div>
-    <svg class="wires reverse" viewBox="0 0 100 120" preserveAspectRatio="none">
-     <path class="fork" d="M0 60H20Q49 60 49 31T78 2H100M0 60H20Q49 60 49 89T78 118H100"/>
-     <path class="single" d="M0 60H100"/>
-    </svg>
-    <div class="end"><div class="papericon"><svg class="ico"><use href="#md"/></svg></div><strong>合并文稿</strong></div>
+    <div id="records" aria-live="polite"></div>
    </div>
-   <p class="caption" id="routeText" aria-live="polite">同机实测 · Mac 和它的 Linux 虚拟机共处理 32 页模拟资料。</p>
   </div>
- </div>
-</section>
-<section id="examples" aria-labelledby="sampleTitle">
+ </section>
+ <section class="wrap evidence" id="evidence">
+  <div><div class="kicker">验证进度</div><h2 class="subhead">我们实际跑过多少页？</h2></div>
+  <dl>
+   <div><dt>656 页 <span>单机实测</span></dt><dd>一台 Mac 用 CPU 识别同一版式的模拟扫描件，入队至观察到全部回传约 15 分 38 秒。已核对页序和指定字段。</dd></div>
+   <div><dt>2 页 <span>异地联测</span></dt><dd>一台 Windows 电脑完成定向试单和回传。当前异地直连仅处理内置公开样本。</dd></div>
+   <div><dt>10,000 页 <span>清点测试</span></dt><dd>用 20 份各 500 页的空白 PDF 验证文件清点和排批。万页识别、集群吞吐和实际交期尚未验证。</dd></div>
+  </dl>
+ </section>
+ <section id="examples" aria-labelledby="sampleTitle">
  <div class="wrap trial">
   <div class="trial-head">
    <div class="words">
-    <div class="eyebrow">定向试单　/　Windows CPU</div>
-    <h2 id="sampleTitle">从扫描件到 <br>Markdown。</h2>
+    <div class="kicker">定向试单　/　Windows CPU</div>
+    <h2 class="subhead" id="sampleTitle">验收一笔<br>两页试单。</h2>
    </div>
    <p>一台 Windows 电脑用 MinerU 解析了两页模拟巡检记录。从入队到全部回传用时 <strong>55 秒</strong>，页序和 <strong>6 个关键字段</strong> 均通过核对。耗时只代表本次测试。</p>
   </div>
   <div class="trial-panel">
    <div class="trial-controls">
     <h3>光伏电站巡检记录</h3>
-    <div class="seg" role="group" aria-label="选择核对页码">
+    <div class="choice-bar" role="group" aria-label="选择核对页码">
      <button data-sheet="1" aria-pressed="true">第 1 页</button>
      <button data-sheet="2" aria-pressed="false">第 2 页</button>
     </div>
@@ -173,82 +190,11 @@ HanDocs / OCR
   <p class="source">复杂表格、数学公式与化学论文示例见<a href="https://mineru.net/" rel="noopener noreferrer" target="_blank">MinerU 官网 <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></p>
  </div>
 </section>
-<section id="join" class="wrap split" aria-labelledby="joinTitle">
- <div class="words">
-  <div class="eyebrow">算力合作　/　招募联测伙伴</div>
-  <h2 id="joinTitle">让空闲的电脑<br>参与文档解析。</h2>
-  <p>有一台闲置的电脑或服务器？欢迎一起测试。受邀后先完成设备自检、配对和校准，再用公开样本验证解析与回传。你可以随时暂停。</p>
-  <button class="button fire" data-show="guide">了解联测流程 <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
-  <small>内测只使用模拟数据，不涉及真实交易或收益。</small>
- </div>
- <ul class="machines">
-  <li><b>Windows x64</b><span>定向试单通过</span><p>已完成离线安装、设备配对和两页 CPU 解析回传。</p></li>
-  <li><b>Apple 芯片 Mac</b><span>本机验证通过</span><p>已在本机完成 CPU 解析与结果回传。</p></li>
-  <li><b>Linux 服务器</b><span>招募联测</span><p>已验证 ARM64 虚拟机。独立服务器和 GPU 仍待实测。</p></li>
- </ul>
-</section>
+
+ <section class="wrap home-links" id="join">
+  <div><div class="kicker">算力合作</div><h2 class="subhead">让空闲电脑参与联测。</h2><p class="deck">网页管理设备，桌面接单端运行 MinerU。Windows x64 可以先用 CPU 完成两页测试。</p><a href="./partner.html" class="cta dark">了解设备接入 <span>→</span></a></div>
+  <div id="privacy"><h3>文档隐私与授权</h3><p>本介绍站只在浏览器里处理清单，不接收 PDF。内测工作台只用获授权的非敏感资料。外协设备能看到分配给它的完整页图，已发出的副本无法收回。</p>
+  <a href="./guide.html#submit" class="jump">阅读提交与复核指南 <span>→</span></a></div>
+ </section>
 </main>
-<footer class="wrap"><span>© HanDocs　·　技术预览</span><nav aria-label="其他信息">
- <button data-show="privacy">文档隐私</button><button data-show="faq">常见问题</button><a href="https://github.com/HANMOSHENG-coder/handocs" rel="noopener noreferrer" target="_blank">GitHub <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a>
-</nav></footer>
-<dialog id="estimate" aria-labelledby="estimateTitle">
- <div class="dialog-top"><h2 id="estimateTitle">处理时间试算</h2><button class="close" aria-label="关闭"><svg class="ico"><use href="#x"/></svg></button></div>
- <form id="model">
-  <div class="pair">
-   <label>文档总页数<input id="pages" type="number" min="1" max="10000000" required value="10000"></label>
-   <label>可用节点（台）<input id="units" type="number" min="1" max="1000000" required value="10000"></label>
-   <label>单页识别（秒）<input id="seconds" type="number" min="0.01" max="3600" step="0.01" required value="2"></label>
-   <label>每页图片（KB）<input id="weight" type="number" min="1" max="1900" required value="200"></label>
-  </div>
-  <label>平台总上行带宽（Mbps）<input id="uplink" type="number" min="1" max="10000000" required value="1000"></label>
-  <div id="floor" class="notice" role="status"></div>
-  <p>假设所有页面已就绪，节点等速、每台一次一页。平台依次发出等大的页图，每台收到完整一页就开始识别。发送与识别可重叠，按十进制 KB 计算。</p>
-  <p>默认参数是示例。实际交付还要计入拆页、排队、慢节点、重试、回传、合并与核对。本页仅供估算，万台设备并行尚未实测。</p>
-  <button class="button ink" type="reset">恢复示例</button>
- </form>
-</dialog>
-<dialog id="plan" aria-labelledby="planTitle">
- <div class="dialog-top"><h2 id="planTitle">规划文档批次</h2><button class="close" aria-label="关闭"><svg class="ico"><use href="#x"/></svg></button></div>
- <form id="planner">
-  <div class="pair">
-   <label>PDF 份数<input id="fileN" type="number" inputmode="numeric" min="1" max="100000" required value="200"></label>
-   <label>平均每份页数<input id="pageN" type="number" inputmode="numeric" min="1" max="1000" required value="500"></label>
-  </div>
-  <div id="summary" class="notice" aria-live="polite"></div>
-  <ol class="rules">
-   <li><b>准备文档</b>　按每轮 5 份列出文档，先用一份样本核对识别效果。</li>
-   <li><b>按页核对</b>　检查页码、表格、数字和单位，记录需要人工复核的页面。</li>
-   <li><b>分批归档</b>　按每包 20 份文档规划归档，保留原文和 Markdown 的对应关系。</li>
-  </ol>
-  <p>这是整理资料用的清单，份数和页数都可以调整。</p>
-  <div class="actions"><button class="button fire" type="submit">下载排批清单 CSV</button></div>
-  <small>清单在本机生成，不上传文件、不创建订单。</small>
- </form>
-</dialog>
-<dialog id="privacy" aria-labelledby="privacyTitle">
- <div class="dialog-top"><h2 id="privacyTitle">文档与隐私</h2><button class="close" aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
- <h3>浏览官网</h3>
- <p>本页只展示公开样本。试算和清单导出在浏览器里完成，不收集文件、密码或联系方式。GitHub Pages 会记录访问 IP，用于安全防护。</p>
- <h3>参与试单</h3><p>内测使用公开模拟资料。选中的设备能看到分配到的整页图片，也可能收到整份文件的页面。停派无法收回已经发出的副本。</p>
- <h3>使用邀请</h3><p>请在受邀环境完成配对。不要公开个人信息、设备标识、邀请链接或业务资料。</p>
-</dialog>
-<dialog id="faq" aria-labelledby="faqTitle">
- <div class="dialog-top"><h2 id="faqTitle">常见问题</h2><button class="close" aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
- <h3>可以上传自己的文档吗？</h3>
- <p>公开站只提供示例、试算和清单下载。账号登录、文件处理和设备接入仅在受邀测试环境开放。已经收到邀请的用户请直接打开原邀请链接。</p>
- <h3>现在能处理十万页吗？</h3>
- <p>十万页是项目规划场景。单机试验和两页定向试单都不能证明大规模吞吐量。实际交付时间还取决于带宽、设备负载和人工复核。</p>
- <h3>HanDocs 和 MinerU 各做什么？</h3>
- <p>MinerU 识别文档内容。HanDocs 负责安排设备、汇总结果和逐页验收。HanDocs 是独立项目。</p>
-</dialog>
-<dialog id="guide" aria-labelledby="guideTitle">
- <div class="dialog-top"><h2 id="guideTitle">如何参与内测</h2><button class="close" aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
- <p>HanDocs 正在用公开样本联测。内测采用邀请制，收到邀请后，请从专属链接进入工作台。</p>
- <h3>文档使用者</h3><p>选择测试资料和设备，确认授权范围。结果返回后，逐页核对原文，验收并下载 Markdown。</p>
- <h3>算力伙伴</h3><p>确认设备使用权，按邀请说明安装接单端。完成自检和配对后，先跑两页测试，再决定是否继续参与。</p>
- <h3>平台运营</h3><p>审核设备、安排试单并跟进异常，核对每一页的交付记录。</p>
- <div class="notice">公开站仅介绍项目。没有邀请也可以查看试单原件和解析结果。</div>
- <a class="button ink" href="#examples" id="seeTrial">查看试单结果 <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
-</dialog>
-</body>
-</html>
+</body></html>
