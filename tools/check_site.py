@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import tempfile
+from zipfile import ZipFile
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -73,8 +74,8 @@ def verify(browser, base, width, sample, save):
         expect(loc(".site-nav")).to_have_count(1)
         expect(loc("[type=password]")).to_have_count(0)
 
-    def visit(name):
-        page.goto(base+name+".html")
+    def check_page(name):
+        expect(page).to_have_url(base+name+".html")
         layout()
         for href in page.locator("a[href]").evaluate_all("els=>els.map(el=>el.getAttribute('href'))"):
             if href.startswith("https://"):
@@ -84,6 +85,38 @@ def verify(browser, base, width, sample, save):
             assert path.is_file(), href
             if to.fragment:
                 assert 'id="'+to.fragment+'"' in path.read_text(), href
+
+    def visit(name):
+        page.goto(base+name+".html")
+        check_page(name)
+
+    def playback(scene, label, paused):
+        button = loc(scene+' .playback')
+        expect(button).to_be_visible()
+        expect(button).to_have_attribute('data-paused', 'true' if paused else 'false')
+        expect(button).to_have_accessible_name(('播放' if paused else '暂停') + label)
+        return button
+
+    def check_film(scene, label):
+        svg = loc(scene+' > svg')
+        svg.scroll_into_view_if_needed()
+        expect(svg).to_be_visible()
+        assert svg.evaluate("el => el.getBBox().width > 0 && el.getBBox().height > 0"), scene
+        button = playback(scene, label, paused=True)
+        poster = svg.inner_html()
+        button.click()
+        playback(scene, label, paused=False)
+        # Confirm that playing changes the actual drawing, not just the button.
+        page.wait_for_function(
+            "([selector, before]) => document.querySelector(selector).innerHTML !== before",
+            arg=[scene+' > svg', poster], polling=100)
+        button.click()
+        playback(scene, label, paused=True)
+        assert svg.evaluate("""async el => {
+            const frame = el.innerHTML
+            await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+            return el.innerHTML === frame
+        }"""), scene
 
     def get_file(selector):
         with page.expect_download() as event:
@@ -100,19 +133,74 @@ def verify(browser, base, width, sample, save):
             expect(loc('.site-nav')).to_be_visible()
             page.keyboard.press('Escape')
             expect(loc('.site-nav')).to_be_hidden()
-        loc('[data-tab=missing]').click()
-        expect(loc('#records')).to_contain_text('加密')
-        loc('[data-tab=delivered]').click()
-        expect(loc('#records')).to_contain_text('197')
-        for i,needle in [(2,'835267'),(1,'742619')]:
-            loc(f'[data-sheet="{i}"]').click()
-            expect(loc("#resultText")).to_contain_text(needle)
-            loc('#scan').evaluate("e=>e.decode()")
-        if base.startswith("http"):
-            for ext in ['md','pdf']:
-                assert get_file(f'a[download][href$=".{ext}"]')==(DOCS/"sample"/("inspection."+ext)).read_bytes()
+        expect(loc('.site-nav [aria-current=page]')).to_have_attribute('href', './index.html')
+        expect(loc('.hero h1')).to_contain_text('大批量文档解析')
+        expect(loc('.hero p')).to_contain_text('MinerU')
+        for dest, action, heading in [('project', '我要解析文档', '我有大量文档'),
+                                      ('partner', '我要提供算力', '我有闲置算力')]:
+            link = f'a[href="./{dest}.html"]'
+            expect(loc('.hero .actions '+link)).to_have_accessible_name(action)
+            expect(loc('#join '+link+' h2')).to_have_text(heading)
+            expect(loc('#join '+link+' .action')).to_be_visible()
+        expect(loc('#delivery .formats li')).to_have_text(['Markdown', 'JSONL', 'Obsidian'])
+        # Keep onboarding tests and the interactive reader off the homepage.
+        expect(loc('body')).not_to_contain_text('试单')
+        expect(loc('#examples, [data-sheet], a[href$="#examples"]')).to_have_count(0)
+        expect(loc('#manuscript, [data-format], script[src$="sample/pages.js"]')).to_have_count(0)
+        expect(loc('.facts,#evidence,a[href$="#evidence"]')).to_have_count(0)
+        expect(loc('body')).not_to_contain_text('内测进展')
+        expect(loc('body')).not_to_contain_text('我们实际跑过多少页')
+        films = [('#network', '并行解析演示'), ('#outputs', '交付成果演示')]
+        for scene, label in films:
+            check_film(scene, label)
+        page.emulate_media(reduced_motion='no-preference')
+        page.reload()
+        for scene, label in films:
+            playback(scene, label, paused=False)
+        page.emulate_media(reduced_motion='reduce')
+        for scene, label in films:
+            playback(scene, label, paused=True)
+        layout()
+        loc('#delivery a.sample-link[href="./examples.html"]').click()
+        check_page('examples')
+        expect(loc('#batch')).to_be_visible()
+        expect(loc('#manuscript table')).to_contain_text('268.2 kPa')
+        loc('#nextPage').click()
+        expect(loc('#bookLocation')).to_contain_text('第 2 页')
+        loc('#pageNo').fill('42')
+        loc('#pageNo').press('Enter')
+        expect(loc('#manuscript')).to_contain_text('CL5283764')
+        loc('#sourceMode').click()
+        expect(loc('#manuscript pre')).to_contain_text('## 第 42 页')
+        expect(loc('#manuscript pre')).to_contain_text('| 回水温度 | 24.1°C |')
+        loc('#sourceMode').click()
+        loc('#pageNo').fill('999')
+        loc('#pageNo').press('Enter')
+        expect(loc('#nextPage')).to_be_disabled()
+        expect(loc('#pageNo')).to_have_value('100')
+        for n, name in [('1', 'TN5544330'), ('2','EC8215409')]:
+            loc('#book').select_option(n)
+            expect(loc('#pageNo')).to_have_value('1')
+            expect(loc('#manuscript')).to_contain_text(name)
+            layout()
+        for kind, download in [('batch','batch.zip'),('checklist','review.csv'),('library','knowledge.zip')]:
+            loc('[data-format="'+kind+'"]').click()
+            expect(loc('.paper-panel:visible')).to_have_count(1)
+            expect(loc('#'+kind)).to_be_visible()
+            if base.startswith('http'):
+                assert get_file('#'+kind+' a[download]')==(DOCS/'sample'/download).read_bytes()
+            layout()
+        for n, excerpt in enumerate(['31.2 kW','75.7','20.9']):
+            loc('.note-index button').nth(n).click()
+            expect(loc('#excerpt > div:visible')).to_contain_text(excerpt)
         visit('project')
+        expect(loc('#price')).to_have_text('¥100.00')
+        expect(loc('#duration')).to_contain_text('小时')
+        expect(loc('#records')).to_be_hidden()
+        loc('#demo').click()
+        expect(loc('#origin')).to_have_text('示例数据')
         expect(loc('#numWarn')).to_have_text('3 份')
+        loc('#issues').click()
         loc('[data-filter=check]').click()
         expect(loc('.entry')).to_have_count(3)
         loc('#query').fill('合订本')
@@ -122,6 +210,7 @@ def verify(browser, base, width, sample, save):
         expect(loc('#numPages')).to_have_text('10,000 页')
         expect(loc('#numBatches')).to_have_text('4 轮')
         expect(loc('#numWarn')).to_have_text('0 份')
+        loc('#records summary').click()
         loc('#next').click()
         expect(loc('#list')).to_contain_text('模拟手册-06.pdf')
         layout()
@@ -143,18 +232,71 @@ def verify(browser, base, width, sample, save):
         expect(loc('#numTotal')).to_have_text('20 份')
         fake('=A2,3.pdf')
         expect(loc('#error')).to_be_hidden()
+        loc('#records summary').click()
         assert get_csv('#download')[1][1]=="'=A2,3.pdf"
+        data = json.loads(get_file('#exportList'))
+        assert data['files'][0]['path']=='=A2,3.pdf' and 'batch' not in data['files'][0]
+        assert b'=A2,3.pdf' not in get_file('#savePlan')
         loc('#startOver').click()
-        expect(loc('#numTotal')).to_have_text('23 份')
+        expect(loc('#records')).to_be_hidden()
+        expect(loc('#origin')).to_have_text('手动试算')
         loc('[data-use=ai]').click()
         expect(loc('#prompt')).to_be_visible()
         loc('#fileN').fill('200')
         expect(loc('#summary')).to_contain_text('100,000')
         expect(loc('#summary')).to_contain_text('40 轮')
-        assert len(get_csv('#planner button'))==201
+        assert len(get_csv('#blank'))==201
         loc('#estimates summary').click()
         loc('#units').fill('10')
         expect(loc('#floor')).to_contain_text('10 台')
+        loc('#rate').fill('0.003')
+        expect(loc('#price')).to_have_text('¥300.00')
+        loc('#slow').fill('1')
+        expect(loc('#savePlan')).to_be_disabled()
+        expect(loc('#duration')).to_have_text('—')
+        loc('#resetModel').click()
+        expect(loc('#price')).to_have_text('¥1,000.00')
+        expect(loc('#savePlan')).to_be_enabled()
+        if base.startswith('http'):
+            loc('#folder').set_input_files(str(sample.parent.parent/'source'))
+            expect(loc('#origin')).to_have_text('本机文件', timeout=15000)
+            expect(loc('#numPages')).to_have_text('10,000 页')
+            expect(loc('#price')).to_have_text('¥100.00')
+            loc('#manual').click()
+            expect(loc('#price')).to_have_text('¥1,000.00')
+            loc('#manual').click()
+            expect(loc('#price')).to_have_text('¥100.00')
+            archive = io.BytesIO()
+            with ZipFile(archive, 'w') as z:
+                z.write(DOCS/'sample'/'inspection.pdf', '资料/扫描.pdf')
+                z.writestr('资料/空.pdf', b'')
+            loc('#files').set_input_files({"name":"清点.zip","mimeType":"application/zip",
+                                            "buffer":archive.getvalue()})
+            expect(loc('#numTotal')).to_have_text('2 份')
+            expect(loc('#numPages')).to_have_text('2 页')
+            expect(loc('#numWarn')).to_have_text('1 份')
+            expect(loc('#price')).to_have_text('¥0.02')
+            loc('#issues').click()
+            expect(loc('#list')).to_contain_text('清点.zip/资料/空.pdf')
+            loc('#files').set_input_files({"name":"失败.zip","mimeType":"application/zip","buffer":b"bad zip"})
+            expect(loc('#error')).to_contain_text('上次的清单已保留')
+            expect(loc('#price')).to_have_text('¥0.02')
+            # A browser drag of a local PDF uses the same path as the file pickers.
+            drag = page.evaluate_handle("""bytes=>{
+                const dt=new DataTransfer()
+                dt.items.add(new File([new Uint8Array(bytes)], "本机.pdf", {type:"application/pdf"}))
+                return dt
+            }""", list((DOCS/'sample'/'inspection.pdf').read_bytes()))
+            loc('#drop').dispatch_event('drop', {"dataTransfer":drag})
+            expect(loc('#numTotal')).to_have_text('1 份')
+            expect(loc('#numPages')).to_have_text('2 页')
+            loc('#records summary').click()
+            local_file = get_file('#exportList')
+            loc('#sourceFile').set_input_files({"name":"清点.json","mimeType":"application/json",
+                                                 "buffer":local_file})
+            expect(loc('#origin')).to_have_text('本机 JSON')
+            expect(loc('#numPages')).to_have_text('2 页')
+            assert get_file('#ai a[download]')==(DOCS/'handocs-skill.zip').read_bytes()
         layout()
         visit('partner')
         for os_id in ['mac','linux','windows']:
@@ -163,6 +305,22 @@ def verify(browser, base, width, sample, save):
             expect(loc('[data-steps="'+os_id+'"]')).to_be_visible()
             layout()
         expect(loc('#billing')).to_contain_text('0.006')
+        expect(loc('#examples .proof')).to_be_hidden()
+        loc('#examples summary').click()
+        expect(loc('#examples .proof')).to_be_visible()
+        for i,needle in [(2,'835267'),(1,'742619')]:
+            loc(f'[data-sheet="{i}"]').click()
+            expect(loc("#resultText")).to_contain_text(needle)
+            loc('#scan').evaluate("e=>e.decode()")
+        if base.startswith("http"):
+            for ext in ['md','pdf']:
+                assert get_file(f'a[download][href$=".{ext}"]')==(DOCS/"sample"/("inspection."+ext)).read_bytes()
+        layout()
+        loc('#examples summary').click()
+        loc('#billing a[href="#examples"]').click()
+        expect(loc('#examples .proof')).to_be_visible()
+        page.reload()
+        expect(loc('#examples .proof')).to_be_visible()
         visit('guide')
         loc('#guideQuery').fill('409')
         expect(loc('#manual-results')).to_contain_text('常见故障')
@@ -170,7 +328,7 @@ def verify(browser, base, width, sample, save):
         expect(page).to_have_url(base+"guide.html#troubleshoot")
         layout()
         assert not errors, errors
-        print("PASS",urlsplit(base).scheme,width,"navigation, controls, 10000-page CSV, guides",flush=True)
+        print("PASS",urlsplit(base).scheme,width,"navigation, animations, samples, 10000-page CSV, guides",flush=True)
     finally:
         ctx.close()
 

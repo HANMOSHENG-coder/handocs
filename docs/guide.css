@@ -43,7 +43,7 @@
   border-radius: 9px;
   padding: 0 10px;
 }
-.manual-search:focus-within {border-color: var(--green); box-shadow: 0 0 0 2px #17644c25}
+.manual-search:focus-within {border-color: var(--accent); box-shadow: 0 0 0 2px #e75d1820}
 .manual-search svg {flex: none}
 #guideQuery {
   border: none;
@@ -117,7 +117,7 @@
   padding: 12px 17px;
   margin: 23px 0 0;
   background: var(--soft);
-  border-left: 3px solid var(--green);
+  border-left: 3px solid var(--accent);
   font-size: 15px;
 }
 .manual-content a {
@@ -161,12 +161,12 @@
 .manual-content li::marker {color: var(--accent); font-weight: 650; font-size: .94em}
 .manual-content code {
   font: .88em/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--green);
+  color: var(--accent);
 }
 .manual-copy {background: var(--soft); border-radius: 12px; margin: 16px 0; padding: 11px 20px 17px}
 .manual-copy > div {justify-content: space-between; font-size: 13px; margin-bottom: 7px}
 .manual-copy button {
-  color: var(--green);
+  color: var(--accent);
   font-size: 13px;
   line-height: 1.5;
   font-weight: 600;

@@ -4,15 +4,21 @@
 
 HanDocs 探索如何用多台授权设备协作处理成批 PDF。MinerU 负责页面识别，HanDocs 负责组织设备、汇总结果和追溯原页。网站公开展示技术路线、模拟案例、清点工具和内测指南。真实账号、设备接入、订单和业务数据留在独立的测试环境。
 
+## 交付样例
+
+- [批量文稿](docs/sample/batch.zip)含三份百页合成技术资料的 MinerU 识别稿，沿用 HanDocs 既有评测样本，保留原有识别差错。样例订单号为 A000000001、B000000002、C000000003。批量导出使用 `batch_delivery.build` 格式。[交付样例页](docs/examples.html)按原页码展示同一份文本，支持切换 Markdown 原文。
+- [核对清单](docs/sample/review.csv)与[知识库包](docs/sample/knowledge.zip)来自另一份三页合成文档。它们演示单份文档验收后的两种独立导出。
+- 样例文件均不包含客户业务数据。
+
 ## 当前证据
 
 - Mac CPU 在合成扫描件上完成过 656 页 OCR。从入队到观察到全部回传约 15 分 38 秒，已核验页序和指定字段。
-- 一台 Windows CPU 设备完成两页模拟巡检记录的定向试单。从入队到全部回传 55 秒。可对照[扫描原件](docs/sample/inspection.pdf)和[交付 Markdown](docs/sample/inspection.md)。
-- 20 份各 500 页的空白 PDF 用于验证本地清点与排批。没有用这批文件执行 OCR，也没有验证万页交期。首页的 200 份项目和异常演示均使用模拟数据。
+- 一台 Windows CPU 设备完成两页模拟巡检记录的定向试单。从入队到全部回传 55 秒。在[算力伙伴接入流程](docs/partner.html#examples)展开联测样例，可对照[扫描原件](docs/sample/inspection.pdf)和[交付 Markdown](docs/sample/inspection.md)。
+- 20 份各 500 页的空白 PDF 用于验证本地清点与排批。没有用这批文件执行 OCR，也没有验证万页交期。首页的两段动画演示分发、汇总和交付流程。动画中的设备和速度仅为示意。
 
 ## 本地预览
 
-直接在浏览器打开 `docs/index.html`。也可以在仓库根目录启动仅本机可访问的静态站点。
+在仓库根目录启动仅本机可访问的静态站点，打开 [本地首页](http://127.0.0.1:8000/index.html)。清点 PDF 和 ZIP 使用独立 Web Worker，直接双击 HTML 时浏览器可能阻止加载。
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
@@ -20,23 +26,37 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 GitHub Pages 的发布源是 main 分支下的 docs。切换本地评审分支或打开预览不会触发发布。
 
-## 使用清点工具
+## 客户和算力伙伴
 
-在 macOS 或 Linux 环境，使用已安装 pypdf 的 Python 3.11。当前测试组合为 Python 3.11 和 pypdf 6.21.3。工具只读取可信的本地 PDF，不提取正文，不调起 MinerU。
+- [批量解析](docs/project.html)支持拖入文件夹、ZIP 和 PDF，或导入本地 JSON 清单。页面只在浏览器中清点，可导出清单、CSV 和 Markdown 试算结果。模拟总价按可安排页数乘以单价，处理时间按发送与识别重叠估算，不含排队、重试和验收。浏览器不会上传原文或创建订单。
+- [提供算力](docs/partner.html)分别介绍 Windows、Mac 和 Linux 的接入条件。收益试算按派单量和设备能力中的较小值估计实际处理量，按验收页计算模拟分成，分别扣运行与待机电费。预约模板需要自行发给邀请人。
+- 两端价格均为内测示例。万页清点测试只统计页数。实际解析、授权和结算不在这个静态站点完成。
+
+## 命令行与 Skill
+
+[下载离线包](docs/handocs-skill.zip)并解压，使用 macOS 或 Linux 上的 Python 3.11，在解压得到的 handocs 目录运行。包内已含 pypdf 6.21.3。可将整个 handocs 目录放入本地助手的技能目录，或让助手读取 SKILL.md。详见[使用指南](docs/guide.html#skill)。
 
 ```sh
-python3 -B tools/inventory.py "资料目录" "独立输出目录"
+python3 -B scripts/handocs.py inventory "资料目录或ZIP" "清点结果目录" --json
+python3 -B scripts/handocs.py organize "交付目录或交付ZIP" "整理结果目录" --json
 ```
 
-请提供真实目录路径，避免符号链接。输出目录须位于资料目录之外，不会覆盖现有同名清单。在「批量解析」页选择生成的 `handocs-manifest.json`，查看筛选结果和排批表。清单、下载的 CSV 均含相对文件名，请留在本机。跳过的条目、加密文件和异常文件需另行检查。工具只检查页数、体积等基本条件，不能保证文件可识别或已获授权。
+清点指定目录下的 PDF 或单独的 ZIP，生成 handocs-manifest.json。整理命令核对交付 ZIP 齐全性和文件摘要，独立核对表只检查格式，生成分包目录与 index.md。输入须可信，使用不含符号链接的真实路径和独立的新目录或空目录。清单与 CSV 包含相对文件名，请留在本机。
 
-## 本地验证
+## 本地构建与验证
+
+源码运行时用 tools/handocs.py，需已有 pypdf。修改 CLI 或 skills/handocs 下的指令后，用装有 pypdf 6.21.3 的 Python 3.11 执行 `python3 -B tools/package_skill.py` 重新打包。网页使用已捆绑的本机解析依赖，许可证在 docs/vendor。仅在更新浏览器依赖时进入 tools/reader 执行 `npm ci` 和 `npm run build`，核对同步后的第三方许可文件。
 
 ```sh
 python3 -B tools/test_inventory.py
+python3 -B tools/test_samples.py
+python3 -B tools/test_handocs.py
+python3 -B tools/test_skill.py
+python3 -B tools/test_reader.py
+python3 -B tools/test_partner.py
 python3 -B tools/check_site.py
 ```
 
-第二条命令需要 Python Playwright 和 Chromium，可通过环境变量 HD_TEST_BROWSER 指定本机的 Chrome。脚本使用临时空白 PDF，检查清点、全量 CSV、异常输入、站内导航、样本下载、设备切换和文档搜索。可用 `--save 新目录` 保留模拟清单和排批表。只在本机测试，不访问生产服务。
+最后三项需要 Python Playwright 和 Chromium，可通过环境变量 HD_TEST_BROWSER 指定本机 Chrome。测试使用临时空白 PDF 与合成样例，覆盖离线清点、ZIP 核验、交付整理、下载包、首页动画、文件选择和拖放、用时费用、收益试算、导航与指南。check_site.py 可用 `--save 新目录` 保留模拟清单和排批表。测试不访问生产服务。
 
 HanDocs 是独立项目。有关 MinerU 的识别能力和本地使用方式，见 [MinerU 官方说明](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)。

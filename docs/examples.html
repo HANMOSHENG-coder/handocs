@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>交付样例 · HanDocs</title>
+<meta name="description" content="在线翻阅 300 页批量文稿，查看 Markdown 源码、逐页核对清单与知识库笔记，下载三种交付样例。">
+<link rel="icon" href="./brand.svg">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./examples.css">
+<script src="./shell.js" defer></script>
+<script src="./sample/pages.js" defer></script>
+<script src="./examples.js" defer></script>
+</head>
+<body>
+<header class="site-head" data-page="examples"></header>
+<main id="delivery" class="wrap" aria-labelledby="deliveryTitle">
+ <div class="intro">
+  <h1 class="display" id="deliveryTitle">交付样例</h1>
+  <p>两组合成样本均可下载。批量文稿共 3 份，每份 100 页。清单与知识库包来自另一份 3 页的抽检资料。</p>
+ </div>
+ <div class="formats" role="group" aria-label="选择交付内容">
+  <button type="button" aria-pressed="true" aria-controls="batch" data-format="batch">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l5 5v12H8zM16 2v6h5M4 6v16h13M11 12h7m-7 3h5"/></svg>
+   <span>批量文稿<small hidden>每份 PDF 对应一个 Markdown 文件。压缩包内附文件清单、页数和校验值。</small></span>
+  </button>
+  <button type="button" aria-pressed="false" aria-controls="checklist" data-format="checklist">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12M3 15h18"/></svg>
+   <span>核对清单<small hidden>用表格软件打开 CSV，按页筛选系统提示、核对要求和修订记录。</small></span>
+  </button>
+  <button type="button" aria-pressed="false" aria-controls="library" data-format="library">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+   <span>知识库包<small hidden>在 Obsidian 中打开逐页笔记，或用 JSONL 里的文本片段建立检索索引。</small></span>
+  </button>
+ </div>
+ <p id="formatHint" role="status"></p>
+ <div class="samples">
+  <article class="paper-panel" id="batch" aria-label="批量文稿样例">
+   <div class="paper-head">
+    <label class="book-select">
+     <select id="book" aria-label="选择样例文档">
+      <option value="0">水系统运行台账</option>
+      <option value="1">输送设备调试记录</option>
+      <option value="2">设备间维护档案</option>
+     </select>
+     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </label>
+    <div class="pager">
+     <button id="backPage" aria-label="上一页" type="button" disabled>‹</button>
+     <input id="pageNo" aria-label="跳转到原页码" type="text" inputmode="numeric" maxlength="3" value="1">
+     <span id="pageTotal">/ 100</span>
+     <button id="nextPage" aria-label="下一页" type="button">›</button>
+    </div>
+   </div>
+   <div class="book-bar">
+    <span id="bookLocation" role="status">A000000001.md · 第 1 页</span>
+    <button type="button" id="sourceMode" aria-controls="manuscript">查看 Markdown</button>
+   </div>
+   <div id="manuscript" class="paper-scroll" role="region" aria-label="文稿内容" tabindex="0"></div>
+   <footer><span>3 份文稿 · 共 300 页</span><a href="./sample/batch.zip" download="HanDocs-batch-sample.zip">下载文稿 ZIP <span aria-hidden="true">↓</span></a></footer>
+  </article>
+  <article class="paper-panel" id="checklist" aria-label="逐页核对清单样例" hidden>
+   <div class="paper-head"><h2>逐页核对清单</h2><span>技术资料抽检 · CSV</span></div>
+   <div class="paper-scroll" tabindex="0" role="region" aria-label="核对清单内容">
+    <p class="paper-meta">订单号　样例订单　　处理方　外协</p>
+    <table>
+     <thead><tr><th>原页码</th><th>核对要求</th><th>系统提示</th><th>客户操作</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">第 1 页</th><td>必核</td><td>无</td><td>已核对</td></tr>
+      <tr><th scope="row">第 2 页</th><td>必核</td><td>有</td><td><strong>已修订</strong></td></tr>
+      <tr><th scope="row">第 3 页</th><td>选核</td><td>无</td><td>未标记</td></tr>
+     </tbody>
+    </table>
+    <p class="paper-note">第 2 页有系统提示，客户已在验收前修订。第 3 页为选核页，可按需复查。</p>
+   </div>
+   <footer><span>1 份清单 · 共 3 页</span><a href="./sample/review.csv" download="HanDocs-review-sample.csv">下载清单 CSV <span aria-hidden="true">↓</span></a></footer>
+  </article>
+  <article class="paper-panel" id="library" aria-label="知识库资料包样例" hidden>
+   <div class="paper-head"><h2>技术资料抽检</h2><span>notes/index.md</span></div>
+   <div class="paper-scroll" tabindex="0" role="region" aria-label="知识库包内容">
+    <p class="paper-meta">选择页码，预览对应的笔记片段</p>
+    <div class="note-index" role="group" aria-label="选择笔记页码">
+     <button type="button" aria-pressed="false">第 1 页</button>
+     <button type="button" aria-pressed="true">第 2 页</button>
+     <button type="button" aria-pressed="false">第 3 页</button>
+    </div>
+    <div id="excerpt" aria-live="polite">
+     <div hidden><h3>光伏设备巡检单</h3><p>设备编号　5271036<br>输出功率　31.2 kW<br>运行状态　正常</p><code>notes/p0001.md · p0001-c0002</code></div>
+     <div><h3>泵站现场记录</h3><p>泵组编号 7537841<br>现场流量 75.7 升每分钟<br>作业状态 需复测</p><code>notes/p0002.md · p0002-c0002</code></div>
+     <div hidden><h3>风机调试说明</h3><p>本次调试的风机编号为6398671。<br>出风口温度为20.9摄氏度。<br>该设备的状态为已停机。</p><code>notes/p0003.md · p0003-c0002</code></div>
+    </div>
+    <p class="paper-note">包内还有验收稿、索引和校验清单。每个片段都能在 chunks.jsonl 里找到对应的原页码。</p>
+   </div>
+   <footer><span>3 页笔记 · 6 个片段</span><a href="./sample/knowledge.zip" download="HanDocs-knowledge-sample.zip">下载知识库 ZIP <span aria-hidden="true">↓</span></a></footer>
+  </article>
+ </div>
+ <a class="jump" href="./guide.html#accept">查看验收与导出说明 <span aria-hidden="true">→</span></a>
+</main>
+</body>
+</html>

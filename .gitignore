@@ -3,4 +3,5 @@ __pycache__/
 *.pyc
 handocs-manifest.json
 *.csv
+!docs/sample/review.csv
 .venv/

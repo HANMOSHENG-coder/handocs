@@ -1,0 +1,15 @@
+{
+  "name": "handocs-reader-build",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild vendor.js --bundle --minify --format=iife --global-name=HanReaderLib --target=es2021 --legal-comments=none --banner:js='/* Bundled and minified for HanDocs. See reader-LICENSE.txt and Apache-2.0.txt. */' --outfile=../../docs/vendor/reader.min.js"
+  },
+  "dependencies": {
+    "@zip.js/zip.js": "2.29.0",
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

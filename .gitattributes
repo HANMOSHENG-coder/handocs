@@ -1,3 +1,7 @@
 *.pdf binary
 *.png binary
 *.md text eol=lf
+*.zip binary
+docs/sample/review.csv -text whitespace=cr-at-eol
+# Keep generated code byte-exact, including spaces in PDF syntax literals.
+docs/vendor/reader.min.js -text -diff linguist-vendored

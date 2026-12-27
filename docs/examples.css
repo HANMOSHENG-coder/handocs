@@ -1,0 +1,109 @@
+:root {
+ --paper:#fff;
+ --ink:#202124;
+ --muted:#62666d;
+ --line:#e6e7e9;
+ --accent:#bd411c;
+ --orange:#e65324;
+ --soft:#f7f8f9;
+}
+.site-head{background:#fffffff2;border-color:var(--line)}
+#delivery{max-width:860px;padding-block:clamp(38px,5vw,68px) clamp(54px,7vw,96px)}
+.intro h1{font-size:clamp(34px,4vw,50px)}
+.intro p,#formatHint{color:var(--muted);font-size:15px;line-height:1.8;margin:14px 0 0}
+.formats,.formats button,.paper-head,.pager,.pager button,.book-bar,.note-index,.paper-panel footer,.paper-panel footer a{
+ display:flex;align-items:center;
+}
+.formats{gap:clamp(24px,4.5vw,60px);border-bottom:1px solid var(--line);margin-top:clamp(18px,3vw,36px)}
+.formats button{
+ position:relative;gap:9px;min-height:53px;color:var(--muted);
+ font-size:17px;font-weight:600;transition:color .2s;
+}
+.formats button::after{
+ content:"";position:absolute;inset:auto 0 -1px;height:3px;border-radius:2px;
+ background:var(--orange);transform:scaleX(0);transition:transform .25s var(--ease);
+}
+.formats button[aria-pressed=true]::after{transform:scaleX(1)}
+.formats button:is([aria-pressed=true],:hover),.book-select select:hover,.pager button:enabled:hover,.book-bar button:hover{color:var(--accent)}
+.formats svg,.book-select svg{
+ width:20px;height:20px;stroke-width:1.65;stroke:currentColor;fill:none;
+ stroke-linejoin:round;stroke-linecap:round;
+}
+#formatHint{margin:16px 0 22px;font-size:14px}
+.paper-panel{
+ --pad:clamp(16px,3vw,34px);
+ border:1px solid var(--line);border-radius:14px;font-variant-numeric:tabular-nums;
+ animation:appear .28s ease-out;
+}
+.paper-head,.book-bar,.paper-panel footer{
+ justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:10px var(--pad);
+ color:var(--muted);font-size:14px;
+}
+.paper-head{min-height:64px;background:var(--soft);border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+.paper-head h2,.book-select select{font-size:17px;color:var(--ink);font-weight:650;margin:0;letter-spacing:-.015em}
+.book-select{position:relative;min-width:0;max-width:100%}
+.book-select select{appearance:none;cursor:pointer;border:none;background:transparent;padding:4px 27px 4px 0;width:100%;min-height:40px}
+.book-select svg{position:absolute;right:0;top:calc(50% - 8px);width:16px;height:16px;pointer-events:none}
+.pager{gap:5px;margin-inline-end:-10px}
+.pager button{font:24px/1 system-ui;width:38px;height:40px;justify-content:center;color:var(--ink)}
+.pager input{
+ font-size:16px;width:46px;padding:3px;text-align:center;color:var(--ink);background:#fff;
+ border:1px solid #d5d8dd;border-radius:7px;
+}
+.book-bar{padding-block:8px 0;font-size:13px}
+.book-bar button{font-weight:550;min-height:36px;color:var(--ink)}
+.paper-scroll{padding:15px var(--pad) 24px;overflow-wrap:anywhere;font-size:15px;line-height:1.75}
+.paper-scroll:focus-visible{outline-offset:-3px}
+.paper-scroll h3{font-size:21px;font-weight:650;line-height:1.4;margin:0 0 10px}
+.paper-scroll p{margin:3px 0}
+.paper-scroll pre,.paper-scroll code{
+ font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:0;
+}
+.paper-scroll code{font-size:13px;color:var(--muted)}
+#manuscript h3:not(:first-child){font-size:17px;margin:16px 0 4px}
+#manuscript p:last-child,.paper-scroll .paper-note{margin-top:18px;color:var(--muted);font-size:13px}
+.paper-scroll table{border-collapse:collapse;text-align:left;width:100%;margin:16px 0}
+.paper-scroll th,.paper-scroll td{font-size:14px;padding:7px 14px;border:1px solid var(--line);font-weight:450}
+.paper-scroll th{background:var(--soft);font-weight:600}
+.paper-scroll strong{color:var(--accent)}
+.paper-scroll .paper-meta{color:var(--muted);font-size:14px;margin:9px 0 15px}
+.note-index{gap:10px;margin-bottom:22px}
+.note-index button{border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:550;padding:6px 14px;min-height:38px}
+.note-index button:is(:hover,[aria-pressed=true]){color:var(--accent);border-color:#ffcdb8;background:#fff6f1}
+#excerpt p{margin-bottom:10px}
+.paper-panel footer{padding-block:14px;border-top:1px solid var(--line)}
+.paper-panel footer a{
+ gap:14px;padding:8px 16px;min-height:42px;color:#fff;background:var(--accent);
+ font-size:14px;font-weight:550;border-radius:9px;transition:background .2s;
+}
+.paper-panel footer a:hover{background:#a13717}
+.paper-panel footer a span{font:18px/1 system-ui}
+#delivery .jump{margin-top:18px;color:var(--muted);font-size:14px}
+#delivery .jump:hover{color:var(--accent)}
+@media(max-width:600px){
+ .formats{justify-content:space-between;gap:8px}
+ .formats button{gap:6px;min-height:48px;font-size:15px}
+ .formats svg{width:17px;height:17px}
+ .intro p,#formatHint{font-size:14px}
+ .paper-head,.paper-panel footer{font-size:13px}
+ .paper-head h2,.book-select select{font-size:16px}
+ .paper-scroll th,.paper-scroll td{font-size:13px;padding:7px 6px}
+ .paper-scroll h3{font-size:19px}
+ .paper-panel footer a{padding-inline:11px;gap:9px;font-size:13px}
+}
+@media(max-width:430px){
+ .formats svg{display:none}
+ .paper-panel{--pad:13px}
+ .book-bar{font-size:12px}
+ .pager{gap:4px;margin-inline-end:-6px}
+ .pager button{width:30px}
+ .pager input{width:40px}
+ .note-index{gap:6px}
+ .note-index button{padding-inline:11px}
+ .paper-scroll th,.paper-scroll td{font-size:12px;padding:7px 4px}
+}
+@media(max-width:375px){
+ #batch .paper-head{flex-direction:column;gap:0}
+ .paper-panel footer{flex-direction:column;gap:10px}
+ .paper-panel footer a{justify-content:center;width:100%}
+}

@@ -6,195 +6,75 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>HanDocs · 基于 MinerU 的大批量文档解析</title>
-<meta name="description" content="用边缘算力协作处理成批 PDF。从资料清点、按页复核到知识库交付，先看实测，再规划批次。">
+<meta name="description" content="基于 MinerU，让多台边缘设备并行解析大批量 PDF。查看 Markdown 文稿、结构化数据和知识库笔记的交付样例。">
 <meta property="og:title" content="HanDocs · 基于 MinerU 的大批量文档解析">
-<meta property="og:description" content="用边缘算力协作处理成批 PDF。从资料清点、按页复核到知识库交付，先看实测，再规划批次。">
+<meta property="og:description" content="基于 MinerU，让多台边缘设备并行解析大批量 PDF。查看 Markdown 文稿、结构化数据和知识库笔记的交付样例。">
 <meta property="og:image" content="https://hanmosheng-coder.github.io/handocs/preview.png">
 <link rel="icon" href="./brand.svg">
 <link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./home.css">
-<script src="./shell.js" defer></script><script src="./home.js" defer></script>
+<script src="./shell.js" defer></script>
+<script src="./art.js" defer></script>
+<script src="./motion.js" defer></script>
+<script src="./flow.js" defer></script>
+<script src="./home.js" defer></script>
 </head>
-<body>
+<body class="landing">
 <header class="site-head" data-page="home"></header>
-<svg width="0" height="0" aria-hidden="true" class="icons">
- <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
- <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
-</svg>
 <main>
- <section class="wrap hero" aria-labelledby="hero">
-  <div class="lead">
-   <div class="kicker">边缘算力协作　/　邀请内测</div>
-   <h1 id="hero">基于 MinerU 的<br><em>大批量</em>文档解析</h1>
-   <p class="deck">将成批的公开 PDF 分给多台授权设备并行处理。逐份跟踪进度，按原页码复核，再分批下载 Markdown 和知识库文件。</p>
-   <div class="actions"><a class="cta" href="./project.html">规划我的批次 <span>→</span></a><a class="jump" href="./partner.html">我有空闲电脑 <span>↗</span></a></div>
+ <section class="hero" aria-labelledby="hero">
+  <h1 id="hero"><em>大批量</em>文档解析</h1>
+  <p>基于 MinerU，<span>让分散的边缘算力同时为你工作。</span></p>
+  <div class="actions">
+   <a class="action primary" href="./project.html">我要解析文档 <span aria-hidden="true">→</span></a>
+   <a class="action secondary" href="./partner.html">我要提供算力 <span aria-hidden="true">↗</span></a>
   </div>
-  <div class="scene">
-   <div class="scene-head"><span>边缘设备协作示意</span><button id="motion" type="button" aria-label="暂停流程演示"><i></i>暂停</button></div>
-   <svg class="routing" viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="整批 PDF 分给多台边缘设备，处理结果按顺序汇入交付包。动图为流程示意。">
-<defs>
- <pattern id="grid" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b7c4b9" opacity=".65"/></pattern>
- <radialGradient id="fade"><stop offset=".55" stop-color="white"/><stop offset="1"/></radialGradient>
- <mask id="gridFade"><ellipse cx="310" cy="210" rx="335" ry="211" fill="url(#fade)"/></mask>
- <linearGradient id="folder" x1="0" x2=".8" y2="1"><stop stop-color="#ff9051"/><stop offset=".57" stop-color="#f85922"/><stop offset="1" stop-color="#db3e0c"/></linearGradient>
- <linearGradient id="case" x2="1" y2=".9"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf0e8"/></linearGradient>
- <linearGradient id="done" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#275649"/><stop offset=".85" stop-color="#12352e"/></linearGradient>
- <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#edf7ec"/><stop offset="1" stop-color="#c9e1d1"/></linearGradient>
- <path id="lineA" d="M128 213 C207 213 173 80 247 80 H362 C437 80 404 213 486 213" pathLength="200"/>
- <path id="lineB" d="M128 213H486" pathLength="200"/>
- <path id="lineC" d="M128 213 C207 213 173 346 247 346 H362 C437 346 404 213 486 213" pathLength="200"/>
- <g id="node">
-  <rect x="236" y="32" width="140" height="100" rx="24" fill="#becbc0" stroke="#adbcaf"/>
-  <rect x="236" y="26" width="140" height="100" rx="24" fill="url(#case)" stroke="#c0ccc0"/>
-  <rect x="241" y="30" width="130" height="92" rx="20" fill="none" stroke="#fff"/>
-  <rect x="263" y="45" width="86" height="51" rx="8" fill="#234437"/>
-  <rect x="267" y="49" width="78" height="42" rx="5" fill="url(#glass)"/>
-  <path d="M267 54q0-5 5-5h54l-43 42h-11q-5 0-5-5z" fill="#f9fff7" opacity=".5"/>
-  <path d="M298 102h16M289 107h34" stroke="#7a9285" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="352" cy="107" r="3.6" fill="#22976d"/>
-  <path d="M277 63h28m-28 7h14m5 0h24m-43 7h9m5 0h15" stroke="#47745d" stroke-width="3" stroke-linecap="round"/>
-  <path d="M324 76l5-8 4 5 4-11" fill="none" stroke="#dc5324" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-  <g fill="#f4783e" stroke="#fffefa" stroke-width="2"><circle cx="236" cy="80" r="5.5"/><circle cx="376" cy="80" r="5.5"/></g>
- </g>
- <g id="sheet">
-  <path d="M0 9Q0 0 9 0H68L87 19V107Q87 116 78 116H9Q0 116 0 107Z" fill="#fff" stroke="#bcc7bb" stroke-width="1.3"/>
-  <path d="M68 0v13q0 6 6 6h13" stroke="#bdc7ba" fill="#e6eee5"/>
-  <path d="M14 24h30" stroke="#a9b8ae" stroke-width="4" stroke-linecap="round"/>
-  <path d="M14 36h56m-56 8h56m-56 8h35M14 66h44" stroke="#cad4c9" stroke-width="3" stroke-linecap="round"/>
- </g>
-</defs>
-<ellipse cx="310" cy="210" rx="335" ry="211" fill="url(#grid)" mask="url(#gridFade)"/>
-<g stroke="#b5c2b7" fill="none" stroke-width="2"><use href="#lineA"/><use href="#lineB"/><use href="#lineC"/></g>
-<g class="pulses" fill="none" stroke-linecap="round" stroke="#ec5620" stroke-width="3"><use href="#lineA"/><use href="#lineB"/><use href="#lineC"/></g>
-<g class="port"><g class="machine"><use href="#node"/></g></g>
-<g class="port" transform="translate(0 133)"><g class="machine"><use href="#node"/></g></g>
-<g class="port" transform="translate(0 266)"><g class="machine"><use href="#node"/></g></g>
-<g transform="translate(17 130)" class="drop">
- <path d="M1 65q0-10 10-10h34l9 10h68v79H1z" fill="#cc4217"/>
- <g class="papers"><use href="#sheet" transform="translate(2 20) rotate(-13 44 58)"/><use href="#sheet" transform="translate(34 13) rotate(9 44 58)"/><use href="#sheet" x="17" y="5"/></g>
- <path d="M0 82q0-11 11-11h42l9 9h60q8 0 7 10l-7 56q-1 10-12 10H17q-12 0-12-11Z" fill="url(#folder)" stroke="#ed5a22" stroke-width="1.4"/>
- <path d="M4 82q0-8 8-8h40l9 9h58" stroke="#ffb183" stroke-width="2" fill="none"/>
- <text x="64" y="130" text-anchor="middle" font-size="25" font-weight="750" fill="white">PDF</text>
-</g>
-<g class="drop"><g class="outbox">
- <use href="#sheet" transform="translate(497 147) rotate(-10 44 58)"/><use href="#sheet" transform="translate(505 149) rotate(6 44 58)"/>
- <rect x="484" y="160" width="108" height="131" rx="15" fill="url(#done)"/>
- <rect x="490" y="166" width="96" height="119" rx="10" stroke="#77ab98" stroke-opacity=".36" fill="none"/>
- <path d="M505 202v20m0-20 12 13 12-13v20m23-21v21m-7-8 7 8 7-8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M506 243h58m-58 9h46m-46 9h52" stroke="#b5d3c2" stroke-width="3" stroke-linecap="round"/>
- <g class="seal"><circle cx="580" cy="157" r="21" fill="#318563" stroke="#fffefa" stroke-width="4"/><path d="m571 157 6 6 11-12" fill="none" stroke-width="3.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></g>
-</g></g>
-</svg>
-   <div class="steps"><span>成批 PDF</span><i></i><span>多机并行</span><i></i><span>按页归档</span></div>
-  </div>
+  <figure class="film" id="network" aria-label="并行解析演示">
+   <svg viewBox="0 0 1120 366" role="img" aria-label="流程示意。一个文件夹里的文档分发到多台电脑和服务器同时解析，再按顺序汇总。"></svg>
+   <button class="playback" type="button" aria-label="暂停并行解析演示" aria-controls="network" hidden></button>
+  </figure>
+  <ul class="features">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v12H8zM16 3v5h4M4 7v15h12M11 11h6m-6 4h5"/></svg>批量处理</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1.6"/><rect x="2" y="16" width="7" height="6" rx="1.6"/><rect x="15" y="16" width="7" height="6" rx="1.6"/><path d="M12 8v4M5.5 16v-4h13v4"/></svg>多机并行</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>结构化交付</li>
+  </ul>
  </section>
- <aside class="wrap facts" aria-label="当前验证范围">
-  <div><i></i>已验证</div><span>Mac 单机识别 <b>656 页</b>模拟扫描件</span><span>Windows 定向试单 <b>2 页</b></span><a href="#evidence">万页解析仍待验证 <span>↓</span></a>
- </aside>
- <section id="edge">
-  <div class="wrap story">
-   <div>
-    <div class="kicker">为什么选择 HanDocs</div>
-    <h2 class="subhead">200 份 PDF，<br>怎么知道都交齐了？</h2>
-    <p>有现成的算力和验收流程，可以直接用 <a href="https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md" target="_blank" rel="noreferrer">MinerU</a> 批量转换。需要协调多台设备、找出漏件、追溯原页时，可以先用 HanDocs 清点整批资料，再按计划逐份验收。</p>
-    <a class="jump" href="./project.html#inventory">体验整批清点 <span>→</span></a>
-   </div>
-   <div class="sample-project">
-    <div class="project-label"><b>技术手册归档</b><span>交付演示 · 模拟数据</span></div>
-    <div class="issues" role="group" aria-label="切换文件状态">
-     <button data-tab="delivered" aria-pressed="false">已交付 <b>197</b></button>
-     <button data-tab="review" aria-pressed="true">待复核 <b>2</b></button>
-     <button data-tab="missing" aria-pressed="false">待补件 <b>1</b></button>
-    </div>
-    <div id="records" aria-live="polite"></div>
-   </div>
-  </div>
+
+ <section id="delivery" aria-labelledby="deliveryTitle">
+  <h2 id="deliveryTitle">从文档到知识库</h2>
+  <p>文稿、数据和笔记，都能追溯到原页。</p>
+  <figure class="film" id="outputs" aria-label="交付成果演示">
+   <svg viewBox="0 0 920 342" role="img" aria-label="流程示意。扫描 PDF，提取标题、图表和段落，整理为 Markdown 文稿、JSONL 分段和逐页笔记，打包交付。"></svg>
+   <button class="playback" type="button" aria-label="暂停交付成果演示" aria-controls="outputs" hidden></button>
+  </figure>
+  <ul class="features formats">
+   <li>Markdown</li><li>JSONL</li><li>Obsidian</li>
+  </ul>
+  <a class="sample-link" href="./examples.html">查看交付样例 <span aria-hidden="true">→</span></a>
  </section>
- <section class="wrap evidence" id="evidence">
-  <div><div class="kicker">验证进度</div><h2 class="subhead">我们实际跑过多少页？</h2></div>
-  <dl>
-   <div><dt>656 页 <span>单机实测</span></dt><dd>一台 Mac 用 CPU 识别同一版式的模拟扫描件，入队至观察到全部回传约 15 分 38 秒。已核对页序和指定字段。</dd></div>
-   <div><dt>2 页 <span>异地联测</span></dt><dd>一台 Windows 电脑完成定向试单和回传。当前异地直连仅处理内置公开样本。</dd></div>
-   <div><dt>10,000 页 <span>清点测试</span></dt><dd>用 20 份各 500 页的空白 PDF 验证文件清点和排批。万页识别、集群吞吐和实际交期尚未验证。</dd></div>
-  </dl>
- </section>
- <section id="examples" aria-labelledby="sampleTitle">
- <div class="wrap trial">
-  <div class="trial-head">
-   <div class="words">
-    <div class="kicker">定向试单　/　Windows CPU</div>
-    <h2 class="subhead" id="sampleTitle">验收一笔<br>两页试单。</h2>
-   </div>
-   <p>一台 Windows 电脑用 MinerU 解析了两页模拟巡检记录。从入队到全部回传用时 <strong>55 秒</strong>，页序和 <strong>6 个关键字段</strong> 均通过核对。耗时只代表本次测试。</p>
-  </div>
-  <div class="trial-panel">
-   <div class="trial-controls">
-    <h3>光伏电站巡检记录</h3>
-    <div class="choice-bar" role="group" aria-label="选择核对页码">
-     <button data-sheet="1" aria-pressed="true">第 1 页</button>
-     <button data-sheet="2" aria-pressed="false">第 2 页</button>
-    </div>
-   </div>
-   <div class="proof">
-    <figure>
-     <figcaption><span>扫描原件</span><a href="./sample/inspection.pdf" download>下载 PDF <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
-     <div class="scan"><img id="scan" src="./sample/page-1.png" width="385" height="483" loading="lazy" alt="第 1 页扫描件，设备 742619，输出功率 58.6 kW，运行状态正常"></div>
-    </figure>
-    <figure>
-     <figcaption><span>解析结果</span><a href="./sample/inspection.md" download>下载 Markdown <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
-     <pre id="resultText" aria-live="polite" tabindex="0">## 第 1 页
 
-HanDocs / OCR
-
-01/02
-
-# 光伏电站巡检记录
-
-设备编号742619
-
-巡检人员已完成现场检查，以下为本次记录。
-
-| 检查项目 | 记录结果 |
-| --- | --- |
-| 设备分区 | 第1区 |
-| 输出功率 | 58.6 kW |
-| 运行状态 | 正常 |
-
-本次检查已完成。
-
-公开测试样本，数据均为模拟值。</pre>
-     <template id="sheet2">## 第 2 页
-
-HanDocs / OCR
-
-02/02
-
-# 光伏电站巡检记录
-
-设备编号835267
-
-巡检人员已完成现场检查，以下为本次记录。
-
-| 检查项目 | 记录结果 |
-| --- | --- |
-| 设备分区 | 第2区 |
-| 输出功率 | 63.2 kW |
-| 运行状态 | 待复核 |
-
-请核对设备读数后再归档。
-
-公开测试样本，数据均为模拟值。</template>
-    </figure>
-   </div>
-   <div class="checks" aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#check"/></svg><span id="fields">742619　·　58.6 kW　·　正常</span><span>原页核对通过</span></div>
-  </div>
-  <p class="source">复杂表格、数学公式与化学论文示例见<a href="https://mineru.net/" rel="noopener noreferrer" target="_blank">MinerU 官网 <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></p>
- </div>
-</section>
-
- <section class="wrap home-links" id="join">
-  <div><div class="kicker">算力合作</div><h2 class="subhead">让空闲电脑参与联测。</h2><p class="deck">网页管理设备，桌面接单端运行 MinerU。Windows x64 可以先用 CPU 完成两页测试。</p><a href="./partner.html" class="cta dark">了解设备接入 <span>→</span></a></div>
-  <div id="privacy"><h3>文档隐私与授权</h3><p>本介绍站只在浏览器里处理清单，不接收 PDF。内测工作台只用获授权的非敏感资料。外协设备能看到分配给它的完整页图，已发出的副本无法收回。</p>
-  <a href="./guide.html#submit" class="jump">阅读提交与复核指南 <span>→</span></a></div>
+ <section class="paths" id="join" aria-label="选择使用方式">
+  <a href="./project.html">
+   <svg viewBox="-128 -112 256 224" aria-hidden="true"><use href="#art-folder-back"/><use href="#art-stack"/><use href="#art-folder-front"/></svg>
+   <h2>我有大量文档</h2>
+   <p>拖入文件夹或 ZIP，试算费用和用时。</p>
+   <span class="action primary">开始清点文档 <span aria-hidden="true">→</span></span>
+  </a>
+  <a href="./partner.html">
+   <svg viewBox="-100 -84 200 168" aria-hidden="true"><use href="#art-laptop"/></svg>
+   <h2>我有闲置算力</h2>
+   <p>查看接入要求，算算扣掉电费还剩多少。</p>
+   <span class="action primary">成为算力伙伴 <span aria-hidden="true">→</span></span>
+  </a>
  </section>
 </main>
-</body></html>
+<footer class="landing-foot">
+ <div class="wrap">
+  <div class="foot-brand"><a href="./index.html" class="site-logo"><img src="./brand.svg" width="32" height="32" alt="">HanDocs</a><small>© HanDocs　·　邀请内测</small></div>
+  <nav aria-label="产品"><h3>产品</h3><a href="./project.html">批量解析</a><a href="./examples.html">交付样例</a><a href="./project.html#estimates">用时估算</a></nav>
+  <nav aria-label="使用指南"><h3>使用指南</h3><a href="./guide.html">技术文档</a><a href="./guide.html#skill">CLI 与 Skill</a><a href="./guide.html#accept">验收与导出</a></nav>
+  <nav aria-label="算力合作"><h3>算力合作</h3><a href="./partner.html">提供算力</a><a href="./partner.html#steps">设备接入</a><a href="./partner.html#billing">收益规则</a></nav>
+  <nav aria-label="关于"><h3>关于</h3><a href="./guide.html#submit" id="privacy">隐私与授权</a><a href="https://github.com/HANMOSHENG-coder/handocs/issues" target="_blank" rel="noreferrer">项目反馈 ↗</a><a href="https://github.com/opendatalab/MinerU" target="_blank" rel="noreferrer">MinerU ↗</a></nav>
+ </div>
+</footer>
+</body>
+</html>
