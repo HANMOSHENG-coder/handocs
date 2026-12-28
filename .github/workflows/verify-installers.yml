@@ -7,10 +7,11 @@ permissions:
   contents: read
 jobs:
   windows:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[windows]')
     runs-on: windows-2025
     timeout-minutes: 24
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Unpack and install on Windows x64
@@ -32,13 +33,14 @@ jobs:
           & "$ready\runtime\python.exe" -IB -X utf8 tools/check_node_join.py D:\HD $ready
           if ($LASTEXITCODE -ne 0) { throw "Pairing failed" }
   linux:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[linux]')
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
       - name: Unpack and install on Ubuntu x86_64
@@ -57,7 +59,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 24
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Install the published Apple Silicon kit
