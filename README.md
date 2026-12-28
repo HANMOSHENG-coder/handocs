@@ -1,8 +1,22 @@
 # HanDocs
 
-[项目介绍](docs/index.html) · [批量解析](docs/project.html) · [提供算力](docs/partner.html) · [技术文档](docs/guide.html)
+[项目介绍](docs/index.html) · [批量解析](docs/project.html) · [提供算力](docs/partner.html) · [企业方案](docs/enterprise.html) · [技术文档](docs/guide.html)
 
-HanDocs 探索如何用多台授权设备协作处理成批 PDF。MinerU 负责页面识别，HanDocs 负责组织设备、汇总结果和追溯原页。网站公开展示技术路线、模拟案例、清点工具和内测指南。真实账号、设备接入、订单和业务数据留在独立的测试环境。
+HanDocs 用 MinerU 识别 PDF 页面，处理设备调度、结果汇总和原页核对。你可以在公司内网自建私有集群，也可以通过原有的批量解析和算力合作入口了解受邀服务。
+
+## 企业私有集群 1.0.0 公开试用
+
+[打开官网下载安装](https://hanmosheng-coder.github.io/handocs/enterprise.html#download) · [接入指南](https://hanmosheng-coder.github.io/handocs/enterprise.html#pilot) · [SHA-256 校验清单](https://hanmosheng-coder.github.io/handocs/downloads/SHA256SUMS.txt)
+
+| 安装包 | 用途 | 第一步 |
+| --- | --- | --- |
+| [Apple 芯片 Mac](https://hanmosheng-coder.github.io/handocs/downloads/HanDocs-1.0.0-macos-arm64.zip) | macOS 14+ 管理主机或员工节点 | 解压后双击「安装 HanDocs.command」 |
+| [Windows x64](https://hanmosheng-coder.github.io/handocs/downloads/HanDocs-1.0.0-windows-x64.zip) | 办公电脑节点，需 VC++ v14 x64 | 完整解压到短路径，先运行 Prepare.cmd |
+| [Linux x86_64](https://hanmosheng-coder.github.io/handocs/downloads/HanDocs-1.0.0-linux-x86_64.tar.gz) | Ubuntu 24.04 专用服务器节点，需 CPython 3.12 和 venv | 进入解压目录，执行 ./handocs install 和 ./handocs check |
+
+首次联网安装依赖和 MinerU 4.5.6 本地模型。试用包尚未签名，请核对来源和摘要并遵循公司设备策略。可先在一台 Mac 上选择「仅本机」试跑合成样本。多台电脑协作时，在主机选择「办公室内网」，按资料权限建组，为每个节点单独生成 30 分钟有效的设备邀请。核对设备编号后批准。
+
+管理台和原始 PDF 留在管理主机，上线的官网只提供介绍、估算和软件下载。获批设备可看到分配给它的完整页图。请仅使用可信受管设备，先试非敏感资料。单批上限为 100 份 PDF、100 MiB、1,000 页。十万份案例用于工期估算。客户 Skill 与对外接单使用独立的邀请和流程。
 
 ## 交付样例
 

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="下载 HanDocs 企业私有集群，在 Mac 建组，邀请 Windows、Mac 和 Linux 设备在公司内网用 MinerU 批量解析 PDF，按原目录取回 Markdown。">
+ <meta name="referrer" content="no-referrer">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+ <title>HanDocs 企业私有集群 · 下载安装与工期估算</title>
+ <link rel="icon" href="./brand.svg">
+ <link rel="stylesheet" href="./base.css">
+ <link rel="stylesheet" href="./enterprise.css">
+ <script defer src="./shell.js"></script>
+ <script defer src="./art.js"></script>
+ <script defer src="./enterprise.js"></script>
+</head>
+<body>
+<header class="site-head" data-page="enterprise">
+ <noscript><div class="site-bar"><a class="site-logo" href="./index.html"><img src="./brand.svg" alt="">HanDocs</a><a href="#download">下载安装</a></div></noscript>
+</header>
+<main>
+ <section class="hero" aria-labelledby="headline">
+  <p class="release">HanDocs 企业私有集群 <span>1.0.0 公开试用</span></p>
+  <h1 id="headline">下班后，<wbr>让<em>办公室电脑</em><wbr>一起解析文档</h1>
+  <p class="lead">Mac 建组，MinerU 在内网批量解析 PDF。<br>按原目录取回 Markdown，原件留在主机。</p>
+  <div class="actions">
+   <a class="cta" href="#download">下载安装 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path id="download-icon" d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></a>
+   <a class="cta outline" href="#estimate">估算需要几晚 <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure id="office" data-shift="night">
+   <svg viewBox="0 0 900 252" role="img" aria-label="办公室协作示意。管理主机把页图分给组内四台电脑，收到文字后按原页序整理。">
+    <defs>
+     <linearGradient id="moon" x2=".6" y2=".9"><stop stop-color="#ffe595"/><stop offset="1" stop-color="#ff9930"/></linearGradient>
+     <linearGradient id="guard" x2=".7" y2="1"><stop stop-color="#42dcb5"/><stop offset="1" stop-color="#048560"/></linearGradient>
+     <radialGradient id="dusk"><stop stop-color="#e7eaff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+     <path id="wire" d="M407 137C343 14 323 51 169 51Q97 51 97 117M277 174H384"/>
+    </defs>
+    <g class="night">
+     <ellipse cx="450" cy="126" rx="454" ry="123" fill="url(#dusk)"/>
+     <path d="M456 15a28 28 0 1 0 23 39c-27 6-38-23-23-39Z" fill="url(#moon)"/>
+     <g color="#ffbe4c"><use href="#art-star" x="475" y="26"/><use href="#art-star" transform="translate(392 38) scale(.65)"/></g>
+     <g color="#abbbf9"><use href="#art-star" x="354" y="18"/><use href="#art-star" x="528" y="13"/><use href="#art-star" transform="translate(507 54) scale(.7)"/></g>
+    </g>
+    <g class="day" transform="translate(450 47)">
+     <circle r="22" fill="url(#moon)"/>
+     <path d="M0-34v-8M0 34v8M34 0h8M-34 0h-8M24 24l6 6M24-24l6-6M-24 24l-6 6M-24-24l-6-6" fill="none" stroke="#ffb439" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g class="lane">
+     <use href="#wire"/>
+     <use href="#wire" class="trail"/>
+     <g transform="translate(900 0) scale(-1 1)">
+      <use href="#wire"/>
+      <use href="#wire" class="trail"/>
+     </g>
+    </g>
+    <g class="stations">
+     <use href="#art-desktop" transform="translate(97 131) scale(1.02)"/>
+     <use href="#art-desktop" transform="translate(261 176) scale(.88)"/>
+     <use href="#art-desktop" transform="translate(639 176) scale(.88)"/>
+     <use href="#art-desktop" transform="translate(803 131) scale(1.02)"/>
+    </g>
+    <g class="done">
+     <use href="#art-ok" transform="translate(154 144) scale(.73)"/>
+     <use href="#art-ok" transform="translate(311 188) scale(.67)"/>
+     <use href="#art-ok" transform="translate(689 188) scale(.67)"/>
+     <use href="#art-ok" transform="translate(860 144) scale(.73)"/>
+    </g>
+    <g class="pages">
+     <use href="#art-outgoing" x="237" y="49"/>
+     <use href="#art-returning" x="664" y="49"/>
+    </g>
+    <use href="#art-laptop" transform="translate(450 165) scale(1.37)"/>
+    <g transform="translate(514 188)">
+     <path d="M0-31Q11-24 26-22V-3Q26 19 0 32Q-26 19-26-3V-22Q-11-24 0-31Z" fill="url(#guard)" stroke="white" stroke-width="3"/>
+     <path d="M-8-2V-7a8 8 0 0 1 16 0V-2" fill="none" stroke="white" stroke-width="4"/>
+     <rect x="-12" y="-3" width="24" height="17" rx="4" fill="white"/>
+     <circle cy="4.5" r="3" fill="#0b9e75"/>
+    </g>
+   </svg>
+   <figcaption>
+    <div class="choice-bar" role="group" aria-label="切换办公时段示意">
+     <button data-shift="day" aria-pressed="false">白天办公</button>
+     <button data-shift="night" aria-pressed="true">夜间协作</button>
+    </div>
+    <p id="shift-note" aria-live="polite">员工电脑空闲满 5 分钟后领取页图，识别后把文字交回主机。</p>
+   </figcaption>
+  </figure>
+ </section>
+
+ <section id="download" aria-labelledby="download-title">
+  <h2 id="download-title">下载 HanDocs</h2>
+  <p class="lead"><span>首次联网安装依赖和模型。</span><span>之后可在公司内网离线解析。</span></p>
+  <div class="platforms">
+   <article>
+    <svg class="machine" viewBox="0 0 48 44" aria-hidden="true">
+     <rect x="6" y="5" width="36" height="26" rx="3"/>
+     <path d="M6 31h36l4 5a4 4 0 0 1-4 3H6a4 4 0 0 1-4-3Z"/>
+     <path class="highlight" d="M12 24h9m-9-6h16m-16-6h23"/>
+    </svg>
+    <h3>Mac</h3>
+    <p class="purpose">管理集群，也能参与解析</p>
+    <p class="requirements">Apple 芯片 · macOS 14+ · 预留 5 GB</p>
+    <a class="cta" download href="./downloads/HanDocs-1.0.0-macos-arm64.zip">下载 Mac 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <p class="instruction">解压后双击<span>「安装 HanDocs.command」。</span><span>无需预装 Python。</span></p>
+   </article>
+   <article>
+    <svg class="machine" viewBox="0 0 48 44" aria-hidden="true">
+     <rect x="3" y="4" width="42" height="30" rx="4"/>
+     <path d="M3 27h42M24 34v6m-9 0h18"/>
+     <path class="highlight" d="M10 19h8m-8-7h17"/>
+    </svg>
+    <h3>Windows</h3>
+    <p class="purpose">办公电脑，凭邀请加入</p>
+    <p class="requirements">Windows 10 / 11 · x64 CPU · VC++ v14</p>
+    <a class="cta" download href="./downloads/HanDocs-1.0.0-windows-x64.zip">下载 Windows 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <p class="instruction">解压到短路径，先双击 Prepare.cmd。<span>放入「设备邀请.json」后，</span><span>双击 Start-HanDocs-P6.cmd。</span></p>
+    <details>
+     <summary>邀请前先准备环境</summary>
+     <p>建议预留 4 GB 空间。先双击 Prepare.cmd 准备约 625 MB 依赖和模型，完成后再请管理员生成 30 分钟有效的邀请。若 GitHub 下载受限，IT 可按 README.txt 中的官方地址和摘要预置 Python 归档。</p>
+    </details>
+   </article>
+   <article>
+    <svg class="machine" viewBox="0 0 48 44" aria-hidden="true">
+     <rect x="4" y="5" width="40" height="14" rx="4"/>
+     <rect x="4" y="25" width="40" height="14" rx="4"/>
+     <path d="M10 12h12m-12 20h12"/>
+     <path class="highlight" d="M32 12h.5m5 0h.5m-6 20h.5m5 0h.5"/>
+    </svg>
+    <h3>Linux</h3>
+    <p class="purpose">专用服务器，按排班解析</p>
+    <p class="requirements">Ubuntu 24.04 · x86_64 · Python 3.12</p>
+    <a class="cta" download href="./downloads/HanDocs-1.0.0-linux-x86_64.tar.gz">下载 Linux 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <p class="instruction">解压后运行 <span>./handocs install。</span><span>专用节点不等待电脑空闲。</span></p>
+    <details>
+     <summary>Linux 接入命令</summary>
+     <p>预留 4 GiB 空间，准备 CPython 3.12、venv、curl、libgomp1 和 CA 证书。用普通用户进入解压目录，安装、检查完成后放入邀请文件，把「机房01」换为设备名。</p>
+     <pre><code>./handocs install
+./handocs check
+./handocs join --dedicated 设备邀请.json 机房01</code></pre>
+     <p>重启后运行 <code>./handocs start --dedicated</code>。仅在获准专用的服务器上使用此模式。</p>
+    </details>
+   </article>
+  </div>
+  <p class="minor">1.0.0 公开试用 · 安装包未签名，请先核对来源和文件校验值。<wbr><a download href="./downloads/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
+  <a class="jump" href="#pilot">安装后，如何建组和邀请设备？<span aria-hidden="true">↓</span></a>
+ </section>
+
+ <section id="estimate" aria-labelledby="estimate-title">
+  <h2 id="estimate-title">这批文档需要几晚？</h2>
+  <p class="lead">输入文档量和可用设备，<wbr>看看现有电脑能承担多少工作。</p>
+  <noscript><p class="lead">启用 JavaScript 可试算工期，也可展开下方公式手动估算。</p></noscript>
+  <div class="calculator">
+   <div class="presets">
+    <span>套用示例</span>
+    <button data-preset="small" aria-pressed="false">百份试跑</button>
+    <button data-preset="archive" aria-pressed="true">十万份规划</button>
+   </div>
+   <div id="settings">
+    <label>文档数量<span><input id="count" type="number" min="1" max="1000000" required inputmode="numeric" value="100000">份</span></label>
+    <label>平均每份<span><input id="length" type="number" min="1" max="1000" step=".1" required inputmode="decimal" value="5">页</span></label>
+    <label>可用电脑<span><input id="nodes" type="number" min="1" max="1000" required inputmode="numeric" value="24">台</span></label>
+    <label>单机识别速度<span><input id="rate" type="number" min=".1" max="1000" step=".1" required inputmode="decimal" value="8">页/分钟</span></label>
+    <label>每晚开放时长<span><input id="hours" type="number" min="1" max="24" step=".5" required inputmode="decimal" value="8">小时</span></label>
+    <label>有效利用率<span><input id="usage" type="number" min="1" max="100" required inputmode="numeric" value="65">%</span></label>
+   </div>
+   <div aria-live="polite" aria-atomic="true">
+    <p id="invalid" role="alert" hidden></p>
+    <dl id="totals">
+     <div><dt>总页数</dt><dd><strong id="pages">500,000</strong> 页</dd></div>
+     <div><dt>预计每晚</dt><dd><strong id="throughput">59,904</strong> 页</dd></div>
+     <div><dt>预计用时</dt><dd><strong id="nights">9</strong> 晚</dd></div>
+    </dl>
+    <p id="batches"></p>
+   </div>
+  </div>
+  <p class="minor">仅作工期规划。示例数字未经实测，十万份需分批提交。试用版每批最多 100 份 PDF、100 MiB、1,000 页。</p>
+  <details>
+   <summary>怎么估算？</summary>
+   <p>每晚处理页数 ≈ 电脑台数 × 单机每分钟页数 × 每晚小时数 × 60 × 有效利用率。总页数除以每晚处理页数，向上取整得到晚数。</p>
+   <p>建议先拿代表性文档试跑，把平均速度填入。利用率反映电脑空闲、在线和等待任务的时间。主机转图、网络传输、分批操作、失败重试和人工核验还会影响工期。</p>
+  </details>
+ </section>
+
+ <section id="pilot" aria-labelledby="pilot-title">
+  <h2 id="pilot-title">从一台 Mac 开始</h2>
+  <p class="lead"><span>先试跑，再邀请同事加入。</span><span>管理台只在主机浏览器打开。</span></p>
+  <ol class="steps">
+   <li>
+    <h3>先跑四页样例</h3>
+    <p>在 Mac 的个人应用程序中打开 HanDocs，双击<span>「启动管理台.command」</span>，选「仅本机」。保持终端打开，在管理台点「本机试跑」，下载四页模拟巡检记录的识别结果。</p>
+   </li>
+   <li>
+    <h3>在公司内网建组</h3>
+    <p>再次启动管理台，选「办公室内网」。这个工作区与「仅本机」分开保存。新建算力组，设置夜间排班。点「使用这台 Mac」可让主机参与解析，主机不等待空闲。</p>
+   </li>
+   <li>
+    <h3>邀请办公室电脑</h3>
+    <p>点「邀请设备」，每台电脑单独发一份<span>「设备邀请.json」</span>，30 分钟内有效。员工 Mac 双击<span>「加入集群.command」</span>选择邀请，Windows 和 Linux 按<a href="#download">下载区说明</a>操作。管理员核对设备编号前六位后批准。</p>
+   </li>
+   <li>
+    <h3>提交 PDF，取回结果</h3>
+    <p>选择 PDF 或文件夹，保持主机和节点唤醒。完成后下载 ZIP，打开 index.md 浏览按原目录和页序整理的 Markdown，用 manifest.json 核对未完成页和无文字页。</p>
+   </li>
+  </ol>
+  <aside aria-labelledby="trust">
+   <h3 id="trust">哪些电脑能看到文档？</h3>
+   <p>原始 PDF 留在管理主机，处理任务不发给公网算力或第三方解析服务。<strong>同组获批电脑可以看到分配给它的完整页图。</strong>请只邀请有权接触这批资料的受管设备，按资料权限分组，先用非敏感样本试跑。</p>
+  </aside>
+  <details>
+   <summary>内网连接、安装和数据留存</summary>
+   <p>首次安装需能访问 PyPI、模型源和相应平台的 Python 下载源。之后的任务在内网完成。软件包未签名，Mac 包未公证，系统阻止时请联系公司 IT 审核。</p>
+   <p>管理台只在主机上打开。仅本机与办公室内网分别保存数据。多机使用时请保留固定内网地址，确认受邀设备可访问主机的 TCP 18870 端口。无需开放公网端口。主机地址或证书变化后要撤销原设备并重新邀请。</p>
+   <p>当前由一位管理员管理全部算力组。主机保留待处理页与解析结果，数据库和设备凭据未加应用层静态加密。请使用受管账号、磁盘加密与明确的留存策略。任务删除不会撤回已发送的页面或下载的副本。</p>
+  </details>
+  <button class="cta" id="copy">复制内网试点清单 <span aria-hidden="true">⧉</span></button>
+  <p class="minor" id="copy-note" role="status"></p>
+  <textarea id="fallback" rows="9" aria-label="内网试点清单" readonly hidden></textarea>
+ </section>
+</main>
+</body>
+</html>

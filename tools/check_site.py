@@ -19,6 +19,10 @@ from inventory import inventory, FILENAME
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+ENTERPRISE_DOWNLOADS = (
+    "HanDocs-1.0.0-macos-arm64.zip", "HanDocs-1.0.0-windows-x64.zip",
+    "HanDocs-1.0.0-linux-x86_64.tar.gz", "SHA256SUMS.txt",
+)
 
 
 class Local(SimpleHTTPRequestHandler):
@@ -47,6 +51,31 @@ def make_sample(root):
     assert all(r["status"] == "ready" and r["pages"] == 500 for r in data["files"])
     print("20 distinct blank PDFs × 500 pages, inventory only", flush=True)
     return dest / FILENAME
+
+
+def check_downloads(page, base, *, fetch=False):
+    action = page.locator('.hero a[href="#download"]')
+    expect(action).to_have_accessible_name("下载安装")
+    expect(action).to_be_in_viewport()
+    action.click()
+    expect(page).to_have_url(base+"enterprise.html#download")
+    expect(page.locator('#download-title')).to_be_in_viewport()
+    platforms = page.locator('#download .platforms')
+    expect(platforms.locator('h3')).to_have_text(['Mac','Windows','Linux'])
+    expect(platforms.locator('a[download]')).to_have_text(['下载 Mac 版','下载 Windows 版','下载 Linux 版'])
+    for step in ('安装 HanDocs.command', 'Prepare.cmd', 'Start-HanDocs-P6.cmd', './handocs install'):
+        expect(platforms).to_contain_text(step)
+    links = page.locator('#download a[download]')
+    expect(links).to_have_count(len(ENTERPRISE_DOWNLOADS))
+    for link, name in zip(links.all(), ENTERPRISE_DOWNLOADS):
+        expect(link).to_be_visible()
+        expect(link).to_have_attribute('href','./downloads/'+name)
+        if fetch:
+            with page.expect_download() as event:
+                link.click()
+            assert event.value.suggested_filename == name
+            downloaded = event.value.path().read_bytes()
+            assert downloaded and downloaded == (DOCS / 'downloads' / name).read_bytes()
 
 
 def verify(browser, base, width, sample, save):
@@ -381,6 +410,53 @@ def verify(browser, base, width, sample, save):
         expect(loc('#examples .proof')).to_be_visible()
         page.reload()
         expect(loc('#examples .proof')).to_be_visible()
+        assert loc('.site-nav a').all_text_contents() == ['首页','批量解析','提供算力','企业方案','技术文档']
+        if width <= 790:
+            loc('.site-menu').click()
+        loc('.site-nav a[href="./enterprise.html"]').click()
+        check_page('enterprise')
+        expect(loc('.site-nav [aria-current=page]')).to_have_text('企业方案')
+        expect(loc('.release')).to_contain_text('1.0.0 公开试用')
+        expect(loc('.site-foot')).not_to_contain_text('邀请内测')
+        check_downloads(page,base,fetch=base.startswith('http') and width==390)
+        loc('#download summary').filter(has_text='邀请前先准备环境').click()
+        expect(loc('#download details[open]')).to_contain_text('Prepare.cmd')
+        loc('#download summary').filter(has_text='Linux 接入命令').click()
+        expect(loc('#download pre')).to_contain_text('./handocs join --dedicated')
+        layout()
+        loc('#download .jump').click()
+        expect(loc('#pilot-title')).to_be_in_viewport()
+        expect(loc('#pilot')).to_contain_text('启动管理台.command')
+        expect(loc('#pilot')).to_contain_text('加入集群.command')
+        loc('button[data-shift=day]').click()
+        expect(loc('#office .done')).to_be_hidden()
+        expect(loc('#shift-note')).to_contain_text('暂停')
+        loc('button[data-shift=night]').click()
+        expect(loc('#office .done')).to_be_visible()
+        expect(loc('#nights')).to_have_text('9')
+        expect(loc('#throughput')).to_have_text('59,904')
+        expect(loc('#batches')).to_contain_text('1,000 批')
+        loc('[data-preset=small]').click()
+        expect(loc('#nights')).to_have_text('1')
+        expect(loc('#batches')).to_contain_text('单批')
+        for field, value in [('count','100'),('length','1.5'),('nodes','1'),
+                             ('rate','1'),('hours','2.5'),('usage','50')]:
+            loc('#'+field).fill(value)
+        expect(loc('#nights')).to_have_text('2')
+        loc('#count').fill('101')
+        expect(loc('#nights')).to_have_text('3')
+        loc('#usage').fill('0')
+        expect(loc('#invalid')).to_contain_text('有效利用率')
+        expect(loc('#totals')).to_be_hidden()
+        loc('[data-preset=archive]').click()
+        expect(loc('#nights')).to_have_text('9')
+        # Do not alter the user's clipboard during this browser test.
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
+        loc('#copy').click()
+        expect(loc('#fallback')).to_be_visible()
+        for term in ('设备邀请.json','安装 HanDocs.command','核对设备编号'):
+            assert term in loc('#fallback').input_value()
+        layout()
         visit('guide')
         loc('#guideQuery').fill('受邀远程解析')
         loc('#manual-results a[href="#remote"]').click()
@@ -410,7 +486,7 @@ def verify(browser, base, width, sample, save):
         expect(page).to_have_url(base+"guide.html#troubleshoot")
         layout()
         assert not errors, errors
-        print("PASS",urlsplit(base).scheme,width,"navigation, animations, samples, 10000-page CSV, guides",flush=True)
+        print("PASS",urlsplit(base).scheme,width,"navigation, animations, samples, 10000-page CSV, enterprise, guides",flush=True)
     finally:
         ctx.close()
 
@@ -430,8 +506,16 @@ def main():
                 browser=pw.chromium.launch(executable_path=os.getenv('HD_TEST_BROWSER') or
                                           (str(CHROME) if CHROME.exists() else None))
                 verify(browser,DOCS.as_uri()+"/",1360,sample,args.save)
+                base=f"http://127.0.0.1:{server.server_port}/handocs/"
                 for width in (390,320,1024):
-                    verify(browser,f"http://127.0.0.1:{server.server_port}/handocs/",width,sample,None)
+                    verify(browser,base,width,sample,None)
+                with browser.new_context(java_script_enabled=False,accept_downloads=True,
+                                         viewport={"width":320,"height":780},reduced_motion="reduce") as ctx:
+                    page=ctx.new_page()
+                    page.set_default_timeout(4500)
+                    page.goto(base+'enterprise.html')
+                    check_downloads(page,base,fetch=True)
+                    print("PASS enterprise downloads without JavaScript",flush=True)
                 browser.close()
             finally:
                 server.shutdown()

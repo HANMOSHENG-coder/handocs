@@ -1,0 +1,80 @@
+'use strict';
+(() => {
+ document.documentElement.classList.add('interactive')
+ const id = name => document.getElementById(name)
+ const nightNote = id('shift-note').textContent
+ const shifts = document.querySelectorAll('button[data-shift]')
+ for (const button of shifts) button.onclick = () => {
+  for (const option of shifts) option.setAttribute('aria-pressed', String(option === button))
+  const shift = button.dataset.shift
+  id('office').dataset.shift = shift
+  id('shift-note').textContent = shift === 'day'
+   ? '超过派发时段，或员工回到电脑前，办公电脑完成当前页后暂停领取新页。'
+   : nightNote
+ }
+
+ const fields = [...document.querySelectorAll('#settings input')]
+ const presets = document.querySelectorAll('button[data-preset]')
+ const format = number => number.toLocaleString('zh-CN', {maximumFractionDigits: 2})
+ const defaults = fields.map(field => field.value)
+ const examples = {archive: defaults, small: [100, 10, 4, 2, 8, 60]}
+ function calculate(preset) {
+  for (const button of presets) button.setAttribute('aria-pressed', String(button === preset))
+  const invalid = fields.find(field => !field.validity.valid)
+  id('invalid').hidden = !invalid
+  id('totals').hidden = id('batches').hidden = !!invalid
+  if (invalid) {
+   const label = invalid.closest('label').firstChild.textContent
+   const step = invalid.step ? '，以 ' + invalid.step + ' 为步长' : '，请填整数'
+   id('invalid').textContent = label + '应为 ' + Number(invalid.min) + ' 至 ' + format(Number(invalid.max)) + step + '。'
+   return
+  }
+  const [count, length, nodes, rate, hours, usage] = fields.map(field => field.valueAsNumber)
+  // Use integer tenths and half-hours so exact multiples don't add a phantom night.
+  const pages = Math.ceil(count * Math.round(length * 10) / 10)
+  const units = nodes * Math.round(rate * 10) * Math.round(hours * 2) * 30 * usage
+  const nights = Math.ceil(pages * 1000 / units)
+  const batches = Math.max(Math.ceil(count / 100), Math.ceil(pages / 1000))
+  id('pages').textContent = format(pages)
+  id('throughput').textContent = format(units / 1000)
+  id('nights').textContent = format(nights)
+  id('batches').textContent = batches > 1
+   ? '按份数和页数估算，至少分 ' + format(batches) + ' 批。大文件可能需要更多批次。'
+   : '份数和页数在单批范围内，提交前还需核对文件大小。'
+ }
+ for (const button of presets) button.onclick = () => {
+  const values = examples[button.dataset.preset]
+  fields.forEach((field, i) => { field.value = values[i] })
+  calculate(button)
+ }
+ id('settings').oninput = () => calculate(null)
+ calculate(document.querySelector('button[data-preset="archive"]'))
+
+ id('copy').onclick = async () => {
+  const installs = [...document.querySelectorAll('.platforms article')].map(item =>
+   '  - ' + item.querySelector('h3').textContent + ' · ' + item.querySelector('.requirements').textContent + '。' +
+   item.querySelector('.instruction').textContent)
+  const steps = [...document.querySelectorAll('.steps li')].map(item =>
+   '- [ ] ' + item.querySelector('h3').textContent + '。' + item.querySelector('p').textContent)
+  const text = ['HanDocs 企业内网试点清单', '',
+   '- [ ] 只在可信内网试跑。核对授权范围、设备名单和资料留存要求，同组设备可见完整页图。',
+   '- [ ] 按设备选择安装包，核对下载来源和 SHA-256 校验值。首次联网安装依赖和模型。',
+   ...installs,
+   ...steps,
+   '- [ ] 每批最多 100 份 PDF、100 MiB、1,000 页。先用模拟资料检查，再提交已获授权的文件。',
+   '- [ ] 核对缺页和识别错误，记录每台电脑实际速度，试点结束撤销临时设备权限。'
+  ].join('\n')
+  const fallback = id('fallback')
+  try {
+   await navigator.clipboard.writeText(text)
+   id('copy-note').textContent = '已复制，可发给负责内网试点的同事。'
+   fallback.hidden = true
+  } catch {
+   id('copy-note').textContent = '浏览器未授权复制，请复制下方清单。'
+   fallback.value = text
+   fallback.hidden = false
+   fallback.focus()
+   fallback.select()
+  }
+ }
+})()
