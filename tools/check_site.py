@@ -60,8 +60,8 @@ def check_downloads(page, base, *, fetch=False):
     action.click()
     expect(page).to_have_url(base+"enterprise.html#download")
     expect(page.locator('#download-title')).to_be_in_viewport()
-    expect(page.locator('#download .lead')).to_contain_text("2.0 联网试用版")
-    expect(page.locator('#download .availability')).to_contain_text('暂未开放下载')
+    expect(page.locator('#download .lead')).to_contain_text("2.1 联网测试版")
+    expect(page.locator('#download .availability')).to_contain_text('完整离线版暂未开放下载')
     platforms = page.locator('#download .platforms')
     expect(platforms.locator('h3')).to_have_text(['Mac','Windows','Linux'])
     expect(platforms.locator('a[download]')).to_have_text(['下载 Mac 版','下载 Windows 版','下载 Linux 版'])
@@ -71,13 +71,13 @@ def check_downloads(page, base, *, fetch=False):
     expect(links).to_have_count(len(ENTERPRISE_DOWNLOADS))
     for link, name in zip(links.all(), ENTERPRISE_DOWNLOADS):
         expect(link).to_be_visible()
-        expect(link).to_have_attribute('href','./downloads/2.0.0-preview.1/'+name)
+        expect(link).to_have_attribute('href','./downloads/2.1.0-preview.1/'+name)
         if fetch:
             with page.expect_download() as event:
                 link.click()
             assert event.value.suggested_filename == name
             downloaded = event.value.path().read_bytes()
-            assert downloaded and downloaded == (DOCS / 'downloads' / '2.0.0-preview.1' / name).read_bytes()
+            assert downloaded and downloaded == (DOCS / 'downloads' / '2.1.0-preview.1' / name).read_bytes()
 
 
 def verify(browser, base, width, sample, save):
@@ -418,7 +418,7 @@ def verify(browser, base, width, sample, save):
         loc('.site-nav a[href="./enterprise.html"]').click()
         check_page('enterprise')
         expect(loc('.site-nav [aria-current=page]')).to_have_text('企业方案')
-        expect(loc('.release a[href="#preview"]')).to_contain_text('2.1 工作台预览')
+        expect(loc('.release a[href="#preview"]')).to_contain_text('2.1 联网测试版')
         expect(loc('.site-foot')).not_to_contain_text('1.0.0')
         expect(loc('.site-foot')).not_to_contain_text('邀请内测')
         check_downloads(page,base,fetch=base.startswith('http') and width==390)
@@ -477,7 +477,7 @@ def verify(browser, base, width, sample, save):
         page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
         loc('#copy').click()
         expect(loc('#fallback')).to_be_visible()
-        for term in ('2.0 联网试用版','设备邀请.json','打开 DMG','核对设备编号'):
+        for term in ('2.1 联网测试版','设备邀请.json','打开 DMG','核对设备编号'):
             assert term in loc('#fallback').input_value()
         layout()
         visit('guide')

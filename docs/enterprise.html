@@ -3,16 +3,16 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
- <meta name="description" content="预览 HanDocs 企业私有集群 2.1 工作台。选择 PDF 目录，用一台电脑或内网算力组批量解析，按原目录取回 Markdown。提供 2.0 联网试用版下载。">
+ <meta name="description" content="下载 HanDocs 企业私有集群 2.1 联网测试版。用 Mac 或 Windows 安排批量解析，邀请内网电脑运行 MinerU，按原目录取回 Markdown。支持 Ubuntu 专用节点。">
  <meta name="referrer" content="no-referrer">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
- <title>HanDocs 企业私有集群 2.1 预览 · 工作台、工期估算与下载</title>
+ <title>HanDocs 企业私有集群 2.1 联网测试版 · 下载安装与工期估算</title>
  <link rel="icon" href="./brand.svg">
  <link rel="stylesheet" href="./base.css">
- <link rel="stylesheet" href="./enterprise.css?v=2.1">
- <script defer src="./shell.js?v=2.1"></script>
+ <link rel="stylesheet" href="./enterprise.css?v=2.1.0-preview.1">
+ <script defer src="./shell.js?v=2.1.0-preview.1"></script>
  <script defer src="./art.js"></script>
- <script defer src="./enterprise.js?v=2.1"></script>
+ <script defer src="./enterprise.js?v=2.1.0-preview.1"></script>
 </head>
 <body>
 <header class="site-head" data-page="enterprise">
@@ -20,7 +20,7 @@
 </header>
 <main>
  <section class="hero" aria-labelledby="headline">
-  <p class="release">HanDocs 企业私有集群 <span><a href="#preview">2.1 工作台预览 <b aria-hidden="true">↓</b></a></span></p>
+  <p class="release">HanDocs 企业私有集群 <span><a href="#preview">2.1 联网测试版 <b aria-hidden="true">↓</b></a></span></p>
   <h1 id="headline">下班后，<wbr>让<em>办公室电脑</em><wbr>一起解析文档</h1>
   <p class="lead"><span>用 Mac 或 Windows 安排夜班，</span><span>让 MinerU 在内网批量解析 PDF。</span><br><span>早上取回按原目录整理的 Markdown 压缩包。</span></p>
   <div class="actions">
@@ -88,7 +88,7 @@
  </section>
 
  <section id="preview" aria-labelledby="preview-title">
-  <h2 id="preview-title">HanDocs 2.1 工作台预览</h2>
+  <h2 id="preview-title">HanDocs 2.1 工作台</h2>
   <p class="lead"><span>登录后直接进入「解析任务」。</span><span>先用一台电脑，也可以邀请同事一起处理。</span></p>
   <div class="choice-bar" role="group" aria-label="切换工作台截图" hidden>
    <button type="button" data-screen="task" aria-pressed="true" aria-controls="task">安排解析</button>
@@ -119,9 +119,9 @@
  </section>
 
  <section id="download" aria-labelledby="download-title">
-  <h2 id="download-title">下载 HanDocs</h2>
-  <p class="lead"><span>当前提供 <strong>2.0 联网试用版</strong>。</span><span>首次联网安装，之后在内网解析。</span></p>
-  <p class="availability">2.1 联网版和完整离线版暂未开放下载。<a href="#preview">预览 2.1 工作台 ↑</a></p>
+  <h2 id="download-title">下载 HanDocs 2.1</h2>
+  <p class="lead"><span>2.1 联网测试版</span> · <span>首次联网安装，之后在内网解析。</span></p>
+  <p class="availability">完整离线版暂未开放下载。<a href="#preview">查看工作台 ↑</a></p>
   <div class="platforms">
    <article>
     <svg class="machine" viewBox="0 0 48 44" aria-hidden="true">
@@ -132,11 +132,11 @@
     <h3>Mac</h3>
     <p class="purpose">创建企业，也能加入算力组</p>
     <p class="requirements">Apple 芯片 · macOS 14+</p>
-    <a class="cta" download href="./downloads/2.0.0-preview.1/HanDocs-Mac-arm64.dmg">下载 Mac 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <a class="cta" download href="./downloads/2.1.0-preview.1/HanDocs-Mac-arm64.dmg">下载 Mac 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
     <p class="instruction">打开 DMG，将 HanDocs 拖到「应用程序」，双击图标。</p>
     <details>
      <summary>首次打开</summary>
-     <p>点击「下载并安装」准备运行环境。进入工作台后可联网下载模型、导入本地模型，或在设备获批后从企业主机获取。</p>
+     <p>点击「下载并安装」准备运行环境。管理员可在「设置」下载模型或导入本地模型，获批的员工设备还可从企业主机获取。关闭窗口后任务仍会继续。</p>
     </details>
    </article>
    <article>
@@ -148,7 +148,7 @@
     <h3>Windows</h3>
     <p class="purpose">创建企业，也能加入算力组</p>
     <p class="requirements">Windows 10 / 11 · x64 · VC++ v14</p>
-    <a class="cta" download href="./downloads/2.0.0-preview.1/HanDocs-Windows-x64.exe">下载 Windows 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <a class="cta" download href="./downloads/2.1.0-preview.1/HanDocs-Windows-x64.exe">下载 Windows 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
     <p class="instruction">双击 EXE 安装，从桌面图标打开本机浏览器工作台。</p>
     <details>
      <summary>Windows 安装要求</summary>
@@ -165,16 +165,16 @@
     <h3>Linux</h3>
     <p class="purpose">按排班工作的专用节点</p>
     <p class="requirements">Ubuntu 24.04 桌面 · x86_64</p>
-    <a class="cta" download href="./downloads/2.0.0-preview.1/HanDocs-Linux-x64.deb">下载 Linux 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
-    <p class="instruction">安装 DEB，从应用菜单打开「HanDocs 企业节点」。</p>
+    <a class="cta" download href="./downloads/2.1.0-preview.1/HanDocs-Linux-x64.deb">下载 Linux 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <p class="instruction">安装 DEB，从应用菜单打开「HanDocs 企业节点（联网安装版）」。</p>
     <details>
      <summary>Linux 安装要求</summary>
      <p>需 Python 3.12、venv、GTK 3、curl、CA 证书和 libgomp1 等系统组件。点击「下载并安装」获取约 610 MB 依赖和模型。按组内排班领取任务，请只用于获准的专用设备。</p>
     </details>
    </article>
   </div>
-  <p class="minor">2.0.0-preview.1 · 轻量安装包，首次请预留 5 GB 空间。Mac 未公证，Windows 未签名。<br>Windows 和 Linux 仍需真机验收，请先用非敏感样例试跑。<br><a download href="./downloads/2.0.0-preview.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a>　<a href="https://github.com/HANMOSHENG-coder/handocs/releases/tag/v2.0.0-preview.1" rel="noreferrer">版本说明</a></p>
-  <a class="jump" href="#pilot">安装后，如何建组和邀请设备？<span aria-hidden="true">↓</span></a>
+  <p class="minor">2.1.0-preview.1 · 轻量安装包，首次请预留 5 GB 空间。Mac 未公证，Windows 未签名。<br>Windows 和 Linux 仍需真机验收，请先用非敏感样例试跑。<br><a download href="./downloads/2.1.0-preview.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a>　<a href="https://github.com/HANMOSHENG-coder/handocs/releases/tag/v2.1.0-preview.1" rel="noreferrer">版本说明</a></p>
+  <a class="jump" href="#pilot">安装后，如何开始第一批解析？<span aria-hidden="true">↓</span></a>
  </section>
 
  <section id="estimate" aria-labelledby="estimate-title">
@@ -217,24 +217,24 @@
  </section>
 
  <section id="pilot" aria-labelledby="pilot-title">
-  <h2 id="pilot-title">2.0 试用指南</h2>
-  <p class="lead"><span>先跑四页样例，再邀请同事。</span><span>不需要云服务器。</span></p>
+  <h2 id="pilot-title">用 2.1 开始第一批解析</h2>
+  <p class="lead"><span>单机解析无需建组。</span><span>需要多台电脑时，再邀请同事。</span></p>
   <ol class="steps">
    <li>
     <h3>创建企业，试跑样例</h3>
-    <p>在 Mac 或 Windows 打开 HanDocs，点「创建企业」并设置本机管理员账户。准备好模型后，进入「管理算力组」点「本机试跑」，下载 ZIP 核对四页合成巡检记录。</p>
+    <p>在 Mac 或 Windows 点「创建企业」，设置本机管理员账户。到「设置」准备模型，再回到「解析任务」点「用 4 页样例试跑」，下载 ZIP 检查识别结果。</p>
    </li>
    <li>
-    <h3>安排夜间算力</h3>
-    <p>按资料权限新建算力组，设置可派发时段，例如 01:00 至 08:00。点「使用本机」让主机参与。多机协作时，回到首页选择办公室内网地址，开启内网接入。</p>
+    <h3>选择文件夹，核对工作量</h3>
+    <p>在「解析任务」选择主机上的 PDF 文件夹，核对文件数、页数和跳过项。系统会先创建草稿，确认前不会派发。单机处理请选「仅此电脑」，直接进入第 4 步。</p>
    </li>
    <li>
-    <h3>邀请同事加入</h3>
-    <p>点「邀请设备」，每台电脑单独发一份「设备邀请.json」，30 分钟内有效。员工选择「加入企业」并导入文件。管理员核对设备编号后批准，员工准备好模型，点击「开始接单」。</p>
+    <h3>多机协作时，邀请同事加入</h3>
+    <p>在「设备与分组」新建算力组，设置排班并开启内网接入。点「邀请电脑」，每台电脑单独发送一份「设备邀请.json」，30 分钟内一次有效。员工点「加入企业」导入邀请。管理员核对设备编号后批准，员工准备好模型并开始接单。</p>
    </li>
    <li>
-    <h3>选目录，核准计划</h3>
-    <p>在「夜间计划」选择主机上的 PDF 目录。核对实际页数、跳过项与工期后批准。保持设备唤醒，按时段自动分批。点「打开结果目录」，用每批 ZIP 内的 manifest.json 核对结果。</p>
+    <h3>确认时间，取回结果</h3>
+    <p>回到草稿，选好设备后核对预计用时。可以立即开始，也可以每天定时运行。限时组需在排班内安排任务。确认后请保持应用运行、设备唤醒。每批完成后点「打开结果目录」，查看 ZIP 内的 Markdown 和核对清单。</p>
    </li>
   </ol>
   <aside aria-labelledby="trust">
@@ -242,9 +242,14 @@
    <p>原始 PDF 留在管理主机，处理任务不发给公网算力或第三方解析服务。<strong>同组获批电脑可以看到分配给它的完整页图。</strong>请只邀请有权接触这批资料的受管设备，按资料权限分组，先用非敏感样本试跑。</p>
   </aside>
   <details>
+   <summary>从 2.0 联网版升级</summary>
+   <p>暂停重要任务，等已领取的页面回传。点「退出应用」并备份工作区，再用原系统账户安装 2.1。仅关闭 Mac 窗口或 Windows 浏览器会让旧进程继续运行。</p>
+   <p>登录后核对原任务、排班与设备，按需重新启用本机和内网接入。Ubuntu 请先停止旧节点，再升级同一安装方式的 DEB。1.0 工作区和独立体验版的账号、任务不会自动迁入。</p>
+  </details>
+  <details>
    <summary>内网连接、安装和数据留存</summary>
-   <p>公开安装包首次需要联网准备运行环境，涉及 GitHub、PyPI 和模型仓库。Mac 与 Windows 可在应用内安装约 413 MiB 的 MinerU 4.5.6 模型、离线导入或在设备获批后从企业主机获取。完全断网的电脑请先由 IT 准备环境。遇到安装限制请联系 IT 审核。</p>
-   <p>管理台只在主机上打开，账户保存在本机。2.0 使用独立工作区，不自动迁移 1.0 的数据。多机使用时请保留固定内网地址，确认受邀设备可访问主机的 TCP 18870 端口。无需开放公网端口。主机地址或证书变化后要撤销原设备并重新邀请。</p>
+   <p>联网测试版首次安装需要访问 GitHub、PyPI 等组件源。Mac 与 Windows 可在应用内下载约 413 MiB 的 MinerU 4.5.6 模型、导入本地模型，或在设备获批后从企业主机获取。即使已备好模型，首次安装运行组件也需要联网。</p>
+   <p>管理台只在主机上打开，账户保存在本机。多机使用时请保留固定内网地址，确认受邀设备可访问主机的 TCP 18870 端口。无需开放公网端口。主机地址或证书变化后要撤销原设备并重新邀请。</p>
    <p>当前由一位管理员管理全部算力组。主机保留待处理页与解析结果，数据库和设备凭据未加应用层静态加密。请使用受管账号、磁盘加密与明确的留存策略。任务删除不会撤回已发送的页面或下载的副本。</p>
   </details>
   <button class="cta" id="copy">复制内网试点清单 <span aria-hidden="true">⧉</span></button>

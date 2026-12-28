@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 SITE = 'https://hanmosheng-coder.github.io/handocs/'
-DOWNLOADS = Path(__file__).resolve().parents[1] / 'docs' / 'downloads' / '2.0.0-preview.1'
+DOWNLOADS = Path(__file__).resolve().parents[1] / 'docs' / 'downloads' / '2.1.0-preview.1'
 SUMS = 'SHA256SUMS.txt'
 LINKS = {
     'HanDocs-Mac-arm64.dmg': '下载 Mac 版',
@@ -74,7 +74,7 @@ def check(browser, base, local, width, touch):
         for name, label in [('project', '我要解析文档'), ('partner', '我要提供算力')]:
             expect(loc(f'.hero .actions a[href="./{name}.html"]')).to_have_accessible_name(label)
         navigate('enterprise', '企业方案')
-        expect(loc('.release')).to_contain_text('2.1 工作台预览')
+        expect(loc('.release')).to_contain_text('2.1 联网测试版')
         expect(loc('.site-foot')).not_to_contain_text('1.0.0')
         start = loc('.hero a[href="#download"]')
         expect(start).to_have_accessible_name('下载安装')
@@ -82,17 +82,17 @@ def check(browser, base, local, width, touch):
         press(start)
         layout('enterprise.html#download')
         expect(loc('#download-title')).to_be_in_viewport()
-        expect(loc('#download .lead')).to_contain_text('2.0 联网试用版')
-        expect(loc('#download .availability')).to_contain_text('暂未开放下载')
+        expect(loc('#download .lead')).to_contain_text('2.1 联网测试版')
+        expect(loc('#download .availability')).to_contain_text('完整离线版暂未开放下载')
         expect(loc('#download a[download]')).to_have_count(len(LINKS))
         downloaded = {}
         for name, label in LINKS.items():
-            link = loc(f'#download a[download][href="./downloads/2.0.0-preview.1/{name}"]')
+            link = loc(f'#download a[download][href="./downloads/2.1.0-preview.1/{name}"]')
             expect(link).to_have_accessible_name(label)
             with page.expect_download() as capture:
                 press(link)
             file = capture.value
-            if file.suggested_filename != name or file.url != base + 'downloads/2.0.0-preview.1/' + name:
+            if file.suggested_filename != name or file.url != base + 'downloads/2.1.0-preview.1/' + name:
                 raise AssertionError(f'Unexpected download {file.url} as {file.suggested_filename}')
             downloaded[name] = file.path().read_bytes()
             if not downloaded[name] or downloaded[name] != local[name]:
@@ -124,7 +124,7 @@ def check(browser, base, local, width, touch):
             layout('enterprise.html#preview')
         press(loc('#preview a[href="./guide.html#enterprise"]'))
         layout('guide.html#enterprise')
-        expect(loc('#enterprise')).to_contain_text('2.1 功能预览')
+        expect(loc('#enterprise')).to_contain_text('2.1 联网测试版')
         if issues:
             raise AssertionError(issues)
         print('PASS', width, 'touch' if touch else 'desktop', 'navigation, downloads, hashes and layout', flush=True)
