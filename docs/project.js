@@ -1,5 +1,10 @@
 'use strict';
 (() => {
+ // Keep old invitations pointing at the dedicated instructions.
+ if(location.hash==='#remote'){
+  location.replace('./guide.html#remote')
+  return
+ }
  const el=id=>document.getElementById(id)
  const fmt=v=>v.toLocaleString('en-US')
  const mib=1024*1024, per=5
@@ -107,6 +112,9 @@
   el('numBatches').textContent=fmt(Math.ceil(ready.length/5))+' 轮'
   el('caution').textContent=parsed.skipped?'另有 '+fmt(parsed.skipped)+' 个目录或条目被跳过，清单可能不完整。':''
   el('caution').hidden=!parsed.skipped
+  // A routing suggestion for complete inventories only, never a quota guarantee.
+  const complete=origin!=='示例数据'&&!parsed.skipped&&records.length===ready.length
+  el('minerTip').hidden=!(complete&&pages>0&&pages<2000&&ready.every(r=>r.pages<=600&&r.bytes<=200000000))
   el('query').value='';filter='all';cursor=0;draw()
   el('records').open=false
   error('')
@@ -247,22 +255,6 @@
  el('manual').onclick=()=>{
   showEstimate(!!manifest&&!el('planner').hidden)
   scrollToPanel('estimates')
- }
- const agent=document.querySelector('[data-use="ai"]')
- agent.onclick=()=>{
-  el('ai').hidden=!el('ai').hidden
-  agent.setAttribute('aria-expanded',String(!el('ai').hidden))
-  if(!el('ai').hidden)el('prepare').scrollIntoView({block:'nearest'})
- }
- if(location.hash==='#prepare')agent.click()
- for(const b of document.querySelectorAll('[data-copy]')){
-  const original=b.textContent
-  b.onclick=async()=>{
-   const target=el(b.dataset.copy)
-   try{await navigator.clipboard.writeText(target.textContent);b.textContent='已复制'}
-   catch{const range=document.createRange();range.selectNodeContents(target);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);b.textContent='内容已选中，请手动复制'}
-   setTimeout(()=>b.textContent=original,2400)
-  }
  }
  const val=id=>el(id).valueAsNumber
 

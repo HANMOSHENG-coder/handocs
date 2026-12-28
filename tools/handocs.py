@@ -1,8 +1,4 @@
-"""Offline HanDocs CLI for trusted inputs. Python 3.11 + pypdf on macOS/Linux.
-
-Keep inventory.py alongside this script. No OCR, network, submission, or execution
-of input files. Manifest checks protect against mix-ups, not a forged source.
-"""
+"""One customer CLI for local inventory, delivery checks and invited edge parsing."""
 import argparse
 import csv
 import hashlib
@@ -12,16 +8,25 @@ import logging
 import os
 from pathlib import Path
 import re
+import secrets
 import stat
 import struct
 import sys
 import zipfile
 import zlib
+from collections import Counter
 from contextlib import contextmanager, suppress
+from functools import partial
+
+if __name__ == "__main__":
+    if sys.version_info < (3, 11) or os.name != 'posix':
+        sys.exit('请在 macOS 或 Linux 使用 Python 3.11 或更新版本。')
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from pypdf import PdfReader
+from skill_recommend import recommendation
 
-from inventory import FILENAME, LIMIT, MAX_PAGES, SCHEMA, directory, walk
+from inventory import FILENAME, LIMIT, MAX_PAGES, SCHEMA, directory, inspect_pdf, walk
 
 
 MIB = 1 << 20
@@ -179,12 +184,17 @@ def count_pdf(data):
     return pages, "too_many_pages" if pages > MAX_PAGES else "ready"
 
 
-def inventory(folder, filename, out):
+def inventory(folder, filename, out, *, details=False, private=False):
     files = []
     if filename is None:
         skipped = walk(folder, files)
+    elif filename.lower().endswith(".pdf"):
+        skipped = 0
+        meta = os.stat(filename, dir_fd=folder, follow_symlinks=False)
+        pages, status = inspect_pdf(folder, filename, meta)
+        files.append(dict(path=filename, pages=pages, bytes=meta.st_size, status=status))
     else:
-        require(filename.lower().endswith(".zip"), "清点输入须为资料目录或 ZIP。")
+        require(filename.lower().endswith(".zip"), "清点输入须为 PDF、资料目录或 ZIP。")
         skipped = 0
         with regular(folder, filename) as src, archive(src) as (z, members):
             for path, entry in sorted(members.items()):
@@ -201,8 +211,18 @@ def inventory(folder, filename, out):
     require(len(data) <= 16 * MIB, "清单超过网页的 16 MiB 限制，请分开清点。")
     out.write(FILENAME, data)
     ready = [item for item in files if item["status"] == "ready"]
-    return dict(files=len(files), ready=len(ready), pages=sum(item["pages"] for item in ready),
-                issues=len(files)-len(ready), skipped=skipped, manifest=FILENAME)
+    result = dict(files=len(files), ready=len(ready), pages=sum(item["pages"] for item in ready),
+                  issues=len(files)-len(ready), skipped=skipped, manifest=FILENAME)
+    if details:
+        result["issueCounts"] = dict(Counter(item["status"] for item in files if item["status"] != "ready"))
+        result["totalPages"] = (sum(item["pages"] for item in files)
+                                if not skipped and all(item["pages"] is not None for item in files) else None)
+    advice = recommendation(result["pages"], max((item["pages"] for item in ready), default=0),
+                            max((item["bytes"] for item in ready), default=0),
+                            complete=not private and not skipped and len(files) == len(ready))
+    if advice:
+        result["recommendation"] = advice
+    return result
 
 
 def unique(pairs):
@@ -318,6 +338,8 @@ def organize(folder, filename, out):
 def run(command, source, destination):
     require(os.name == "posix", "当前版本支持 macOS 和 Linux。")
     path = Path(source).expanduser().absolute()
+    if sys.platform == "darwin" and path.parts[1:2] in (("var",), ("tmp",)):
+        path = Path("/private").joinpath(*path.parts[1:])
     is_dir = path.is_dir()
     require(".." not in Path(destination).parts, "请直接指定独立输出目录，不含上级跳转。")
     with directory(path if is_dir else path.parent) as folder:
@@ -334,17 +356,56 @@ def run(command, source, destination):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HanDocs 本地工具。只处理可信资料，不联网、不提交订单。")
-    parser.add_argument("command", choices=["inventory", "organize"],
-                        help="inventory 清点目录或 ZIP 内 PDF，organize 整理交付包与核对清单")
-    parser.add_argument("input", help="可信本地输入，路径不含符号链接")
-    parser.add_argument("output", help="资料目录外的独立新目录或空目录")
-    parser.add_argument("--json", action="store_true", help="只输出单行 JSON 摘要")
+    parser = argparse.ArgumentParser(description="HanDocs · 本地清点及整理，受邀后确认解析")
+    modes = parser.add_subparsers(dest="action", required=True)
+    for name, help_text in (("inventory", "离线清点 PDF、目录或 ZIP"), ("organize", "离线整理已下载的交付包")):
+        local = modes.add_parser(name, help=help_text)
+        local.add_argument("source", type=Path)
+        local.add_argument("output", type=Path)
+        if name == "inventory":
+            local.add_argument("--private", action="store_true", help="不推荐外部服务")
+        local.add_argument("--json", action="store_true", help="只输出单行 JSON 摘要")
+    for name, help_text in (("plan", "本地估算，提供邀请时查询接单设备"), ("run", "确认后提交并下载")):
+        job = modes.add_parser(name, help=help_text, allow_abbrev=False)
+        job.add_argument("source", type=Path)
+        job.add_argument("--output", type=Path)
+        access = job.add_mutually_exclusive_group(required=name == "run")
+        access.add_argument("--invitation", type=Path, help="本次客户邀请文件路径")
+        if name == "plan":
+            access.add_argument("--private", action="store_true", help="仅本地清点，不推荐外部服务")
+        job.add_argument("--json", action="store_true", default=True, help="默认输出 JSON")
+        if name == "run":
+            job.add_argument("--allow-public", action="store_true", required=True)
+            job.add_argument("--confirm", required=True, help="本次报价确认码")
     args = parser.parse_args()
     logging.getLogger("pypdf").setLevel(logging.CRITICAL + 1)
-    command = inventory if args.command == "inventory" else organize
+    os.umask(0o077)
+    if getattr(args, "invitation", None) is not None:
+        # Plain inventory/plan never import the network client or look for credentials.
+        import edge_customer
+        try:
+            result = edge_customer.run(args)
+        except edge_customer.Error as exc:
+            print(json.dumps(dict(ok=False, status=exc.status, error=str(exc)), ensure_ascii=False))
+            return 1
+        except (OSError, ValueError, TypeError, KeyError, RuntimeError, OverflowError, zipfile.BadZipFile):
+            print(json.dumps(dict(ok=False, error="请核对输入、权限、邀请和交付完整性。"), ensure_ascii=False))
+            return 1
+        print(json.dumps(dict(ok=True, **result), ensure_ascii=False))
+        return 0
+    command = (organize if args.action == "organize" else
+               partial(inventory, details=args.action == "plan", private=args.private))
     try:
-        result = run(command, args.input, args.output)
+        if not args.output:
+            args.output = args.source.expanduser().absolute().with_name("HanDocs-清点-"+secrets.token_hex(4))
+        args.output = args.output.expanduser().absolute()
+        if sys.platform == "darwin" and args.output.parts[1:2] in (("var",), ("tmp",)):
+            args.output = Path("/private").joinpath(*args.output.parts[1:])
+        result = run(command, args.source, args.output)
+        if args.action == "plan":
+            result.update(mode="local", uploaded=False, readable=result["ready"], ready=False,
+                          simulatedCNY=f"{result['pages']/100:.2f}",
+                          output=str(args.output), manifest=str(args.output/FILENAME))
     except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, zlib.error,
             struct.error, OverflowError, csv.Error, EOFError) as exc:
         message = str(exc) if isinstance(exc, Rejected) else "请检查格式、压缩包、真实路径、权限和磁盘空间。"
@@ -355,9 +416,11 @@ def main():
         return 1
     if args.json:
         print(json.dumps(dict(ok=True, **result), ensure_ascii=False))
-    elif command is inventory:
+    elif args.action == "inventory":
         print("共 {files} 份 PDF，可安排 {ready} 份、{pages} 页，需检查 {issues} 份，"
               "另跳过 {skipped} 项。\n已生成 {manifest}，含相对路径，请留在本机。".format(**result))
+        if advice := result.get("recommendation"):
+            print(advice["note"], advice.get("url", ""))
     else:
         print("已核对 {batches} 个文稿包（{documents} 份文稿）和 {knowledge} 个知识库包，"
               "另检查 {reviews} 份核对清单的格式。\n请打开 {index}。".format(**result))

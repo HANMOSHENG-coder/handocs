@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./guide.css">
   <script defer src="./shell.js"></script>
+  <script src="./skill-copy.js" defer></script>
   <script defer src="./guide.js"></script>
 </head>
 <body>
@@ -28,10 +29,11 @@
     <p id="guideCount" role="status" hidden></p>
     <nav id="manual-results" aria-label="搜索结果" hidden></nav>
     <nav id="manual-nav" aria-label="技术文档目录">
-      <h2>客户 · 浏览器</h2>
+      <h2>客户 · 浏览器与 AI 助手</h2>
       <a href="#customer">核对一份样本</a>
       <a href="#inventory">清点资料与费用试算</a>
       <a href="#skill">CLI 与 AI Skill</a>
+      <a href="#remote">受邀远程解析</a>
       <a href="#submit">上传、报价与授权</a>
       <a href="#accept">验收与知识库导出</a>
       <a href="#batch">万页项目怎么排批</a>
@@ -62,7 +64,7 @@
         <tr><th scope="row">2</th><td>835267</td><td>63.2 kW</td><td>待复核</td></tr></tbody>
       </table>
       <p>第二页的「待复核」是原件中的设备状态。两页的六个字段都与原件一致。可前往 <a href="https://mineru.net/" target="_blank" rel="noreferrer">MinerU 官网</a>查看复杂表格和公式示例。</p>
-      <p class="manual-note"><strong>使用范围</strong>　公开站可试算并查看示例。上传、报价、验收仅在受邀工作台进行。外地 Windows 直连联测只处理内置样本，不接收客户文件。</p>
+      <p class="manual-note"><strong>使用范围</strong>　公开站可在本地试算并查看示例。受邀客户使用 HanDocs Skill，服务商使用 Windows 远程接单端。双方的邀请文件请分别保管。</p>
     </section>
     <section id="inventory" data-keys="文件夹 ZIP 费用 价格 时间 试算 清单 PDF 拖放">
       <h2>清点资料与费用试算</h2>
@@ -73,25 +75,25 @@
         <li>展开「调整单价与处理速度」。默认按每页 0.01 元、4 台设备、每页 2 至 5 秒模拟。页图依次发出，发送和解析可重叠。网络带宽或页数会限制增加设备带来的提速。这些参数不代表可用设备数或已验证的交期。</li>
         <li>下载试算结果。还可以展开「逐份检查与导出」，下载排批表或 JSON，回到网页点「导入清单」继续试算。清单上限 16 MiB，包含相对文件名，请留在本机。刷新页面会清空当前记录。</li>
       </ol>
-      <p>还没拿到文件时，可直接<a href="./project.html#estimates">填写份数与平均页数</a>。只有受邀工作台可以提交任务。工作台报价可能按档计价或包含每份最低费用，请在授权前核对。</p>
+      <p>还没拿到文件时，可直接<a href="./project.html#estimates">填写份数与平均页数</a>。提交解析任务需要邀请。工作台报价可能按档计价或包含每份最低费用，请在授权前核对。</p>
     </section>
     <section id="skill" data-keys="AI Agent Skill 命令行 CLI Python 清点 ZIP 归档 交付 本地 整理">
-      <h2>用 CLI 或 AI Skill 处理本地资料</h2>
-      <p><a href="./handocs-skill.zip" download>下载 HanDocs Skill 和命令行工具 ↓</a>　适用于 macOS、Linux 和 Python 3.11，已附 pypdf。解压整个文件夹，保留 <code>SKILL.md</code> 与 <code>scripts</code> 的相对位置。工具无需平台账号，离线运行。</p>
-      <h3>交给本地助手</h3>
-      <p>让支持本机文件和命令的助手读取解压后的 <code>handocs/SKILL.md</code>。使用 Codex 时也可把完整的 <code>handocs</code> 目录放到 <code>~/.codex/skills/</code> 下。仅向有权限且适合处理该资料的助手提供路径。普通网页聊天无法直接访问本地目录。</p>
-      <div class="manual-copy">
-        <div><span>清点指令</span><button type="button" data-copy="inventoryPrompt">复制指令</button></div>
-        <p id="inventoryPrompt">请用 $handocs 在本机清点「资料目录或 ZIP」，生成一份可以导入网页的清单。只汇总可处理页数、异常和跳过数量，按每页 0.01 元试算预算。不上传、不提交任务。</p>
+      <h2>安装 HanDocs Skill</h2>
+      <p>同一个 Skill 可在本机清点、估算和整理交付文件，整个过程无需联网。收到客户邀请后，还能<a href="#remote">调用边缘设备解析</a>。</p>
+      <ol>
+        <li><a href="./handocs-skill.zip" download>下载 Skill ↓</a>　解压后安装到本地 AI 助手。使用 Codex 时，把整个 <code>handocs</code> 文件夹放进 <code>~/.codex/skills/</code>，再开启新对话。</li>
+        <li><strong>复制指令</strong>，粘贴到助手对话里。等助手询问时，再提供 PDF、文件夹或 ZIP 的真实路径。</li>
+      </ol>
+      <div class="manual-copy skill-actions">
+        <div><span>清点 PDF 并推荐解析方式</span><button type="button" data-skill-copy="inventory">复制指令</button></div>
+        <div><span>整理交付文件</span><button type="button" data-skill-copy="organize">复制指令</button></div>
       </div>
-      <div class="manual-copy">
-        <div><span>整理指令</span><button type="button" data-copy="organizePrompt">复制指令</button></div>
-        <p id="organizePrompt">请用 $handocs 检查「已下载的交付目录」内的文稿包、知识库包和核对清单，保留原文件，在新的独立目录生成可浏览的交付索引。</p>
-      </div>
+      <p>适用于 macOS 或 Linux，需要 Python 3.11 及以上版本。助手须能读取本机文件和运行命令。请使用不含符号链接的路径。</p>
+      <p>清点后，在<a href="./project.html">批量解析</a>页点「导入清单」，选择 <code>handocs-manifest.json</code> 即可试算用时。完整清点后若少于 2,000 页，且每份不超过 600 页和 200 MB，可先试<a href="https://mineru.net/OpenSourceTools/Extractor" target="_blank" rel="noreferrer">MinerU 官方解析</a>。这是选用建议，实际额度以官方页面为准。请勿外发敏感资料。</p>
       <h3>自己在终端运行</h3>
       <p>在解压后的 <code>handocs</code> 目录执行以下命令。把引号内路径替换成真实路径，不要用软链接。输出请选择资料目录以外的新目录或空目录。需要机器可读摘要时，在命令末尾加 <code>--json</code>。</p>
       <div class="manual-copy">
-        <div><span>清点目录或单个 ZIP</span><button type="button" data-copy="inventoryCode">复制命令</button></div>
+        <div><span>清点单份 PDF、目录或 ZIP</span><button type="button" data-copy="inventoryCode">复制命令</button></div>
         <code id="inventoryCode">python3 -B scripts/handocs.py inventory "资料目录或ZIP" "清点结果目录"</code>
       </div>
       <p>工具递归清点目录下的 PDF。目录内的 ZIP 请单独传入。清单文件名为 <code>handocs-manifest.json</code>。若有跳过项，检查权限和链接后再核对总页数。</p>
@@ -101,6 +103,18 @@
       </div>
       <p>可以先把<a href="./examples.html">三个交付样例</a>下载到同一个空文件夹试用。工具只处理当前层的交付 ZIP 和名为 <code>review.csv</code> 或 <code>HanDocs-review-*.csv</code> 的核对表。也支持传入单个文件。每次最多 1,000 份，交付 ZIP 每包压缩后不超过 128 MiB、展开不超过 256 MiB，总展开不超过 2 GiB。</p>
       <p>打开结果目录中的 <code>index.md</code> 浏览文稿和笔记。ZIP 的文件大小与 SHA-256 按包内清单比对，独立 CSV 只检查格式。仍须核实文件来源和识别质量。校验失败时请保留原件，重新获取对应交付包。</p>
+    </section>
+    <section id="remote" data-keys="受邀 远程解析 邀请 下载 联测 Skill AI Obsidian">
+      <h2>受邀远程解析</h2>
+      <p>仅限可公开的测试 PDF。先<a href="#skill">安装 HanDocs Skill</a>，已安装最新版可直接使用。请确保本地 AI 助手能联网。</p>
+      <ol>
+        <li>向运营获取 <code>客户邀请.json</code>，保存在待解析目录之外。请勿把邀请文件的内容粘贴到聊天里。</li>
+        <li>复制指令，告诉助手资料和邀请文件的路径。助手会查询指定设备，列出页数、模拟费用和接收范围，等你确认后再上传。</li>
+      </ol>
+      <div class="manual-copy skill-actions">
+        <div><span>远程解析并下载结果</span><button type="button" data-skill-copy="remote">复制指令</button></div>
+      </div>
+      <p class="manual-note"><strong>提交前请核对资料范围。</strong>　运营方 Mac 会收到完整 PDF，指定设备可以看到每页图像。确认后助手会自动下单、验收和下载，完整性检查不保证识别文字无误。每轮最多 30 分钟，限去重后 10 份 PDF、80 页、100 MiB，费用仅供试算。首次建议用一至三页。结束前请检查本地 ZIP 和索引。</p>
     </section>
     <section id="submit" data-keys="隐私 文件限制 续传 价格 邀请">
       <h2>上传、报价与授权</h2>
@@ -140,7 +154,7 @@
     <section id="windows" data-keys="算力伙伴 供应商 服务商 配置 要求 硬件 x64 显卡 门槛">
       <div class="manual-kicker">算力伙伴指南　/　Windows 接单端</div>
       <h2>这台电脑能参与联测吗？</h2>
-      <p class="manual-lead">在网页上激活账号和管理设备，在接单端运行 MinerU。首次联测推荐 Windows x64 和专用离线包。全程只处理内置模拟扫描件。</p>
+      <p class="manual-lead">首次联测推荐 Windows x64 和专用离线包，用内置模拟扫描件验证设备。已完成离线自检并收到设备邀请的伙伴，可直接查看<a href="#remote-worker">远程接单步骤</a>。</p>
       <dl>
         <dt>处理器</dt><dd>使用 x64 CPU，无需独立显卡。尚未公布最低核数、内存或速度门槛，以两页自检和平台校准为准。</dd>
         <dt>系统组件</dt><dd>64 位 Windows PowerShell 5.1、系统自带的 <code>tar.exe</code> 与 <code>curl.exe</code>、Microsoft Visual C++ v14 x64 运行库。</dd>
@@ -153,6 +167,13 @@
     <section id="install" data-keys="安装包 下载 离线 ZIP 联网 exe 获取 签名">
       <h2>获取和安装接单端</h2>
       <p>公开站不提供通用安装包。向邀请人说明系统版本、CPU 架构、内存、可用空间和开机时段，约好联测时间。无需提供管理员密码、远程控制权限或密钥。</p>
+      <h3 id="remote-worker">已装好离线版，参加受邀远程解析</h3>
+      <p>仅用于授权公开页联测。先确认你同意用这台电脑接收整页图像、在本机识别并回传文字。分成只做模拟记账。</p>
+      <ol>
+        <li>使用原 Windows 用户，关闭旧接单窗口。收到 <code>HanDocs-Windows-远程接单.zip</code> 后核对来源并全部解压到新文件夹。</li>
+        <li>将单独收到的 <code>设备邀请.json</code> 放在 <code>Start-HanDocs.cmd</code> 旁边。双击启动文件，核对平台地址和接单约定，同意后输入 <code>Y</code> 并回车。</li>
+        <li>等待两页自检和平台确认，保持窗口打开即可接单。沿用已有模型，无需再下载。按 <code>Ctrl+C</code> 退出。不要保存、转发页面或分享邀请。</li>
+      </ol>
       <h3>推荐使用专用离线包</h3>
       <p>先向运营取得本次站点专用 ZIP，约 627 MB，并另行获取完整 SHA-256 校验值。<strong>先拿好包，再请运营发账号邀请</strong>，避免在下载时错过激活时间。离线包仅省去安装期间的依赖下载，登录、配对和回传仍需联网。</p>
       <ol>

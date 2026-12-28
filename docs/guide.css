@@ -174,9 +174,11 @@
   text-align: right;
 }
 .manual-copy button:hover {text-decoration: underline; text-underline-offset: 3px}
-.manual-copy :is(code, p) {display: block; margin: 0; color: var(--ink); user-select: text}
-.manual-copy code {white-space: pre-wrap}
-.manual-copy p {font-size: 15px}
+.manual-copy code {display: block; color: var(--ink); user-select: text; white-space: pre-wrap}
+.manual-copy.skill-actions {padding-block: 4px}
+.skill-actions > div {margin: 0; font-size: 14px; color: var(--ink); flex-wrap: wrap; gap: 0 10px}
+.skill-actions > div + div {border-top: 1px solid var(--line)}
+.skill-actions button {min-height: 44px}
 @media (max-width: 870px) {
   .manual {grid-template-columns: minmax(0,1fr); gap: 32px; padding-block: 23px 55px}
   .manual-side {padding: 0 0 21px; border-right: none; border-bottom: 1px solid var(--line); position: static; max-height: none; overflow: visible}
@@ -206,7 +208,7 @@
 }
 @media print {
   .manual {display: block; width: auto; padding: 0}
-  .manual-side, .site-head, .site-foot, .manual-copy button, .manual-next {display: none}
+  .manual-side, .site-head, .site-foot, .manual-copy button, .skill-actions, .manual-next {display: none}
   .manual-content {font-size: 11pt}
   .manual-content h2, .manual-content h3 {break-after: avoid}
   .manual-content table, .manual-copy {break-inside: avoid}

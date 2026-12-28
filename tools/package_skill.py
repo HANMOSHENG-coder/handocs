@@ -1,4 +1,4 @@
-"""Build the offline Skill from an explicit allowlist. No downloads or user data."""
+"""Build the unified HanDocs Skill from an explicit allowlist. No downloads or user data."""
 import base64
 import hashlib
 from importlib.metadata import distribution
@@ -16,7 +16,9 @@ def bundle():
         raise ValueError('需用 pypdf 6.21.3 构建离线包。')
     skill = ROOT / 'skills' / 'handocs'
     files = {key:(skill/key).read_bytes() for key in ['SKILL.md', 'agents/openai.yaml']}
-    for name in ['handocs.py', 'inventory.py']:
+    for name in ['handocs.py', 'inventory.py', 'skill_recommend.py', 'edge_customer.py', 'edge_link.py',
+                 'skill_inputs.py', 'skill_delivery.py', 'knowledge_verify.py', 'knowledge_notes.py',
+                 'knowledge_split.py']:
         files['scripts/'+name] = (ROOT/'tools'/name).read_bytes()
     # Only ship the installed distribution's own Python modules and license.
     for path in dep.files:

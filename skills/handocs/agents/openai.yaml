@@ -1,4 +1,4 @@
 interface:
   display_name: "HanDocs"
-  short_description: "本地清点 PDF 和 ZIP，校验并整理 HanDocs 交付包"
-  default_prompt: "请用 $handocs 清点指定资料，列出可处理页数和异常文件数。"
+  short_description: "清点 PDF、试算费用，有客户邀请时调用边缘设备解析并自动下载笔记"
+  default_prompt: "请用 $handocs 清点我的 PDF 并推荐处理方式，若我选择受邀解析，等我确认后再上传和下载结果。"

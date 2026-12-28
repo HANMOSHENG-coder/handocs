@@ -136,6 +136,7 @@ def verify(browser, base, width, sample, save):
         expect(loc('.site-nav [aria-current=page]')).to_have_attribute('href', './index.html')
         expect(loc('.hero h1')).to_contain_text('大批量文档解析')
         expect(loc('.hero p')).to_contain_text('MinerU')
+        expect(loc('a[href="./project.html#prepare"]')).to_be_visible()
         for dest, action, heading in [('project', '我要解析文档', '我有大量文档'),
                                       ('partner', '我要提供算力', '我有闲置算力')]:
             link = f'a[href="./{dest}.html"]'
@@ -194,11 +195,70 @@ def verify(browser, base, width, sample, save):
             loc('.note-index button').nth(n).click()
             expect(loc('#excerpt > div:visible')).to_contain_text(excerpt)
         visit('project')
+        # Both actions are available without expanding a disclosure, even on a phone.
+        copy = loc('#ai [data-skill-copy=inventory]')
+        expect(copy).to_be_in_viewport()
+        expect(loc('#ai a[download]')).to_be_in_viewport()
+        expect(loc('#prepare a,#prepare button')).to_have_count(2)
+        expect(loc('#prepare input,#prepare textarea,#prepare .choice-bar')).to_have_count(0)
+        expect(loc('body')).not_to_contain_text('$handocs')
+        # Exercise both clipboard paths without touching the tester's own clipboard.
+        page.evaluate("""() => { Object.defineProperty(navigator, 'clipboard', {
+            configurable: true, value: { writeText: async t => {window.copied = t} }
+        }) }""")
+        copy.click()
+        expect(loc('#copyStatus')).to_contain_text('已复制')
+        instruction = page.evaluate("window.copied")
+        assert '$handocs ' in instruction and '先问我' in instruction and '本机清点' in instruction
+        assert '客户邀请文件路径' in instruction and '等我确认再上传' in instruction and '下载 ZIP' in instruction
+        expect(loc('body')).not_to_contain_text('$handocs')
+        page.evaluate("() => { navigator.clipboard.writeText = async () => { throw new Error('denied') } }")
+        copy.click()
+        expect(loc('#copyStatus')).to_contain_text('剪贴板')
+        expect(loc('body')).not_to_contain_text('$handocs')
+        expect(copy).to_have_text('复制指令')
+        layout()
         expect(loc('#price')).to_have_text('¥100.00')
         expect(loc('#duration')).to_contain_text('小时')
         expect(loc('#records')).to_be_hidden()
+        # Show the opt-in external suggestion only for complete, eligible inventories.
+        tip = loc('#minerTip')
+        expect(tip).to_be_hidden()
+        expect(tip.locator('a')).to_have_attribute('href', 'https://mineru.net/OpenSourceTools/Extractor')
+        expect(tip.locator('a')).to_have_attribute('rel', 'noreferrer')
+        def review(pages, *, size=500, skipped=0, unreadable=False):
+            files = [dict(path=f'{i}.pdf', status='ready', pages=n, bytes=size) for i,n in enumerate(pages)]
+            if unreadable:
+                files.append(dict(path='locked.pdf', status='encrypted', pages=None, bytes=size))
+            body = dict(schema='handocs.inventory.v1', files=files, skipped=skipped)
+            loc('#sourceFile').set_input_files({"name":"pages.json","mimeType":"application/json",
+                                               "buffer":json.dumps(body).encode()})
+            expect(loc('#inventory')).to_have_attribute('aria-busy','false')
+            expect(loc('#numPages')).to_have_text(f'{sum(pages):,} 页')
+        review([600,600,600,199], size=200_000_000)
+        expect(tip).to_be_visible()
+        layout()
+        loc('#manual').click()
+        expect(tip).to_be_hidden()
+        loc('#manual').click()
+        expect(tip).to_be_visible()
+        review([600,600,600,200])
+        expect(tip).to_be_hidden()
+        review([601])
+        expect(tip).to_be_hidden()
+        review([1], size=200_000_001)
+        expect(tip).to_be_hidden()
+        review([1])
+        expect(tip).to_be_visible()
+        review([1], skipped=1)
+        expect(tip).to_be_hidden()
+        review([2], unreadable=True)
+        expect(tip).to_be_hidden()
+        review([])
+        expect(tip).to_be_hidden()
         loc('#demo').click()
         expect(loc('#origin')).to_have_text('示例数据')
+        expect(tip).to_be_hidden()
         expect(loc('#numWarn')).to_have_text('3 份')
         loc('#issues').click()
         loc('[data-filter=check]').click()
@@ -240,8 +300,6 @@ def verify(browser, base, width, sample, save):
         loc('#startOver').click()
         expect(loc('#records')).to_be_hidden()
         expect(loc('#origin')).to_have_text('手动试算')
-        loc('[data-use=ai]').click()
-        expect(loc('#prompt')).to_be_visible()
         loc('#fileN').fill('200')
         expect(loc('#summary')).to_contain_text('100,000')
         expect(loc('#summary')).to_contain_text('40 轮')
@@ -276,6 +334,7 @@ def verify(browser, base, width, sample, save):
             expect(loc('#numPages')).to_have_text('2 页')
             expect(loc('#numWarn')).to_have_text('1 份')
             expect(loc('#price')).to_have_text('¥0.02')
+            expect(tip).to_be_hidden()
             loc('#issues').click()
             expect(loc('#list')).to_contain_text('清点.zip/资料/空.pdf')
             loc('#files').set_input_files({"name":"失败.zip","mimeType":"application/zip","buffer":b"bad zip"})
@@ -290,6 +349,7 @@ def verify(browser, base, width, sample, save):
             loc('#drop').dispatch_event('drop', {"dataTransfer":drag})
             expect(loc('#numTotal')).to_have_text('1 份')
             expect(loc('#numPages')).to_have_text('2 页')
+            expect(tip).to_be_visible()
             loc('#records summary').click()
             local_file = get_file('#exportList')
             loc('#sourceFile').set_input_files({"name":"清点.json","mimeType":"application/json",
@@ -322,6 +382,28 @@ def verify(browser, base, width, sample, save):
         page.reload()
         expect(loc('#examples .proof')).to_be_visible()
         visit('guide')
+        loc('#guideQuery').fill('受邀远程解析')
+        loc('#manual-results a[href="#remote"]').click()
+        expect(loc('#remote')).to_contain_text('客户邀请.json')
+        expect(loc('#remote a[href="#skill"]')).to_be_visible()
+        expect(loc('#skill a[download]')).to_have_attribute('href', './handocs-skill.zip')
+        page.evaluate("""() => { Object.defineProperty(navigator, 'clipboard', {
+            configurable: true, value: { writeText: async t => {window.copied = t} }
+        }) }""")
+        for task, expected in [('remote', '等我确认再上传'), ('inventory', '本机清点'),
+                               ('organize', '交付索引')]:
+            btn = loc(f'[data-skill-copy="{task}"]')
+            btn.click()
+            expect(btn).to_contain_text('已复制')
+            text = page.evaluate('window.copied')
+            assert expected in text and '先问我' in text and '$handocs ' in text
+            if task == 'inventory':
+                assert text == instruction
+            if task == 'remote':
+                assert '邀请文件' in text and '下载 ZIP' in text
+            expect(loc('body')).not_to_contain_text('$handocs')
+            layout()
+        expect(loc('#remote a[download]')).to_have_count(0)
         loc('#guideQuery').fill('409')
         expect(loc('#manual-results')).to_contain_text('常见故障')
         loc('#manual-results a[href="#troubleshoot"]').click()

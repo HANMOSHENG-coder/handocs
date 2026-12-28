@@ -34,14 +34,22 @@ GitHub Pages 的发布源是 main 分支下的 docs。切换本地评审分支�
 
 ## 命令行与 Skill
 
-[下载离线包](docs/handocs-skill.zip)并解压，使用 macOS 或 Linux 上的 Python 3.11，在解压得到的 handocs 目录运行。包内已含 pypdf 6.21.3。可将整个 handocs 目录放入本地助手的技能目录，或让助手读取 SKILL.md。详见[使用指南](docs/guide.html#skill)。
+[下载 HanDocs Skill](docs/handocs-skill.zip) 并解压为一个 `handocs` 文件夹。适用于 macOS、Linux 和 Python 3.11+，包内已附 pypdf。将文件夹安装到本地助手，按[使用指南](docs/guide.html#skill)操作。升级旧版请先备份。客户只安装一次，邀请文件单独发放，无需另装接单端或 MinerU。
+
+- **无邀请** 在本机清点 PDF、目录或 ZIP 并估算费用。清点完整、少于 2,000 页且每份在 600 页和 200 MB 以内时，若资料适合外发，可先试 [MinerU 官方在线解析](https://mineru.net/OpenSourceTools/Extractor)。这是建议阈值。[官方精准解析 API 文档](https://mineru.net/doc/docs/)说明超过每日高优额度会降低优先级。HanDocs 不代传、不读取官方账号、不保证可用额度。
+- **有客户邀请** 用相同的 `$handocs` 预览设备与报价。仅限可公开的测试 PDF，运营方 Mac 收到原件，指定边缘设备能看到每页内容。等用户同意外发和自动验收后再提交，完成后下载 ZIP、Markdown 和 Obsidian 笔记。联测每轮限 30 分钟、10 份去重文档、80 页及 100 MiB。尚未验证大批量解析交期。
+- **只做本地处理** 给 `plan` 加 `--private`，不使用邀请或推荐外部服务。估算或清点不会自行开始解析。
+
+手动使用时，在解压后的 `handocs` 目录运行。两种预览按需选择，邀请文件放在输入目录之外。
 
 ```sh
-python3 -B scripts/handocs.py inventory "资料目录或ZIP" "清点结果目录" --json
-python3 -B scripts/handocs.py organize "交付目录或交付ZIP" "整理结果目录" --json
+python3 -IBS scripts/handocs.py plan "资料路径"
+python3 -IBS scripts/handocs.py plan "公开测试资料路径" --invitation "客户邀请.json"
+python3 -IBS scripts/handocs.py inventory "资料目录或ZIP" "清点结果目录" --json
+python3 -IBS scripts/handocs.py organize "交付目录或交付ZIP" "整理结果目录" --json
 ```
 
-清点指定目录下的 PDF 或单独的 ZIP，生成 handocs-manifest.json。整理命令核对交付 ZIP 齐全性和文件摘要，独立核对表只检查格式，生成分包目录与 index.md。输入须可信，使用不含符号链接的真实路径和独立的新目录或空目录。清单与 CSV 包含相对文件名，请留在本机。
+受邀预览通过后，助手会核对清单、报价和授权，确认后带上本次确认码执行 `run`。已知文件名和相对路径仅供用户在本机查看。清点生成的 `handocs-manifest.json` 可导入网页。已有的批量文稿包、知识库 ZIP 和核对 CSV 可用 `organize` 整理到独立的新目录。独立 CSV 只检查格式。受邀解析所得的 `HanDocs.zip` 已含索引，可直接解压阅读。
 
 ## 本地构建与验证
 
