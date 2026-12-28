@@ -2,6 +2,16 @@
 (() => {
  document.documentElement.classList.add('interactive')
  const id = name => document.getElementById(name)
+ const screens = document.querySelectorAll('#preview button[data-screen]')
+ function showScreen(button) {
+  for (const item of screens) {
+   item.setAttribute('aria-pressed', String(item === button))
+   id(item.dataset.screen).hidden = item !== button
+  }
+ }
+ for (const button of screens) button.onclick = () => showScreen(button)
+ showScreen(screens[0])
+ document.querySelector('#preview .choice-bar').hidden = false
  const nightNote = id('shift-note').textContent
  const shifts = document.querySelectorAll('button[data-shift]')
  for (const button of shifts) button.onclick = () => {
@@ -59,7 +69,7 @@
    item.querySelector('.instruction').textContent)
   const steps = [...document.querySelectorAll('.steps li')].map(item =>
    '- [ ] ' + item.querySelector('h3').textContent + '。' + item.querySelector('p').textContent)
-  const text = ['HanDocs 企业内网试点清单', '',
+  const text = ['HanDocs 2.0 联网试用版 · 企业内网试点清单', '',
    '- [ ] 只在可信内网试跑。核对授权范围、设备名单和资料留存要求，同组设备可见完整页图。',
    '- [ ] 按设备选择安装包，核对下载来源和 SHA-256 校验值。首次需联网准备运行组件。Mac 和 Windows 可从应用内下载、离线导入或从获批内网主机获取模型。',
    ...installs,

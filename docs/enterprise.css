@@ -8,6 +8,9 @@ main .lead{margin-top:16px;font-size:clamp(16px,1.45vw,19px);color:var(--muted);
 .hero{padding-top:clamp(34px,6vh,70px)}
 .release{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 11px;margin-bottom:15px;font-size:14px;font-weight:600;color:var(--muted)}
 .release span{border-left:1px solid #d9dde5;padding-left:11px;line-height:1.15;color:var(--accent)}
+.release a{padding-block:9px}
+.release b{display:inline-block;transition:transform .25s var(--ease)}
+.release a:hover b{transform:translateY(3px)}
 .hero .lead{max-width:33em;margin-inline:auto}
 .lead span,.instruction span,.steps span{display:inline-block}
 .steps span{max-width:100%}
@@ -32,7 +35,16 @@ main .cta.outline:hover{background:var(--soft)}
 .choice-bar{margin:18px auto 0}
 .choice-bar button{min-height:38px}
 #shift-note{font-size:15px;margin:15px auto 0;color:var(--muted);text-wrap:balance}
-#download,#estimate,#pilot{width:min(100%,874px);margin:clamp(90px,11vw,140px) auto 0;scroll-margin-top:20px}
+#preview,#download,#estimate,#pilot{width:min(100%,874px);margin:clamp(90px,11vw,140px) auto 0;scroll-margin-top:20px}
+#preview .choice-bar{margin-top:28px}
+#preview figure{margin:14px auto 0}
+#preview figcaption{font-size:15px;text-wrap:balance;color:var(--muted);margin:0 auto 24px}
+#preview figure a{display:block;cursor:zoom-in}
+#preview img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #2328310d}
+#preview .minor{margin-top:20px}
+#preview .minor a,.availability a{color:var(--green);font-weight:600;white-space:nowrap}
+#preview .minor a:hover,.availability a:hover{text-decoration:underline;text-underline-offset:4px}
+.availability{font-size:15px;color:var(--muted);margin-top:6px;text-wrap:balance}
 #download{width:min(100%,1080px)}
 .platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:46px auto 36px}
 .platforms article{padding:4px 20px;min-width:0}
@@ -121,6 +133,9 @@ details p{text-align:left;line-height:1.95;margin:11px 0}
  .steps li:not(:last-child)::after{left:15px;top:37px}
 }
 @media(max-width:560px){
+ #preview figcaption,.availability{font-size:14px}
+ #preview img{border-radius:9px}
+ #preview .choice-bar button{min-height:38px}
  main .lead{font-size:15px}
  .release{font-size:13px}
  .platforms :is(p,details){grid-column:1/4}

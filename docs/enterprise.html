@@ -3,16 +3,16 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
- <meta name="description" content="下载 HanDocs 企业私有集群，用 Mac 或 Windows 创建企业，邀请办公室电脑在公司内网用 MinerU 批量解析 PDF，按原目录取回 Markdown。">
+ <meta name="description" content="预览 HanDocs 企业私有集群 2.1 工作台。选择 PDF 目录，用一台电脑或内网算力组批量解析，按原目录取回 Markdown。提供 2.0 联网试用版下载。">
  <meta name="referrer" content="no-referrer">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
- <title>HanDocs 企业私有集群 · 下载安装与工期估算</title>
+ <title>HanDocs 企业私有集群 2.1 预览 · 工作台、工期估算与下载</title>
  <link rel="icon" href="./brand.svg">
  <link rel="stylesheet" href="./base.css">
- <link rel="stylesheet" href="./enterprise.css">
- <script defer src="./shell.js"></script>
+ <link rel="stylesheet" href="./enterprise.css?v=2.1">
+ <script defer src="./shell.js?v=2.1"></script>
  <script defer src="./art.js"></script>
- <script defer src="./enterprise.js?v=2.0.0-preview.1"></script>
+ <script defer src="./enterprise.js?v=2.1"></script>
 </head>
 <body>
 <header class="site-head" data-page="enterprise">
@@ -20,9 +20,9 @@
 </header>
 <main>
  <section class="hero" aria-labelledby="headline">
-  <p class="release">HanDocs 企业私有集群 <span>2.0 公开试用</span></p>
+  <p class="release">HanDocs 企业私有集群 <span><a href="#preview">2.1 工作台预览 <b aria-hidden="true">↓</b></a></span></p>
   <h1 id="headline">下班后，<wbr>让<em>办公室电脑</em><wbr>一起解析文档</h1>
-  <p class="lead">用 Mac 或 Windows 安排夜班，让 MinerU 在公司内网批量解析 PDF。<br>早上取回按原目录整理的 Markdown 压缩包。</p>
+  <p class="lead"><span>用 Mac 或 Windows 安排夜班，</span><span>让 MinerU 在内网批量解析 PDF。</span><br><span>早上取回按原目录整理的 Markdown 压缩包。</span></p>
   <div class="actions">
    <a class="cta" href="#download">下载安装 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path id="download-icon" d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></a>
    <a class="cta outline" href="#estimate">估算需要几晚 <span aria-hidden="true">↓</span></a>
@@ -87,9 +87,41 @@
   </figure>
  </section>
 
+ <section id="preview" aria-labelledby="preview-title">
+  <h2 id="preview-title">HanDocs 2.1 工作台预览</h2>
+  <p class="lead"><span>登录后直接进入「解析任务」。</span><span>先用一台电脑，也可以邀请同事一起处理。</span></p>
+  <div class="choice-bar" role="group" aria-label="切换工作台截图" hidden>
+   <button type="button" data-screen="task" aria-pressed="true" aria-controls="task">安排解析</button>
+   <button type="button" data-screen="schedule" aria-pressed="false" aria-controls="schedule">临时开放</button>
+   <button type="button" data-screen="result" aria-pressed="false" aria-controls="result">取回结果</button>
+  </div>
+  <div aria-live="polite">
+   <figure id="task">
+    <figcaption>选好文件夹，先看页数和预计用时。选「仅此电脑」或算力组，再决定立即开始还是每天定时运行。</figcaption>
+    <a href="./enterprise-2.1/task.png" target="_blank" rel="noopener" aria-label="查看安排解析的完整截图">
+     <img src="./enterprise-2.1/task.png" width="1160" height="780" loading="lazy" alt="解析任务草稿里可以选择处理设备、运行时间，查看估算并确认任务">
+    </a>
+   </figure>
+   <figure id="schedule">
+    <figcaption>临时开放 1 或 2 小时，确认前先看哪些任务能开始。定时任务不会提前，已暂停的任务也不会自动恢复。</figcaption>
+    <a href="./enterprise-2.1/schedule.png" target="_blank" rel="noopener" aria-label="查看临时开放的完整截图">
+     <img src="./enterprise-2.1/schedule.png" width="1100" height="740" loading="lazy" alt="设备与分组页面列出临时开放的截止时间、受影响任务、空闲电脑和已领取页数">
+    </a>
+   </figure>
+   <figure id="result">
+    <figcaption>每批完成后自动打包为 ZIP。打开结果目录，按原来的文件夹结构查看 Markdown 和核对清单。</figcaption>
+    <a href="./enterprise-2.1/result.png" target="_blank" rel="noopener" aria-label="查看解析完成的完整截图">
+     <img src="./enterprise-2.1/result.png" width="1160" height="780" loading="lazy" alt="解析任务列表显示样例已完成并归档，可直接打开结果目录">
+    </a>
+   </figure>
+  </div>
+  <p class="minor">点击截图可放大查看。<a href="./guide.html#enterprise">阅读 2.1 使用指南 →</a></p>
+ </section>
+
  <section id="download" aria-labelledby="download-title">
   <h2 id="download-title">下载 HanDocs</h2>
-  <p class="lead"><span>管理员和员工安装同一款应用。</span><span>首次联网准备，之后在公司内网解析。</span></p>
+  <p class="lead"><span>当前提供 <strong>2.0 联网试用版</strong>。</span><span>首次联网安装，之后在内网解析。</span></p>
+  <p class="availability">2.1 联网版和完整离线版暂未开放下载。<a href="#preview">预览 2.1 工作台 ↑</a></p>
   <div class="platforms">
    <article>
     <svg class="machine" viewBox="0 0 48 44" aria-hidden="true">
@@ -176,16 +208,16 @@
     <p id="batches"></p>
    </div>
   </div>
-  <p class="minor">仅作工期规划。示例参数仅为假设。夜间计划会清点目录并自动分批，普通批次最多 100 份 PDF、100 MiB、1,000 页。</p>
+  <p class="minor">示例参数仅用于估算。目录任务会自动分批，普通批次最多 100 份 PDF、100 MiB、1,000 页。</p>
   <details>
    <summary>怎么估算？</summary>
    <p>设备合计页速为电脑台数乘单机每分钟页数，再乘有效利用率。取设备合计、主机供页和带宽可传输页速中最小的一项，乘每晚分钟数并向下取整，得到每晚页数。总页数除以每晚页数，向上取整得到晚数。</p>
-   <p>建议先拿代表性文档试跑，把平均速度填入。利用率反映电脑空闲、在线和等待任务的时间。带宽按编码后的页图体积试算，未计协议开销、回传、失败重试和人工核验。可在「资源与审计」查看样本数据。</p>
+   <p>建议先拿代表性文档试跑，把平均速度填入。利用率反映电脑空闲、在线和等待任务的时间。带宽按编码后的页图体积试算，未计协议开销、回传、失败重试和人工核验。每晚开放时长只计算任务与组排班重叠的部分。</p>
   </details>
  </section>
 
  <section id="pilot" aria-labelledby="pilot-title">
-  <h2 id="pilot-title">从一台电脑开始</h2>
+  <h2 id="pilot-title">2.0 试用指南</h2>
   <p class="lead"><span>先跑四页样例，再邀请同事。</span><span>不需要云服务器。</span></p>
   <ol class="steps">
    <li>
@@ -212,7 +244,7 @@
   <details>
    <summary>内网连接、安装和数据留存</summary>
    <p>公开安装包首次需要联网准备运行环境，涉及 GitHub、PyPI 和模型仓库。Mac 与 Windows 可在应用内安装约 413 MiB 的 MinerU 4.5.6 模型、离线导入或在设备获批后从企业主机获取。完全断网的电脑请先由 IT 准备环境。遇到安装限制请联系 IT 审核。</p>
-   <p>管理台只在主机上打开，账户保存在本机。2.0 使用独立工作区，不自动迁移旧版数据。多机使用时请保留固定内网地址，确认受邀设备可访问主机的 TCP 18870 端口。无需开放公网端口。主机地址或证书变化后要撤销原设备并重新邀请。</p>
+   <p>管理台只在主机上打开，账户保存在本机。2.0 使用独立工作区，不自动迁移 1.0 的数据。多机使用时请保留固定内网地址，确认受邀设备可访问主机的 TCP 18870 端口。无需开放公网端口。主机地址或证书变化后要撤销原设备并重新邀请。</p>
    <p>当前由一位管理员管理全部算力组。主机保留待处理页与解析结果，数据库和设备凭据未加应用层静态加密。请使用受管账号、磁盘加密与明确的留存策略。任务删除不会撤回已发送的页面或下载的副本。</p>
   </details>
   <button class="cta" id="copy">复制内网试点清单 <span aria-hidden="true">⧉</span></button>

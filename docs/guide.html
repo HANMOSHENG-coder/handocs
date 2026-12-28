@@ -37,6 +37,8 @@
       <a href="#submit">上传、报价与授权</a>
       <a href="#accept">验收与知识库导出</a>
       <a href="#batch">万页项目怎么排批</a>
+      <h2>企业 · 内网协作</h2>
+      <a href="#enterprise">企业私有集群</a>
       <h2>算力伙伴 · 桌面端</h2>
       <a href="#windows">Windows 设备要求</a>
       <a href="#install">获取和安装接单端</a>
@@ -150,6 +152,20 @@
       </table>
       <p>每轮结束核对订单号、页数、验收状态与本地副本。包大小超过限制就继续分包。以上是排批示例，万页规模的持续吞吐和交付时间仍待验证。</p>
       <a class="manual-next" href="./project.html">规划一批文档 →</a>
+    </section>
+    <section id="enterprise" data-keys="企业版 私有化 局域网 公司内网 批量解析 安装包 离线安装 设备邀请 夜班 排班 任务计划 分组">
+      <div class="manual-kicker">企业指南　/　内网协作</div>
+      <h2>企业私有集群</h2>
+      <p class="manual-lead">用 Mac 或 Windows 管理任务，邀请办公室电脑在内网一起解析 PDF。Linux 可作为专用算力节点。</p>
+      <p><strong>当前公开下载的是 <a href="./enterprise.html#download">2.0 联网版</a>。</strong>首次安装需要联网。在管理主机上「创建企业」，进入「管理算力组」邀请设备，再到「夜间计划」选择目录和时段。<a href="./enterprise.html#pilot">查看 2.0 接入步骤 →</a></p>
+      <h3>2.1 功能预览</h3>
+      <p><a href="./enterprise.html#preview">2.1 新版工作台</a>和完整离线安装包尚未开放下载。离线包内置 MinerU 和模型，单机可断网解析，多台设备协作仍需内网。</p>
+      <ol>
+        <li>在「解析任务」选择文件夹，核对清点后的文件数、页数和预计用时。草稿不会派发。单机运行可直接选「仅此电脑」。</li>
+        <li>需要多台电脑时，去「设备与分组」建组，开启内网接入并逐台邀请。核对设备编号后批准。原始 PDF 留在主机，获批设备可见分配给它的完整页图，请按资料权限分组。</li>
+        <li>回到草稿，选好设备和运行时间再确认。定时任务只在任务时段与组排班重合时派发。未完成的部分下个班次继续。点击「打开结果目录」，查看已完成批次的 ZIP。</li>
+      </ol>
+      <p class="manual-note"><strong>临时开放会提前执行夜班任务吗？</strong>　假设任务定在 01:00 至 08:00。下午两点临时开放算力组，空闲的获批设备可以领取普通批次，这个任务仍会等到凌晨一点。暂停的任务保持暂停。开放前可预览影响，1 或 2 小时后自动恢复原排班。</p>
     </section>
     <section id="windows" data-keys="算力伙伴 供应商 服务商 配置 要求 硬件 x64 显卡 门槛">
       <div class="manual-kicker">算力伙伴指南　/　Windows 接单端</div>

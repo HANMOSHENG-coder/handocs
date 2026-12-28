@@ -74,12 +74,16 @@ def check(browser, base, local, width, touch):
         for name, label in [('project', '我要解析文档'), ('partner', '我要提供算力')]:
             expect(loc(f'.hero .actions a[href="./{name}.html"]')).to_have_accessible_name(label)
         navigate('enterprise', '企业方案')
+        expect(loc('.release')).to_contain_text('2.1 工作台预览')
+        expect(loc('.site-foot')).not_to_contain_text('1.0.0')
         start = loc('.hero a[href="#download"]')
         expect(start).to_have_accessible_name('下载安装')
         expect(start).to_be_in_viewport()
         press(start)
         layout('enterprise.html#download')
         expect(loc('#download-title')).to_be_in_viewport()
+        expect(loc('#download .lead')).to_contain_text('2.0 联网试用版')
+        expect(loc('#download .availability')).to_contain_text('暂未开放下载')
         expect(loc('#download a[download]')).to_have_count(len(LINKS))
         downloaded = {}
         for name, label in LINKS.items():
@@ -109,6 +113,18 @@ def check(browser, base, local, width, touch):
         page.goto(base + 'enterprise.html#download')
         layout('enterprise.html#download')
         expect(loc('#download-title')).to_be_in_viewport()
+        press(loc('.availability a[href="#preview"]'))
+        layout('enterprise.html#preview')
+        for key in ('task','schedule','result'):
+            press(loc(f'[data-screen="{key}"]'))
+            image = loc(f'#{key} img')
+            expect(image).to_be_visible()
+            image.scroll_into_view_if_needed()
+            image.evaluate('img => img.decode()')
+            layout('enterprise.html#preview')
+        press(loc('#preview a[href="./guide.html#enterprise"]'))
+        layout('guide.html#enterprise')
+        expect(loc('#enterprise')).to_contain_text('2.1 功能预览')
         if issues:
             raise AssertionError(issues)
         print('PASS', width, 'touch' if touch else 'desktop', 'navigation, downloads, hashes and layout', flush=True)

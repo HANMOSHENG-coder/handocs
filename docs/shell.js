@@ -19,7 +19,7 @@
  const footer=document.createElement('footer')
  footer.className='site-foot'
  if(active==='enterprise'){
-  footer.innerHTML='<div class="wrap site-end"><span>© HanDocs 企业私有集群　·　1.0.0 公开试用</span><nav aria-label="更多信息"><a href="#download">下载安装</a><a href="#pilot">设备接入指南</a><a href="#trust">资料权限</a><a href="https://github.com/HANMOSHENG-coder/handocs" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div>'
+  footer.innerHTML='<div class="wrap site-end"><span>© HanDocs 企业私有集群</span><nav aria-label="更多信息"><a href="#preview">工作台预览</a><a href="#download">下载安装</a><a href="./guide.html#enterprise">企业使用指南</a><a href="#trust">资料权限</a><a href="https://github.com/HANMOSHENG-coder/handocs" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div>'
   document.body.append(footer)
   return
  }

@@ -4,11 +4,19 @@
 
 HanDocs 用 MinerU 识别 PDF 页面，处理设备调度、结果汇总和原页核对。你可以在公司内网自建私有集群，也可以通过原有的批量解析和算力合作入口了解受邀服务。
 
-## 企业私有集群 · HanDocs 2.0 公开试用版（P7）
+## 企业私有集群 · HanDocs 2.1 工作台预览
 
 管理员选一个档案目录，安排办公室电脑在空闲时分批解析。早上打开结果目录，就能查看已完成批次的 ZIP、按原目录整理的 Markdown 和核对清单。未完成的任务可以留到下一个夜班。
 
-[官网下载安装](https://hanmosheng-coder.github.io/handocs/enterprise.html#download) · [2.0 试用版发行说明](https://github.com/HANMOSHENG-coder/handocs/releases/tag/v2.0.0-preview.1) · [校验清单](docs/downloads/2.0.0-preview.1/SHA256SUMS.txt)
+**[预览 2.1 工作台](https://hanmosheng-coder.github.io/handocs/enterprise.html#preview)** · [企业使用指南](https://hanmosheng-coder.github.io/handocs/guide.html#enterprise)
+
+2.1 登录后直接进入「解析任务」。先选文件夹，核对页数和预计用时，再选「仅此电脑」或算力组。管理员临时开放算力组 1 或 2 小时前，可以查看受影响的任务。定时任务仍按原时段执行，已暂停的任务需手动恢复。
+
+### 当前公开下载
+
+官网提供 **2.0 联网试用版**。2.1 的联网版与完整离线版暂未开放下载。
+
+[下载 2.0 联网试用版](https://hanmosheng-coder.github.io/handocs/enterprise.html#download) · [发行说明](https://github.com/HANMOSHENG-coder/handocs/releases/tag/v2.0.0-preview.1) · [校验清单](docs/downloads/2.0.0-preview.1/SHA256SUMS.txt)
 
 | 设备 | 可选角色 | 2.0 试用版使用方式 |
 | --- | --- | --- |
@@ -16,7 +24,7 @@ HanDocs 用 MinerU 识别 PDF 页面，处理设备调度、结果汇总和原�
 | Windows 10/11 x64 | 管理主机或员工设备 | 运行 EXE 安装程序，从桌面图标打开本机浏览器工作台。需 VC++ v14 x64 运行库 |
 | Ubuntu 24.04 x86_64 桌面 | 专用算力节点 | 安装 DEB 后在应用菜单打开企业节点。需 Python 3.12、GTK 3 及相关系统组件 |
 
-### 第一次试用
+### 第一次使用 2.0
 
 1. **创建企业。** 在管理主机上设置本机管理员账户。公开安装包首次联网准备运行环境。Mac 和 Windows 可在应用内下载并校验 MinerU 4.5.6 模型、导入离线模型或从获批设备绑定的主机获取。可先在一台 Mac 上进入「管理算力组」，点击「本机试跑」，核对四页合成样例的识别结果。
 2. **加入设备。** 按资料访问权限建立普通算力组。管理员选择办公室内网地址并开启接入，为每台设备生成一份 30 分钟内有效的单次邀请。员工选择邀请文件，管理员核对设备编号并批准。员工电脑可在空闲 5 分钟后接单。
