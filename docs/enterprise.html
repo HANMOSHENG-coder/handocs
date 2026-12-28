@@ -3,7 +3,7 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
- <meta name="description" content="下载 HanDocs 企业私有集群，在 Mac 建组，邀请 Windows、Mac 和 Linux 设备在公司内网用 MinerU 批量解析 PDF，按原目录取回 Markdown。">
+ <meta name="description" content="下载 HanDocs 企业私有集群，用 Mac 或 Windows 创建企业，邀请办公室电脑在公司内网用 MinerU 批量解析 PDF，按原目录取回 Markdown。">
  <meta name="referrer" content="no-referrer">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
  <title>HanDocs 企业私有集群 · 下载安装与工期估算</title>
@@ -12,7 +12,7 @@
  <link rel="stylesheet" href="./enterprise.css">
  <script defer src="./shell.js"></script>
  <script defer src="./art.js"></script>
- <script defer src="./enterprise.js"></script>
+ <script defer src="./enterprise.js?v=2.0.0-preview.1"></script>
 </head>
 <body>
 <header class="site-head" data-page="enterprise">
@@ -20,9 +20,9 @@
 </header>
 <main>
  <section class="hero" aria-labelledby="headline">
-  <p class="release">HanDocs 企业私有集群 <span>1.0.0 公开试用</span></p>
+  <p class="release">HanDocs 企业私有集群 <span>2.0 公开试用</span></p>
   <h1 id="headline">下班后，<wbr>让<em>办公室电脑</em><wbr>一起解析文档</h1>
-  <p class="lead">Mac 建组，MinerU 在内网批量解析 PDF。<br>按原目录取回 Markdown，原件留在主机。</p>
+  <p class="lead">用 Mac 或 Windows 安排夜班，让 MinerU 在公司内网批量解析 PDF。<br>早上取回按原目录整理的 Markdown 压缩包。</p>
   <div class="actions">
    <a class="cta" href="#download">下载安装 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path id="download-icon" d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></a>
    <a class="cta outline" href="#estimate">估算需要几晚 <span aria-hidden="true">↓</span></a>
@@ -89,7 +89,7 @@
 
  <section id="download" aria-labelledby="download-title">
   <h2 id="download-title">下载 HanDocs</h2>
-  <p class="lead"><span>首次联网安装依赖和模型。</span><span>之后可在公司内网离线解析。</span></p>
+  <p class="lead"><span>管理员和员工安装同一款应用。</span><span>首次联网准备，之后在公司内网解析。</span></p>
   <div class="platforms">
    <article>
     <svg class="machine" viewBox="0 0 48 44" aria-hidden="true">
@@ -98,10 +98,14 @@
      <path class="highlight" d="M12 24h9m-9-6h16m-16-6h23"/>
     </svg>
     <h3>Mac</h3>
-    <p class="purpose">管理集群，也能参与解析</p>
-    <p class="requirements">Apple 芯片 · macOS 14+ · 预留 5 GB</p>
-    <a class="cta" download href="./downloads/HanDocs-1.0.0-macos-arm64.zip">下载 Mac 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
-    <p class="instruction">解压后双击<span>「安装 HanDocs.command」。</span><span>无需预装 Python。</span></p>
+    <p class="purpose">创建企业，也能加入算力组</p>
+    <p class="requirements">Apple 芯片 · macOS 14+</p>
+    <a class="cta" download href="./downloads/2.0.0-preview.1/HanDocs-Mac-arm64.dmg">下载 Mac 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <p class="instruction">打开 DMG，将 HanDocs 拖到「应用程序」，双击图标。</p>
+    <details>
+     <summary>首次打开</summary>
+     <p>点击「下载并安装」准备运行环境。进入工作台后可联网下载模型、导入本地模型，或在设备获批后从企业主机获取。</p>
+    </details>
    </article>
    <article>
     <svg class="machine" viewBox="0 0 48 44" aria-hidden="true">
@@ -110,13 +114,13 @@
      <path class="highlight" d="M10 19h8m-8-7h17"/>
     </svg>
     <h3>Windows</h3>
-    <p class="purpose">办公电脑，凭邀请加入</p>
-    <p class="requirements">Windows 10 / 11 · x64 CPU · VC++ v14</p>
-    <a class="cta" download href="./downloads/HanDocs-1.0.0-windows-x64.zip">下载 Windows 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
-    <p class="instruction">解压到短路径，先双击 Prepare.cmd。<span>放入「设备邀请.json」后，</span><span>双击 Start-HanDocs-P6.cmd。</span></p>
+    <p class="purpose">创建企业，也能加入算力组</p>
+    <p class="requirements">Windows 10 / 11 · x64 · VC++ v14</p>
+    <a class="cta" download href="./downloads/2.0.0-preview.1/HanDocs-Windows-x64.exe">下载 Windows 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <p class="instruction">双击 EXE 安装，从桌面图标打开本机浏览器工作台。</p>
     <details>
-     <summary>邀请前先准备环境</summary>
-     <p>建议预留 4 GB 空间。先双击 Prepare.cmd 准备约 625 MB 依赖和模型，完成后再请管理员生成 30 分钟有效的邀请。若 GitHub 下载受限，IT 可按 README.txt 中的官方地址和摘要预置 Python 归档。</p>
+     <summary>Windows 安装要求</summary>
+     <p>需要系统自带的 curl 和 tar，以及 Microsoft VC++ v14 x64 运行库。首次联网获取并校验约 193 MB 运行组件，模型单独准备。关闭浏览器后任务仍会继续，停止服务请点「退出应用」。</p>
     </details>
    </article>
    <article>
@@ -127,21 +131,17 @@
      <path class="highlight" d="M32 12h.5m5 0h.5m-6 20h.5m5 0h.5"/>
     </svg>
     <h3>Linux</h3>
-    <p class="purpose">专用服务器，按排班解析</p>
-    <p class="requirements">Ubuntu 24.04 · x86_64 · Python 3.12</p>
-    <a class="cta" download href="./downloads/HanDocs-1.0.0-linux-x86_64.tar.gz">下载 Linux 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
-    <p class="instruction">解压后运行 <span>./handocs install。</span><span>专用节点不等待电脑空闲。</span></p>
+    <p class="purpose">按排班工作的专用节点</p>
+    <p class="requirements">Ubuntu 24.04 桌面 · x86_64</p>
+    <a class="cta" download href="./downloads/2.0.0-preview.1/HanDocs-Linux-x64.deb">下载 Linux 版 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#download-icon"/></svg></a>
+    <p class="instruction">安装 DEB，从应用菜单打开「HanDocs 企业节点」。</p>
     <details>
-     <summary>Linux 接入命令</summary>
-     <p>预留 4 GiB 空间，准备 CPython 3.12、venv、curl、libgomp1 和 CA 证书。用普通用户进入解压目录，安装、检查完成后放入邀请文件，把「机房01」换为设备名。</p>
-     <pre><code>./handocs install
-./handocs check
-./handocs join --dedicated 设备邀请.json 机房01</code></pre>
-     <p>重启后运行 <code>./handocs start --dedicated</code>。仅在获准专用的服务器上使用此模式。</p>
+     <summary>Linux 安装要求</summary>
+     <p>需 Python 3.12、venv、GTK 3、curl、CA 证书和 libgomp1 等系统组件。点击「下载并安装」获取约 610 MB 依赖和模型。按组内排班领取任务，请只用于获准的专用设备。</p>
     </details>
    </article>
   </div>
-  <p class="minor">1.0.0 公开试用 · 安装包未签名，请先核对来源和文件校验值。<wbr><a download href="./downloads/SHA256SUMS.txt">下载 SHA-256 校验清单</a></p>
+  <p class="minor">2.0.0-preview.1 · 轻量安装包，首次请预留 5 GB 空间。Mac 未公证，Windows 未签名。<br>Windows 和 Linux 仍需真机验收，请先用非敏感样例试跑。<br><a download href="./downloads/2.0.0-preview.1/SHA256SUMS.txt">下载 SHA-256 校验清单</a>　<a href="https://github.com/HANMOSHENG-coder/handocs/releases/tag/v2.0.0-preview.1" rel="noreferrer">版本说明</a></p>
   <a class="jump" href="#pilot">安装后，如何建组和邀请设备？<span aria-hidden="true">↓</span></a>
  </section>
 
@@ -162,6 +162,9 @@
     <label>单机识别速度<span><input id="rate" type="number" min=".1" max="1000" step=".1" required inputmode="decimal" value="8">页/分钟</span></label>
     <label>每晚开放时长<span><input id="hours" type="number" min="1" max="24" step=".5" required inputmode="decimal" value="8">小时</span></label>
     <label>有效利用率<span><input id="usage" type="number" min="1" max="100" required inputmode="numeric" value="65">%</span></label>
+    <label>主机供页速度<span><input id="host-rate" type="number" min="1" max="100000" required value="600">页/分钟</span></label>
+    <label>主机下发带宽<span><input id="bandwidth" type="number" min="1" max="10000" required value="100">Mbps</span></label>
+    <label>平均每页传输量<span><input id="page-size" type="number" min="1" max="3072" required value="448">KiB</span></label>
    </div>
    <div aria-live="polite" aria-atomic="true">
     <p id="invalid" role="alert" hidden></p>
@@ -173,33 +176,33 @@
     <p id="batches"></p>
    </div>
   </div>
-  <p class="minor">仅作工期规划。示例数字未经实测，十万份需分批提交。试用版每批最多 100 份 PDF、100 MiB、1,000 页。</p>
+  <p class="minor">仅作工期规划。示例参数仅为假设。夜间计划会清点目录并自动分批，普通批次最多 100 份 PDF、100 MiB、1,000 页。</p>
   <details>
    <summary>怎么估算？</summary>
-   <p>每晚处理页数 ≈ 电脑台数 × 单机每分钟页数 × 每晚小时数 × 60 × 有效利用率。总页数除以每晚处理页数，向上取整得到晚数。</p>
-   <p>建议先拿代表性文档试跑，把平均速度填入。利用率反映电脑空闲、在线和等待任务的时间。主机转图、网络传输、分批操作、失败重试和人工核验还会影响工期。</p>
+   <p>设备合计页速为电脑台数乘单机每分钟页数，再乘有效利用率。取设备合计、主机供页和带宽可传输页速中最小的一项，乘每晚分钟数并向下取整，得到每晚页数。总页数除以每晚页数，向上取整得到晚数。</p>
+   <p>建议先拿代表性文档试跑，把平均速度填入。利用率反映电脑空闲、在线和等待任务的时间。带宽按编码后的页图体积试算，未计协议开销、回传、失败重试和人工核验。可在「资源与审计」查看样本数据。</p>
   </details>
  </section>
 
  <section id="pilot" aria-labelledby="pilot-title">
-  <h2 id="pilot-title">从一台 Mac 开始</h2>
-  <p class="lead"><span>先试跑，再邀请同事加入。</span><span>管理台只在主机浏览器打开。</span></p>
+  <h2 id="pilot-title">从一台电脑开始</h2>
+  <p class="lead"><span>先跑四页样例，再邀请同事。</span><span>不需要云服务器。</span></p>
   <ol class="steps">
    <li>
-    <h3>先跑四页样例</h3>
-    <p>在 Mac 的个人应用程序中打开 HanDocs，双击<span>「启动管理台.command」</span>，选「仅本机」。保持终端打开，在管理台点「本机试跑」，下载四页模拟巡检记录的识别结果。</p>
+    <h3>创建企业，试跑样例</h3>
+    <p>在 Mac 或 Windows 打开 HanDocs，点「创建企业」并设置本机管理员账户。准备好模型后，进入「管理算力组」点「本机试跑」，下载 ZIP 核对四页合成巡检记录。</p>
    </li>
    <li>
-    <h3>在公司内网建组</h3>
-    <p>再次启动管理台，选「办公室内网」。这个工作区与「仅本机」分开保存。新建算力组，设置夜间排班。点「使用这台 Mac」可让主机参与解析，主机不等待空闲。</p>
+    <h3>安排夜间算力</h3>
+    <p>按资料权限新建算力组，设置可派发时段，例如 01:00 至 08:00。点「使用本机」让主机参与。多机协作时，回到首页选择办公室内网地址，开启内网接入。</p>
    </li>
    <li>
-    <h3>邀请办公室电脑</h3>
-    <p>点「邀请设备」，每台电脑单独发一份<span>「设备邀请.json」</span>，30 分钟内有效。员工 Mac 双击<span>「加入集群.command」</span>选择邀请，Windows 和 Linux 按<a href="#download">下载区说明</a>操作。管理员核对设备编号前六位后批准。</p>
+    <h3>邀请同事加入</h3>
+    <p>点「邀请设备」，每台电脑单独发一份「设备邀请.json」，30 分钟内有效。员工选择「加入企业」并导入文件。管理员核对设备编号后批准，员工准备好模型，点击「开始接单」。</p>
    </li>
    <li>
-    <h3>提交 PDF，取回结果</h3>
-    <p>选择 PDF 或文件夹，保持主机和节点唤醒。完成后下载 ZIP，打开 index.md 浏览按原目录和页序整理的 Markdown，用 manifest.json 核对未完成页和无文字页。</p>
+    <h3>选目录，核准计划</h3>
+    <p>在「夜间计划」选择主机上的 PDF 目录。核对实际页数、跳过项与工期后批准。保持设备唤醒，按时段自动分批。点「打开结果目录」，用每批 ZIP 内的 manifest.json 核对结果。</p>
    </li>
   </ol>
   <aside aria-labelledby="trust">
@@ -208,8 +211,8 @@
   </aside>
   <details>
    <summary>内网连接、安装和数据留存</summary>
-   <p>首次安装需能访问 PyPI、模型源和相应平台的 Python 下载源。之后的任务在内网完成。软件包未签名，Mac 包未公证，系统阻止时请联系公司 IT 审核。</p>
-   <p>管理台只在主机上打开。仅本机与办公室内网分别保存数据。多机使用时请保留固定内网地址，确认受邀设备可访问主机的 TCP 18870 端口。无需开放公网端口。主机地址或证书变化后要撤销原设备并重新邀请。</p>
+   <p>公开安装包首次需要联网准备运行环境，涉及 GitHub、PyPI 和模型仓库。Mac 与 Windows 可在应用内安装约 413 MiB 的 MinerU 4.5.6 模型、离线导入或在设备获批后从企业主机获取。完全断网的电脑请先由 IT 准备环境。遇到安装限制请联系 IT 审核。</p>
+   <p>管理台只在主机上打开，账户保存在本机。2.0 使用独立工作区，不自动迁移旧版数据。多机使用时请保留固定内网地址，确认受邀设备可访问主机的 TCP 18870 端口。无需开放公网端口。主机地址或证书变化后要撤销原设备并重新邀请。</p>
    <p>当前由一位管理员管理全部算力组。主机保留待处理页与解析结果，数据库和设备凭据未加应用层静态加密。请使用受管账号、磁盘加密与明确的留存策略。任务删除不会撤回已发送的页面或下载的副本。</p>
   </details>
   <button class="cta" id="copy">复制内网试点清单 <span aria-hidden="true">⧉</span></button>

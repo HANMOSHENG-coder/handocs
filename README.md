@@ -4,19 +4,31 @@
 
 HanDocs 用 MinerU 识别 PDF 页面，处理设备调度、结果汇总和原页核对。你可以在公司内网自建私有集群，也可以通过原有的批量解析和算力合作入口了解受邀服务。
 
-## 企业私有集群 1.0.0 公开试用
+## 企业私有集群 · HanDocs 2.0 公开试用版（P7）
 
-[打开官网下载安装](https://hanmosheng-coder.github.io/handocs/enterprise.html#download) · [接入指南](https://hanmosheng-coder.github.io/handocs/enterprise.html#pilot) · [SHA-256 校验清单](https://hanmosheng-coder.github.io/handocs/downloads/SHA256SUMS.txt)
+管理员选一个档案目录，安排办公室电脑在空闲时分批解析。早上打开结果目录，就能查看已完成批次的 ZIP、按原目录整理的 Markdown 和核对清单。未完成的任务可以留到下一个夜班。
 
-| 安装包 | 用途 | 第一步 |
+[官网下载安装](https://hanmosheng-coder.github.io/handocs/enterprise.html#download) · [2.0 试用版发行说明](https://github.com/HANMOSHENG-coder/handocs/releases/tag/v2.0.0-preview.1) · [校验清单](docs/downloads/2.0.0-preview.1/SHA256SUMS.txt)
+
+| 设备 | 可选角色 | 2.0 试用版使用方式 |
 | --- | --- | --- |
-| [Apple 芯片 Mac](https://hanmosheng-coder.github.io/handocs/downloads/HanDocs-1.0.0-macos-arm64.zip) | macOS 14+ 管理主机或员工节点 | 解压后双击「安装 HanDocs.command」 |
-| [Windows x64](https://hanmosheng-coder.github.io/handocs/downloads/HanDocs-1.0.0-windows-x64.zip) | 办公电脑节点，需 VC++ v14 x64 | 完整解压到短路径，先运行 Prepare.cmd |
-| [Linux x86_64](https://hanmosheng-coder.github.io/handocs/downloads/HanDocs-1.0.0-linux-x86_64.tar.gz) | Ubuntu 24.04 专用服务器节点，需 CPython 3.12 和 venv | 进入解压目录，执行 ./handocs install 和 ./handocs check |
+| Apple 芯片 Mac，macOS 14+ | 管理主机或员工设备 | 从 DMG 安装，打开独立的 HanDocs 窗口 |
+| Windows 10/11 x64 | 管理主机或员工设备 | 运行 EXE 安装程序，从桌面图标打开本机浏览器工作台。需 VC++ v14 x64 运行库 |
+| Ubuntu 24.04 x86_64 桌面 | 专用算力节点 | 安装 DEB 后在应用菜单打开企业节点。需 Python 3.12、GTK 3 及相关系统组件 |
 
-首次联网安装依赖和 MinerU 4.5.6 本地模型。试用包尚未签名，请核对来源和摘要并遵循公司设备策略。可先在一台 Mac 上选择「仅本机」试跑合成样本。多台电脑协作时，在主机选择「办公室内网」，按资料权限建组，为每个节点单独生成 30 分钟有效的设备邀请。核对设备编号后批准。
+### 第一次试用
 
-管理台和原始 PDF 留在管理主机，上线的官网只提供介绍、估算和软件下载。获批设备可看到分配给它的完整页图。请仅使用可信受管设备，先试非敏感资料。单批上限为 100 份 PDF、100 MiB、1,000 页。十万份案例用于工期估算。客户 Skill 与对外接单使用独立的邀请和流程。
+1. **创建企业。** 在管理主机上设置本机管理员账户。公开安装包首次联网准备运行环境。Mac 和 Windows 可在应用内下载并校验 MinerU 4.5.6 模型、导入离线模型或从获批设备绑定的主机获取。可先在一台 Mac 上进入「管理算力组」，点击「本机试跑」，核对四页合成样例的识别结果。
+2. **加入设备。** 按资料访问权限建立普通算力组。管理员选择办公室内网地址并开启接入，为每台设备生成一份 30 分钟内有效的单次邀请。员工选择邀请文件，管理员核对设备编号并批准。员工电脑可在空闲 5 分钟后接单。
+3. **安排夜班。** 在「夜间计划」中选择主机上的目录和时段，例如 01:00 至 08:00。清点后先核对页数、跳过项、批次与工期估算，批准后才会派发。可限制页面下发带宽和识别线程数。工作期间请保持应用运行、设备唤醒。
+
+### 数据范围与验证进度
+
+管理台仅在主机本地开放。员工设备主动通过内网 HTTPS 连接主机的 TCP 18870，原始 PDF 留在主机。获批设备能看到分配给它的完整页图。请先用非敏感资料和受管设备试跑，核对组内授权及企业磁盘加密策略。本机账户尚未接入企业统一身份系统。
+
+Mac 已用真实 MinerU 完成两份共四页样例的解析、回传和 ZIP 核对。100 个模拟客户端的测试覆盖任务分发与限速，识别结果由测试程序模拟。Windows 和 Ubuntu 尚待真机验收，百台真机吞吐与十万份档案工期仍需现场验证。
+
+**使用 1.0.0 的团队**可继续使用原工作区。1.0.0 由 Mac 管理，Windows 和 Linux 仅作为节点，首次安装需要联网。2.0 使用独立工作区，旧账户、设备和计划不会自动迁移。客户 Skill、对外接单和企业内部设备各自使用独立的邀请流程。
 
 ## 交付样例
 

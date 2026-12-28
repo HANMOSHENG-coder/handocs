@@ -9,12 +9,12 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 SITE = 'https://hanmosheng-coder.github.io/handocs/'
-DOWNLOADS = Path(__file__).resolve().parents[1] / 'docs' / 'downloads'
+DOWNLOADS = Path(__file__).resolve().parents[1] / 'docs' / 'downloads' / '2.0.0-preview.1'
 SUMS = 'SHA256SUMS.txt'
 LINKS = {
-    'HanDocs-1.0.0-macos-arm64.zip': '下载 Mac 版',
-    'HanDocs-1.0.0-windows-x64.zip': '下载 Windows 版',
-    'HanDocs-1.0.0-linux-x86_64.tar.gz': '下载 Linux 版',
+    'HanDocs-Mac-arm64.dmg': '下载 Mac 版',
+    'HanDocs-Windows-x64.exe': '下载 Windows 版',
+    'HanDocs-Linux-x64.deb': '下载 Linux 版',
     SUMS: '下载 SHA-256 校验清单',
 }
 
@@ -83,22 +83,22 @@ def check(browser, base, local, width, touch):
         expect(loc('#download a[download]')).to_have_count(len(LINKS))
         downloaded = {}
         for name, label in LINKS.items():
-            link = loc(f'#download a[download][href="./downloads/{name}"]')
+            link = loc(f'#download a[download][href="./downloads/2.0.0-preview.1/{name}"]')
             expect(link).to_have_accessible_name(label)
             with page.expect_download() as capture:
                 press(link)
             file = capture.value
-            if file.suggested_filename != name or file.url != base + 'downloads/' + name:
+            if file.suggested_filename != name or file.url != base + 'downloads/2.0.0-preview.1/' + name:
                 raise AssertionError(f'Unexpected download {file.url} as {file.suggested_filename}')
             downloaded[name] = file.path().read_bytes()
             if not downloaded[name] or downloaded[name] != local[name]:
                 raise AssertionError(f'{name} differs from {DOWNLOADS / name}')
             print(width, name, len(downloaded[name]), hashlib.sha256(downloaded[name]).hexdigest(), flush=True)
         verify_hashes(downloaded)
-        press(loc('#download summary').filter(has_text='邀请前先准备环境'))
-        expect(loc('#download details[open]')).to_contain_text('Prepare.cmd')
-        press(loc('#download summary').filter(has_text='Linux 接入命令'))
-        expect(loc('#download pre')).to_contain_text('./handocs join --dedicated')
+        press(loc('#download summary').filter(has_text='Windows 安装要求'))
+        expect(loc('#download details[open]')).to_contain_text('运行库')
+        press(loc('#download summary').filter(has_text='Linux 安装要求'))
+        expect(loc('#download details[open]').last).to_contain_text('GTK 3')
         layout('enterprise.html#download')
 
         navigate('project', '批量解析')

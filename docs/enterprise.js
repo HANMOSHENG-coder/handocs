@@ -17,7 +17,7 @@
  const presets = document.querySelectorAll('button[data-preset]')
  const format = number => number.toLocaleString('zh-CN', {maximumFractionDigits: 2})
  const defaults = fields.map(field => field.value)
- const examples = {archive: defaults, small: [100, 10, 4, 2, 8, 60]}
+ const examples = {archive: defaults, small: [100, 10, 4, 2, 8, 60, 60, 20, 448]}
  function calculate(preset) {
   for (const button of presets) button.setAttribute('aria-pressed', String(button === preset))
   const invalid = fields.find(field => !field.validity.valid)
@@ -29,15 +29,18 @@
    id('invalid').textContent = label + '应为 ' + Number(invalid.min) + ' 至 ' + format(Number(invalid.max)) + step + '。'
    return
   }
-  const [count, length, nodes, rate, hours, usage] = fields.map(field => field.valueAsNumber)
+  const [count, length, nodes, rate, hours, usage, hostRate, bandwidth, pageSize] = fields.map(field => field.valueAsNumber)
   // Use integer tenths and half-hours so exact multiples don't add a phantom night.
   const pages = Math.ceil(count * Math.round(length * 10) / 10)
   const units = nodes * Math.round(rate * 10) * Math.round(hours * 2) * 30 * usage
-  const nights = Math.ceil(pages * 1000 / units)
+  const minutes = hours * 60
+  const wire = bandwidth * 1e6 * 60 / (pageSize * 1024 * 8)
+  const capacity = Math.floor(Math.min(units / 1000, hostRate * minutes, wire * minutes))
+  const nights = capacity ? Math.ceil(pages / capacity) : null
   const batches = Math.max(Math.ceil(count / 100), Math.ceil(pages / 1000))
   id('pages').textContent = format(pages)
-  id('throughput').textContent = format(units / 1000)
-  id('nights').textContent = format(nights)
+  id('throughput').textContent = format(capacity)
+  id('nights').textContent = nights === null ? "不足 1 页" : format(nights)
   id('batches').textContent = batches > 1
    ? '按份数和页数估算，至少分 ' + format(batches) + ' 批。大文件可能需要更多批次。'
    : '份数和页数在单批范围内，提交前还需核对文件大小。'
@@ -58,10 +61,10 @@
    '- [ ] ' + item.querySelector('h3').textContent + '。' + item.querySelector('p').textContent)
   const text = ['HanDocs 企业内网试点清单', '',
    '- [ ] 只在可信内网试跑。核对授权范围、设备名单和资料留存要求，同组设备可见完整页图。',
-   '- [ ] 按设备选择安装包，核对下载来源和 SHA-256 校验值。首次联网安装依赖和模型。',
+   '- [ ] 按设备选择安装包，核对下载来源和 SHA-256 校验值。首次需联网准备运行组件。Mac 和 Windows 可从应用内下载、离线导入或从获批内网主机获取模型。',
    ...installs,
    ...steps,
-   '- [ ] 每批最多 100 份 PDF、100 MiB、1,000 页。先用模拟资料检查，再提交已获授权的文件。',
+   '- [ ] 普通批次最多 100 份 PDF、100 MiB、1,000 页。先用模拟资料检查，再提交已获授权的文件。',
    '- [ ] 核对缺页和识别错误，记录每台电脑实际速度，试点结束撤销临时设备权限。'
   ].join('\n')
   const fallback = id('fallback')

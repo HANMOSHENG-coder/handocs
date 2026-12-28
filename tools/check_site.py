@@ -20,8 +20,8 @@ from inventory import inventory, FILENAME
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 ENTERPRISE_DOWNLOADS = (
-    "HanDocs-1.0.0-macos-arm64.zip", "HanDocs-1.0.0-windows-x64.zip",
-    "HanDocs-1.0.0-linux-x86_64.tar.gz", "SHA256SUMS.txt",
+    "HanDocs-Mac-arm64.dmg", "HanDocs-Windows-x64.exe",
+    "HanDocs-Linux-x64.deb", "SHA256SUMS.txt",
 )
 
 
@@ -63,19 +63,19 @@ def check_downloads(page, base, *, fetch=False):
     platforms = page.locator('#download .platforms')
     expect(platforms.locator('h3')).to_have_text(['Mac','Windows','Linux'])
     expect(platforms.locator('a[download]')).to_have_text(['下载 Mac 版','下载 Windows 版','下载 Linux 版'])
-    for step in ('安装 HanDocs.command', 'Prepare.cmd', 'Start-HanDocs-P6.cmd', './handocs install'):
+    for step in ('打开 DMG', '双击 EXE', '安装 DEB', 'HanDocs 企业节点'):
         expect(platforms).to_contain_text(step)
     links = page.locator('#download a[download]')
     expect(links).to_have_count(len(ENTERPRISE_DOWNLOADS))
     for link, name in zip(links.all(), ENTERPRISE_DOWNLOADS):
         expect(link).to_be_visible()
-        expect(link).to_have_attribute('href','./downloads/'+name)
+        expect(link).to_have_attribute('href','./downloads/2.0.0-preview.1/'+name)
         if fetch:
             with page.expect_download() as event:
                 link.click()
             assert event.value.suggested_filename == name
             downloaded = event.value.path().read_bytes()
-            assert downloaded and downloaded == (DOCS / 'downloads' / name).read_bytes()
+            assert downloaded and downloaded == (DOCS / 'downloads' / '2.0.0-preview.1' / name).read_bytes()
 
 
 def verify(browser, base, width, sample, save):
@@ -416,24 +416,30 @@ def verify(browser, base, width, sample, save):
         loc('.site-nav a[href="./enterprise.html"]').click()
         check_page('enterprise')
         expect(loc('.site-nav [aria-current=page]')).to_have_text('企业方案')
-        expect(loc('.release')).to_contain_text('1.0.0 公开试用')
+        expect(loc('.release')).to_contain_text('2.0 公开试用')
         expect(loc('.site-foot')).not_to_contain_text('邀请内测')
         check_downloads(page,base,fetch=base.startswith('http') and width==390)
-        loc('#download summary').filter(has_text='邀请前先准备环境').click()
-        expect(loc('#download details[open]')).to_contain_text('Prepare.cmd')
-        loc('#download summary').filter(has_text='Linux 接入命令').click()
-        expect(loc('#download pre')).to_contain_text('./handocs join --dedicated')
+        loc('#download summary').filter(has_text='Windows 安装要求').click()
+        expect(loc('#download details[open]')).to_contain_text('运行库')
+        loc('#download summary').filter(has_text='Linux 安装要求').click()
+        expect(loc('#download details[open]').last).to_contain_text('GTK 3')
         layout()
         loc('#download .jump').click()
         expect(loc('#pilot-title')).to_be_in_viewport()
-        expect(loc('#pilot')).to_contain_text('启动管理台.command')
-        expect(loc('#pilot')).to_contain_text('加入集群.command')
+        expect(loc('#pilot')).to_contain_text('创建企业')
+        expect(loc('#pilot')).to_contain_text('加入企业')
         loc('button[data-shift=day]').click()
         expect(loc('#office .done')).to_be_hidden()
         expect(loc('#shift-note')).to_contain_text('暂停')
         loc('button[data-shift=night]').click()
         expect(loc('#office .done')).to_be_visible()
         expect(loc('#nights')).to_have_text('9')
+        expect(loc('#throughput')).to_have_text('59,904')
+        loc('#host-rate').fill('80')
+        expect(loc('#throughput')).to_have_text('38,400')
+        loc('#bandwidth').fill('1')
+        expect(loc('#throughput')).to_have_text('7,847')
+        loc('[data-preset=archive]').click()
         expect(loc('#throughput')).to_have_text('59,904')
         expect(loc('#batches')).to_contain_text('1,000 批')
         loc('[data-preset=small]').click()
@@ -454,7 +460,7 @@ def verify(browser, base, width, sample, save):
         page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
         loc('#copy').click()
         expect(loc('#fallback')).to_be_visible()
-        for term in ('设备邀请.json','安装 HanDocs.command','核对设备编号'):
+        for term in ('设备邀请.json','打开 DMG','核对设备编号'):
             assert term in loc('#fallback').input_value()
         layout()
         visit('guide')

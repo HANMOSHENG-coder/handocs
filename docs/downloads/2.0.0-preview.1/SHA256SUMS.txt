@@ -1,0 +1,3 @@
+6fc5aef7edd3824292093f13bb70647dfb81e8f1883b28787c78efd3e5a0c64f  HanDocs-Linux-x64.deb
+f42c619989050ea0687861a5f2bdd4a2d7f1f318ccadc51d81c5f063cfcd99f9  HanDocs-Mac-arm64.dmg
+2f7e9d79e85ad2c0dee7f556d198b7aa4d9c5273368f38d4fecb200deb108d7d  HanDocs-Windows-x64.exe
