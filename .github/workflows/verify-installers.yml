@@ -1,0 +1,68 @@
+name: Verify HanDocs installers
+on:
+  push:
+    branches: ['qa/enterprise-1.0.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Unpack and install on Windows x64
+        shell: pwsh
+        run: |
+          $pkg = 'HanDocs-1.0.0-windows-x64.zip'
+          $digest = (Get-FileHash "docs/downloads/$pkg").Hash.ToLower()
+          if (!(Get-Content docs/downloads/SHA256SUMS.txt).Contains("$digest  $pkg")) { throw "package hash" }
+          Expand-Archive "docs/downloads/$pkg" -DestinationPath D:\HD
+          & D:\HD\Prepare.cmd
+          if ($LASTEXITCODE -ne 0) { throw "prepare failed" }
+      - name: Run real OCR on a synthetic image
+        shell: pwsh
+        run: |
+          $release = (Get-FileHash 'D:\HD\app\manifest.json').Hash.Substring(0,12).ToLower()
+          $ready = Join-Path $env:LOCALAPPDATA "HanDocs-P6\runtime\$release\ready"
+          & "$ready\runtime\python.exe" -IBS -X utf8 tools/check_windows_ocr.py D:\HD\app $ready
+          if ($LASTEXITCODE -ne 0) { throw "OCR failed" }
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Unpack and install on Ubuntu x86_64
+        run: |
+          cd docs/downloads
+          sha256sum -c SHA256SUMS.txt
+          tar -xzf HanDocs-1.0.0-linux-x86_64.tar.gz
+          cd HanDocs-1.0.0-linux-x86_64
+          ./handocs install
+          ./handocs check
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the published Apple Silicon kit
+        run: |
+          cd docs/downloads
+          shasum -a 256 -c SHA256SUMS.txt
+          ditto -xk HanDocs-1.0.0-macos-arm64.zip "$RUNNER_TEMP/HD"
+          cd "$RUNNER_TEMP/HD/HanDocs-1.0.0-macos-arm64"
+          "./安装 HanDocs.command" --no-open
+      - name: Verify two processes, pairing, isolation, OCR and archive
+        run: |
+          cd "$HOME/Library/Application Support/HanDocs/current"
+          .miner/bin/python -IB p6_smoke.py
+          .miner/bin/python -IB p6_invite_check.py
