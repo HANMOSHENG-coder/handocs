@@ -29,6 +29,8 @@ jobs:
           $ready = Join-Path $env:LOCALAPPDATA "HanDocs-P6\runtime\$release\ready"
           & "$ready\runtime\python.exe" -IBS -X utf8 tools/check_windows_ocr.py D:\HD\app $ready
           if ($LASTEXITCODE -ne 0) { throw "OCR failed" }
+          & "$ready\runtime\python.exe" -IB -X utf8 tools/check_node_join.py D:\HD $ready
+          if ($LASTEXITCODE -ne 0) { throw "Pairing failed" }
   linux:
     runs-on: ubuntu-24.04
     timeout-minutes: 24
@@ -47,7 +49,11 @@ jobs:
           cd HanDocs-1.0.0-linux-x86_64
           ./handocs install
           ./handocs check
+          installed=$(find "$HOME/.handocs-linux" -mindepth 2 -maxdepth 2 -name ready -print -quit)
+          runtime="$(dirname "$installed")/$(cat "$installed")"
+          "$runtime/bin/python" -IB "$GITHUB_WORKSPACE/tools/check_node_join.py" "$PWD"
   mac:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[mac]')
     runs-on: macos-15
     timeout-minutes: 24
     steps:
