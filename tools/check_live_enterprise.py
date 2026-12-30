@@ -9,12 +9,11 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 SITE = 'https://hanmosheng-coder.github.io/handocs/'
-DOWNLOADS = Path(__file__).resolve().parents[1] / 'docs' / 'downloads' / '2.1.0-preview.1'
+DOWNLOADS = Path(__file__).resolve().parents[1] / 'docs' / 'downloads' / '2.2.0-preview.1'
 SUMS = 'SHA256SUMS.txt'
 LINKS = {
-    'HanDocs-Mac-arm64.dmg': '下载 Mac 版',
-    'HanDocs-Windows-x64.exe': '下载 Windows 版',
-    'HanDocs-Linux-x64.deb': '下载 Linux 版',
+    'HanDocs-2.2-Online-Mac-arm64.dmg': '下载 Mac 版',
+    'HanDocs-2.2-Online-Windows-x64.exe': '下载 Windows 版',
     SUMS: '下载 SHA-256 校验清单',
 }
 
@@ -24,7 +23,7 @@ def verify_hashes(files):
                       for name, data in files.items() if name != SUMS)
     listed = sorted(tuple(line.split()) for line in files[SUMS].decode('utf-8').splitlines())
     if listed != expected:
-        raise ValueError(f'{SUMS} does not match the three packages. Computed {expected}')
+        raise ValueError(f'{SUMS} does not match the current packages. Computed {expected}')
 
 
 def check(browser, base, local, width, touch):
@@ -74,25 +73,25 @@ def check(browser, base, local, width, touch):
         for name, label in [('project', '我要解析文档'), ('partner', '我要提供算力')]:
             expect(loc(f'.hero .actions a[href="./{name}.html"]')).to_have_accessible_name(label)
         navigate('enterprise', '企业方案')
-        expect(loc('.release')).to_contain_text('2.1 联网测试版')
+        expect(loc('.release')).to_contain_text('2.2 联网测试版')
         expect(loc('.site-foot')).not_to_contain_text('1.0.0')
-        start = loc('.hero a[href="#download"]')
-        expect(start).to_have_accessible_name('下载安装')
+        start = loc('.hero .actions a[href="#download"]')
+        expect(start).to_have_accessible_name('下载企业版 2.2')
         expect(start).to_be_in_viewport()
         press(start)
         layout('enterprise.html#download')
         expect(loc('#download-title')).to_be_in_viewport()
-        expect(loc('#download .lead')).to_contain_text('2.1 联网测试版')
-        expect(loc('#download .availability')).to_contain_text('完整离线版暂未开放下载')
-        expect(loc('#download a[download]')).to_have_count(len(LINKS))
+        expect(loc('#download .lead')).to_contain_text('2.2 联网测试版')
+        expect(loc('#download .availability')).to_contain_text('免注册试跑 4 页样例')
+        expect(loc('#download a[download][href*="/2.2.0-preview.1/"]')).to_have_count(len(LINKS))
         downloaded = {}
         for name, label in LINKS.items():
-            link = loc(f'#download a[download][href="./downloads/2.1.0-preview.1/{name}"]')
+            link = loc(f'#download a[download][href="./downloads/2.2.0-preview.1/{name}"]')
             expect(link).to_have_accessible_name(label)
             with page.expect_download() as capture:
                 press(link)
             file = capture.value
-            if file.suggested_filename != name or file.url != base + 'downloads/2.1.0-preview.1/' + name:
+            if file.suggested_filename != name or file.url != base + 'downloads/2.2.0-preview.1/' + name:
                 raise AssertionError(f'Unexpected download {file.url} as {file.suggested_filename}')
             downloaded[name] = file.path().read_bytes()
             if not downloaded[name] or downloaded[name] != local[name]:
@@ -101,8 +100,8 @@ def check(browser, base, local, width, touch):
         verify_hashes(downloaded)
         press(loc('#download summary').filter(has_text='Windows 安装要求'))
         expect(loc('#download details[open]')).to_contain_text('运行库')
-        press(loc('#download summary').filter(has_text='Linux 安装要求'))
-        expect(loc('#download details[open]').last).to_contain_text('GTK 3')
+        press(loc('#previous summary'))
+        expect(loc('#previous a[download][href="./downloads/2.1.0-preview.1/HanDocs-Linux-x64.deb"]')).to_be_visible()
         layout('enterprise.html#download')
 
         navigate('project', '批量解析')
@@ -115,7 +114,7 @@ def check(browser, base, local, width, touch):
         expect(loc('#download-title')).to_be_in_viewport()
         press(loc('.availability a[href="#preview"]'))
         layout('enterprise.html#preview')
-        for key in ('task','schedule','result'):
+        for key in ('start','task','devices'):
             press(loc(f'[data-screen="{key}"]'))
             image = loc(f'#{key} img')
             expect(image).to_be_visible()
@@ -124,7 +123,7 @@ def check(browser, base, local, width, touch):
             layout('enterprise.html#preview')
         press(loc('#preview a[href="./guide.html#enterprise"]'))
         layout('guide.html#enterprise')
-        expect(loc('#enterprise')).to_contain_text('2.1 联网测试版')
+        expect(loc('#enterprise')).to_contain_text('2.2 联网测试版')
         if issues:
             raise AssertionError(issues)
         print('PASS', width, 'touch' if touch else 'desktop', 'navigation, downloads, hashes and layout', flush=True)

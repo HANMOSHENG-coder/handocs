@@ -20,8 +20,8 @@ from inventory import inventory, FILENAME
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 ENTERPRISE_DOWNLOADS = (
-    "HanDocs-Mac-arm64.dmg", "HanDocs-Windows-x64.exe",
-    "HanDocs-Linux-x64.deb", "SHA256SUMS.txt",
+    "HanDocs-2.2-Online-Mac-arm64.dmg", "HanDocs-2.2-Online-Windows-x64.exe",
+    "SHA256SUMS.txt",
 )
 
 
@@ -54,30 +54,30 @@ def make_sample(root):
 
 
 def check_downloads(page, base, *, fetch=False):
-    action = page.locator('.hero a[href="#download"]')
-    expect(action).to_have_accessible_name("下载安装")
+    action = page.locator('.hero .actions a[href="#download"]')
+    expect(action).to_have_accessible_name("下载企业版 2.2")
     expect(action).to_be_in_viewport()
     action.click()
     expect(page).to_have_url(base+"enterprise.html#download")
     expect(page.locator('#download-title')).to_be_in_viewport()
-    expect(page.locator('#download .lead')).to_contain_text("2.1 联网测试版")
-    expect(page.locator('#download .availability')).to_contain_text('完整离线版暂未开放下载')
+    expect(page.locator('#download .lead')).to_contain_text("2.2 联网测试版")
+    expect(page.locator('#download .availability')).to_contain_text('免注册试跑 4 页样例')
     platforms = page.locator('#download .platforms')
-    expect(platforms.locator('h3')).to_have_text(['Mac','Windows','Linux'])
-    expect(platforms.locator('a[download]')).to_have_text(['下载 Mac 版','下载 Windows 版','下载 Linux 版'])
-    for step in ('打开 DMG', '双击 EXE', '安装 DEB', 'HanDocs 企业节点'):
+    expect(platforms.locator('h3')).to_have_text(['Mac','Windows'])
+    expect(platforms.locator('a[download]')).to_have_text(['下载 Mac 版','下载 Windows 版'])
+    for step in ('打开 DMG', '双击 EXE'):
         expect(platforms).to_contain_text(step)
-    links = page.locator('#download a[download]')
+    links = page.locator('#download a[download][href*="/2.2.0-preview.1/"]')
     expect(links).to_have_count(len(ENTERPRISE_DOWNLOADS))
     for link, name in zip(links.all(), ENTERPRISE_DOWNLOADS):
         expect(link).to_be_visible()
-        expect(link).to_have_attribute('href','./downloads/2.1.0-preview.1/'+name)
+        expect(link).to_have_attribute('href','./downloads/2.2.0-preview.1/'+name)
         if fetch:
             with page.expect_download() as event:
                 link.click()
             assert event.value.suggested_filename == name
             downloaded = event.value.path().read_bytes()
-            assert downloaded and downloaded == (DOCS / 'downloads' / '2.1.0-preview.1' / name).read_bytes()
+            assert downloaded and downloaded == (DOCS / 'downloads' / '2.2.0-preview.1' / name).read_bytes()
 
 
 def verify(browser, base, width, sample, save):
@@ -418,13 +418,13 @@ def verify(browser, base, width, sample, save):
         loc('.site-nav a[href="./enterprise.html"]').click()
         check_page('enterprise')
         expect(loc('.site-nav [aria-current=page]')).to_have_text('企业方案')
-        expect(loc('.release a[href="#preview"]')).to_contain_text('2.1 联网测试版')
+        expect(loc('.release a[href="#download"]')).to_contain_text('2.2 联网测试版')
         expect(loc('.site-foot')).not_to_contain_text('1.0.0')
         expect(loc('.site-foot')).not_to_contain_text('邀请内测')
         check_downloads(page,base,fetch=base.startswith('http') and width==390)
         loc('.availability a[href="#preview"]').click()
         expect(loc('#preview-title')).to_be_in_viewport()
-        for screen in ('task','schedule','result'):
+        for screen in ('start','task','devices'):
             button = loc(f'[data-screen="{screen}"]')
             button.click()
             expect(button).to_have_attribute('aria-pressed','true')
@@ -435,11 +435,11 @@ def verify(browser, base, width, sample, save):
             image.evaluate("img => img.decode()")
             assert image.evaluate("img => img.naturalWidth >= 1000")
             layout()
-        expect(loc('#schedule figcaption')).to_contain_text('暂停')
+        expect(loc('#start figcaption')).to_contain_text('无需注册')
         loc('#download summary').filter(has_text='Windows 安装要求').click()
         expect(loc('#download details[open]')).to_contain_text('运行库')
-        loc('#download summary').filter(has_text='Linux 安装要求').click()
-        expect(loc('#download details[open]').last).to_contain_text('GTK 3')
+        loc('#previous summary').click()
+        expect(loc('#previous a[download][href="./downloads/2.1.0-preview.1/HanDocs-Linux-x64.deb"]')).to_be_visible()
         layout()
         loc('#download .jump').click()
         expect(loc('#pilot-title')).to_be_in_viewport()
@@ -477,11 +477,11 @@ def verify(browser, base, width, sample, save):
         page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
         loc('#copy').click()
         expect(loc('#fallback')).to_be_visible()
-        for term in ('2.1 联网测试版','设备邀请.json','打开 DMG','核对设备编号'):
+        for term in ('2.2 联网测试版','设备邀请.json','打开 DMG','核对设备编号'):
             assert term in loc('#fallback').input_value()
         layout()
         visit('guide')
-        loc('#guideQuery').fill('2.1 排班')
+        loc('#guideQuery').fill('2.2 排班')
         loc('#manual-results a[href="#enterprise"]').click()
         expect(loc('#enterprise')).to_contain_text('临时开放')
         expect(loc('#enterprise a[href="./enterprise.html#preview"]')).to_be_visible()

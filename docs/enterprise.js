@@ -69,12 +69,12 @@
    item.querySelector('.instruction').textContent)
   const steps = [...document.querySelectorAll('.steps li')].map(item =>
    '- [ ] ' + item.querySelector('h3').textContent + '。' + item.querySelector('p').textContent)
-  const text = ['HanDocs 2.1 联网测试版 · 企业内网试点清单', '',
+  const text = ['HanDocs 2.2 联网测试版 · 企业内网试点清单', '',
    '- [ ] 只在可信内网试跑。核对授权范围、设备名单和资料留存要求，同组设备可见完整页图。',
    '- [ ] 按设备选择安装包，核对下载来源和 SHA-256 校验值。首次需联网准备运行组件。Mac 和 Windows 可从应用内下载、离线导入或从获批内网主机获取模型。',
    ...installs,
    ...steps,
-   '- [ ] 普通批次最多 100 份 PDF、100 MiB、1,000 页。先用模拟资料检查，再提交已获授权的文件。',
+   '- [ ] 请核对组员访问主机内网 TCP 18872 的权限。先试跑内置样例，再处理已获授权的文件。',
    '- [ ] 核对缺页和识别错误，记录每台电脑实际速度，试点结束撤销临时设备权限。'
   ].join('\n')
   const fallback = id('fallback')

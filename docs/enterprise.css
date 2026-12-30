@@ -46,7 +46,7 @@ main .cta.outline:hover{background:var(--soft)}
 #preview .minor a:hover,.availability a:hover{text-decoration:underline;text-underline-offset:4px}
 .availability{font-size:15px;color:var(--muted);margin-top:6px;text-wrap:balance}
 #download{width:min(100%,1080px)}
-.platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:46px auto 36px}
+.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;margin:36px auto 28px}
 .platforms article{padding:4px 20px;min-width:0}
 .platforms article+article{border-left:1px solid #e0e4ea}
 .machine{width:44px;height:41px;stroke:currentColor;stroke-width:2.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -161,3 +161,9 @@ details p{text-align:left;line-height:1.95;margin:11px 0}
  .calculator{padding:14px}
  #settings{gap:12px 9px}
 }
+
+#download #previous{margin:18px auto 0;max-width:650px;color:var(--muted)}
+#previous p{margin-top:8px}
+#download .minor{max-width:90vw;margin-inline:auto}
+#preview .choice-bar{flex-wrap:wrap}
+@media(max-width:420px){#preview .choice-bar button{padding-inline:8px;font-size:13px}}
