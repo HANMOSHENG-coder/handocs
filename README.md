@@ -4,6 +4,13 @@
 
 HanDocs 用 MinerU 识别 PDF 页面，处理设备调度、结果汇总和原页核对。你可以在公司内网自建私有集群，也可以通过原有的批量解析和算力合作入口了解受邀服务。
 
+## [体验 HanDocs 2.2 功能预览](https://hanmosheng-coder.github.io/handocs/preview.html)
+
+- **分批交付**　两个工程共 107 页。第一份 64 页可先取，第二份单独补齐缺页，已交付的第一份无需重下。
+- **算力对账**　[查看两笔模拟账单](https://hanmosheng-coder.github.io/handocs/preview.html#billing)，按验收有效页核对分成，查看异议处理后单独记录的调整金额。
+
+网页演示使用本机测试的汇总数字，不读取原件、不开单、不付款。2.2 尚未开放下载。企业公开下载仍为 2.1，社区接单端需要单独邀请。
+
 ## 企业私有集群 · HanDocs 2.1 联网测试版
 
 在 Mac 或 Windows 上选好 PDF 文件夹，安排这台电脑或办公室的算力组分批解析。每批完成后，打开结果目录就能取回 ZIP，里面有按原目录整理的 Markdown 和核对清单。未完成的任务下个班次继续。
@@ -46,7 +53,7 @@ Mac 已在独立工作区验证从 2.0 升级，并用 MinerU 完成两份共四
 ## 当前证据
 
 - Mac CPU 在合成扫描件上完成过 656 页 OCR。从入队到观察到全部回传约 15 分 38 秒，已核验页序和指定字段。
-- 一台 Windows CPU 设备完成两页模拟巡检记录的定向试单。从入队到全部回传 55 秒。在[算力伙伴接入流程](docs/partner.html#examples)展开联测样例，可对照[扫描原件](docs/sample/inspection.pdf)和[交付 Markdown](docs/sample/inspection.md)。
+- 早期接单端在一台 Windows CPU 设备上完成两页模拟巡检记录的定向试单。从入队到全部回传 55 秒。在[算力伙伴接入流程](docs/partner.html#examples)展开联测样例，可对照[扫描原件](docs/sample/inspection.pdf)和[交付 Markdown](docs/sample/inspection.md)。
 - 20 份各 500 页的空白 PDF 用于验证本地清点与排批。没有用这批文件执行 OCR，也没有验证万页交期。首页的两段动画演示分发、汇总和交付流程。动画中的设备和速度仅为示意。
 
 ## 本地预览

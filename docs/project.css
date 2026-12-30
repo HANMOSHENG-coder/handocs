@@ -31,6 +31,9 @@ h2{font-size:clamp(24px,2.2vw,32px)}
 #ai{justify-content:center}
 #ai .cta{min-width:164px;min-height:52px;gap:9px}
 #ai span{font-size:inherit}
+.scope,.route-note{font-size:14px;line-height:1.75;color:var(--muted);margin:15px auto 0;text-wrap:pretty}
+.scope a,.route-note a{display:inline-block;color:var(--green);font-weight:550}
+.route-note{text-align:center}
 #copyStatus{height:24px;margin-top:10px;font-size:14px;color:var(--green)}
 #copyStatus.error{color:var(--accent)}
 .or{color:var(--muted);font-size:14px;gap:18px;margin:12px auto 24px}

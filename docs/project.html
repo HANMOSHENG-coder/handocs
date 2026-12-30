@@ -10,7 +10,7 @@
 <meta property="og:title" content="批量解析 · HanDocs">
 <meta property="og:image" content="https://hanmosheng-coder.github.io/handocs/preview.png">
 <link rel="icon" href="./brand.svg">
-<link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./project.css">
+<link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./project.css?v=22-preview">
 <script src="./shell.js" defer></script><script src="./art.js" defer></script>
 <script src="./reader.js" defer></script><script src="./project.js" defer></script>
 <script src="./skill-copy.js" defer></script>
@@ -21,7 +21,7 @@
  <section id="inventory" tabindex="-1" aria-labelledby="workTitle">
   <div id="prepare">
    <h1 id="workTitle"><em>批量</em>解析文档</h1>
-   <p class="intro"><span>让 AI 助手清点 PDF、估算费用，</span><span>受邀后可解析并下载。</span></p>
+   <p class="intro"><span>让 AI 助手在本机清点、试算。</span><span>有邀请，确认后再解析并下载。</span></p>
    <div id="ai" role="group" aria-label="使用 HanDocs Skill">
     <a class="cta" href="./handocs-skill.zip" download>
      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>下载 Skill
@@ -30,6 +30,7 @@
      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span>复制指令</span>
     </button>
    </div>
+   <p class="scope">受邀联测每轮最多 10 份 PDF、80 页、100&nbsp;MiB。<a href="./guide.html#remote">查看适用范围 →</a></p>
    <p id="copyStatus" role="status"></p>
   </div>
   <p class="or">或直接在浏览器里清点</p>
@@ -106,7 +107,9 @@
    <span>交付样例</span>
    <a href="./examples.html#batch">Markdown</a>
    <a href="./examples.html#library">JSONL 和 Obsidian</a>
+   <a href="./preview.html">2.2 分批交付预览</a>
   </div>
+  <p class="route-note">需要在公司内网处理整批资料？<a href="./enterprise.html#estimate">按办公室电脑估算工期 →</a></p>
   <div class="actions">
    <button id="savePlan" class="cta">下载试算结果 ↓</button>
    <a class="jump" href="./guide.html#remote">了解受邀远程解析 →</a>

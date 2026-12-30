@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>技术文档 · HanDocs 批量解析与设备联测</title>
-  <meta name="description" content="客户如何清点 PDF、提交样本、核对页码和导出知识库。算力伙伴如何检查 Windows 配置、获取安装包、配对设备和核对试单。">
+  <meta name="description" content="客户如何清点 PDF、提交样本、核对页码和导出知识库。算力伙伴如何接入 Windows 或 Mac、核对试单和模拟账单。">
   <link rel="icon" href="./brand.svg">
   <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./guide.css">
@@ -66,7 +66,7 @@
         <tr><th scope="row">2</th><td>835267</td><td>63.2 kW</td><td>待复核</td></tr></tbody>
       </table>
       <p>第二页的「待复核」是原件中的设备状态。两页的六个字段都与原件一致。可前往 <a href="https://mineru.net/" target="_blank" rel="noreferrer">MinerU 官网</a>查看复杂表格和公式示例。</p>
-      <p class="manual-note"><strong>使用范围</strong>　公开站可在本地试算并查看示例。受邀客户使用 HanDocs Skill，服务商使用 Windows 远程接单端。双方的邀请文件请分别保管。</p>
+      <p class="manual-note"><strong>使用范围</strong>　公开站可在本地试算并查看示例。受邀客户使用 HanDocs Skill，服务商按邀请选择对应的接单端。双方的邀请文件请分别保管。</p>
     </section>
     <section id="inventory" data-keys="文件夹 ZIP 费用 价格 时间 试算 清单 PDF 拖放">
       <h2>清点资料与费用试算</h2>
@@ -143,6 +143,7 @@
     </section>
     <section id="batch" data-keys="1 万页 10 万页 10000 100000 容量 延迟 服务器">
       <h2>万页项目怎么排批</h2>
+      <p>下表示范工作台怎样排批。公开 Skill 的受邀联测每轮限 10 份、80 页和 100 MiB。大批量内网处理可先<a href="./enterprise.html#estimate">估算需要几晚</a>。</p>
       <p>先与运营确认容量、试点额度和时间。同一客户最多同时准备 2 份草稿，待办和确认中的作业合计最多 5 份。按每轮 5 份、每包最多 20 份计算。</p>
       <table>
         <caption>假设每份 PDF 有 500 页，逐份确认</caption>
@@ -156,6 +157,7 @@
     <section id="enterprise" data-keys="企业版 私有化 局域网 公司内网 批量解析 安装包 离线安装 设备邀请 夜班 排班 任务计划 分组 升级">
       <div class="manual-kicker">企业指南　/　内网协作</div>
       <h2>企业私有集群 · 2.1 联网测试版</h2>
+      <p>公开下载为 2.1 联网测试版。2.2 正在内测，可在浏览器<a href="./preview.html">体验分批交付与缺页补齐</a>。此演示无需提供文件。</p>
       <p class="manual-lead">用 Mac 或 Windows 管理任务，邀请办公室电脑在内网一起解析 PDF。Ubuntu 24.04 桌面版可作为专用算力节点。</p>
       <div class="manual-links">
         <a href="./enterprise.html#download">下载 2.1 联网测试版 ↓</a>
@@ -191,6 +193,7 @@
     </section>
     <section id="install" data-keys="安装包 下载 离线 ZIP 联网 exe 获取 签名">
       <h2>获取和安装接单端</h2>
+      <p>请先确认邀请对应的版本。下文是早期 Windows 接单端联测流程。2.2 尚未开放下载，Windows 新版待真机验证。<a href="#mac">Mac 内测用户请看这里</a>。</p>
       <p>公开站不提供通用安装包。向邀请人说明系统版本、CPU 架构、内存、可用空间和开机时段，约好联测时间。无需提供管理员密码、远程控制权限或密钥。</p>
       <h3 id="remote-worker">已装好离线版，参加受邀远程解析</h3>
       <p>仅用于授权公开页联测。先确认你同意用这台电脑接收整页图像、在本机识别并回传文字。分成只做模拟记账。</p>
@@ -227,8 +230,17 @@
       </ol>
       <p>首次连接会上报随机设备昵称、逻辑核数、可读内存和自检总耗时。凭据由当前 Windows 用户的系统机制加密保存。请勿转发邀请、密码、核对码或授权页面。</p>
     </section>
-    <section id="mac" data-keys="Apple 芯片 macOS CPU 启动器 自检 HD1">
+    <section id="mac" data-keys="Apple 芯片 macOS CPU 启动器 自检 2.2 应用 排班 设备邀请 HD1">
       <h2>接入 Apple 芯片 Mac</h2>
+      <h3>2.2 内测应用</h3>
+      <p>先向运营预约。建议 macOS 14 或更高版本，预留 5 GB。应用内含 MinerU 和模型，仅完成同机验证。应用未经公证，遇到系统拦截请先联系 IT。</p>
+      <ol>
+        <li>核对来源和版本，打开「HanDocs 接单」，选择运营单独发来的设备邀请。企业版使用独立授权。</li>
+        <li>同网连接请通过另一可信渠道核对运营地址和证书指纹前 12 位。确认设备与资料授权后，再同意参与。将设备编号单独告知运营。</li>
+        <li>完成两页自检并等候运营批准。核对排班、空闲要求和每页底价。取消参与并保存可暂停领取新页。</li>
+      </ol>
+      <p>「停止并退出」等当前页结束并保留授权。「撤回本轮授权」会让本轮邀请失效。请在到期或撤回前核对账单。</p>
+      <h3>旧版脚本 · 仅适用于 HD1 配对串</h3>
       <p>已完成同机 CPU 验证，另一台实体 Mac 待联测。先和运营约定受控内网环境、联测时间并取得可信的完整接单端。电脑需有原生终端和 Python 3.11 或 3.12。</p>
       <ol>
         <li>双击 <code>Mac接单端.command</code>，选 3 做两页本地自检。首次准备按提示确认依赖与模型下载。已准备好时可在项目目录运行 <code>./Mac接单端.command --check</code> 离线核验。</li>
@@ -247,8 +259,9 @@
     </section>
     <section id="billing" data-keys="收入 报酬 价格 费用 结算 分成">
       <h2>怎样确认试单成功和分成</h2>
+      <p>Mac 2.2 内测版可在「订单明细」核对派发、重试和验收记录，再到「账单明细」核对锁定单价和调整金额。待核对时能提出异议，收到回复后再确认。已确认的模拟账单无法再次提出异议。<a href="./preview.html#billing">查看两笔模拟账单 →</a></p>
       <table>
-        <caption>三个阶段使用同一组样本，只有最后一次参与模拟记账</caption>
+        <caption>早期 Windows 联测使用同一组样本，只有最后一次参与模拟记账</caption>
         <thead><tr><th scope="col">阶段</th><th scope="col">成功标志</th><th scope="col">模拟记账</th></tr></thead>
         <tbody><tr><th scope="row">自检 2 页</th><td>本机完成识别</td><td>不计</td></tr>
         <tr><th scope="row">校准 2 页</th><td>平台确认收发正常</td><td>不计</td></tr>
@@ -260,6 +273,7 @@
     </section>
     <section id="quit" data-keys="停止 撤销 解绑 休眠 重启 恢复">
       <h2>暂停、重连与退出</h2>
+      <p>以下步骤适用于早期 Windows 联测版。<a href="#mac">Mac 内测版的暂停与撤回</a>。</p>
       <dl>
         <dt>暂时离开</dt><dd>在接单端点「暂停接单」，等当前页回传后再点「退出」。需要恢复时点「继续接单」。关闭网页不会停止接单程序。</dd>
         <dt>下次运行</dt><dd>用同一个 Windows 用户打开原版启动程序。通过自检且凭据有效时会自动连接。不要复制已安装的工作目录给他人。</dd>

@@ -34,12 +34,12 @@
   </div>
   <div class="specs" aria-live="polite">
    <article id="windows-panel" data-panel="windows">
-    <h2>Windows x64 已通过异地联测</h2>
-    <p>使用 CPU 即可，无需独显。建议系统盘预留 6 GB，另备解压空间。<br>配对时，浏览器和接单端需使用同一网络出口。</p>
+    <h2>Windows x64 · 受邀联测</h2>
+    <p>无需独显。建议系统盘预留 6 GB，另备解压空间。<br>早期版本完成过两页异地试单，2.2 仍待 Windows 真机验证。</p>
    </article>
    <article id="mac-panel" data-panel="mac" hidden>
-    <h2>Apple 芯片 Mac 已通过本机测试</h2>
-    <p>已验证 CPU 解析和回传，第二台实体 Mac 待测。<br>需在原生终端使用 Python 3.11 或 3.12，向运营预约内网联测。</p>
+    <h2>Apple 芯片 Mac · 桌面端内测</h2>
+    <p>建议 macOS 14 或更高版本，预留 5 GB。应用内含本地模型。<br>仅完成同机验证，跨设备接单需另行联测。</p>
    </article>
    <article id="linux-panel" data-panel="linux" hidden>
     <h2>独立 Linux 服务器待验证</h2>
@@ -53,7 +53,7 @@
  </section>
 
  <section id="billing" aria-labelledby="fee-title">
-  <h2 id="fee-title">每天能赚多少？</h2>
+  <h2 id="fee-title">扣掉电费，每天还剩多少？</h2>
   <p class="lead">用你的实测速度和当地电价试算。<span>内测仅模拟分成，不涉及真实付款。</span></p>
   <div class="calculator">
    <form id="workload" aria-label="收益试算参数" autocomplete="off">
@@ -84,11 +84,12 @@
     <p class="time"><span id="running"></span><span id="idle"></span></p>
    </div>
   </div>
+  <p class="minor"><a class="jump" href="./preview.html#billing">2.2 预览 · 看两笔订单如何对账 <span aria-hidden="true">→</span></a></p>
   <div class="rule-row">
   <details class="rules">
    <summary>试算依据和分成规则</summary>
    <p>每日处理页数取派单页数和设备产能中的较小值。产能按在线分钟数乘实测速度，验收页数按处理页数乘通过率，两项都向下取整。失败或转由平台重做的页不计分成，重试不重复计账。</p>
-   <p>本次 Windows 试单共验收 2 页，每页模拟分成 0.003 元，共 0.006 元。自检、校准和待机不计分成。正式单价、结算周期和订单量尚未确定。</p>
+   <p>早期 Windows 试单共验收 2 页，每页模拟分成 0.003 元，共 0.006 元。自检、校准和待机不计分成。正式单价、结算周期和订单量尚未确定。</p>
    <p>电费按解析和待机的预计时长分别计算。净收益只扣除电费，未计网络、折旧、重试等成本。金额显示到 0.001 元。所有输入均为本机试算，刷新后恢复示例。</p>
   </details>
   <a class="jump" href="#examples">查看联测样例 <span aria-hidden="true">↓</span></a>
@@ -98,7 +99,7 @@
  <section id="steps" aria-label="接入步骤">
   <div data-steps="windows" id="windows-steps">
    <h2>接入 Windows 电脑</h2>
-   <p class="lead">先向邀请人索取专用离线包。<span>无需预装 Python、MinerU 或 Tailscale。</span></p>
+   <p class="lead">以下为早期联测版流程，请先向邀请人确认版本。<span>无需预装 Python、MinerU 或 Tailscale。</span></p>
    <ol>
     <li><h3>获取离线包</h3><p>与邀请人核对校验值，确认一致后完整解压。</p></li>
     <li><h3>登录账号</h3><p>在默认浏览器打开邀请链接，激活供应商账号。</p></li>
@@ -109,12 +110,12 @@
   </div>
   <div data-steps="mac" id="mac-steps" hidden>
    <h2>接入 Mac</h2>
-   <p class="lead">先预约内网联测，接单端使用专用脚本。</p>
+   <p class="lead">向运营单独获取 2.2 内测应用和设备邀请。</p>
    <ol>
     <li><h3>预约联测</h3><p>告知运营你的芯片型号、系统版本和可用时间。</p></li>
-    <li><h3>准备环境</h3><p>获取可信项目和模型，核对版本和校验值。</p></li>
-    <li><h3>本机自检</h3><p>运行 Mac 接单端脚本，选择离线自检。</p></li>
-    <li><h3>配对设备</h3><p>与运营确认内网和站点指纹，再配对并校准。</p></li>
+    <li><h3>打开应用</h3><p>核对来源和校验值，打开「HanDocs 接单」。</p></li>
+    <li><h3>核对邀请</h3><p>选择设备邀请，另行核对运营地址和证书指纹。</p></li>
+    <li><h3>确认接单</h3><p>同意后完成两页自检，等待运营批准，核对排班和底价。</p></li>
    </ol>
    <a class="cta" href="./guide.html#mac">Mac 接入指南 <span aria-hidden="true">→</span></a>
   </div>
@@ -137,12 +138,12 @@
  <section class="support" aria-label="联测帮助">
   <details>
    <summary>还没拿到邀请，怎么下载客户端？</summary>
-   <p>公开站暂不提供通用安装包。Windows 伙伴可以向邀请人索取专用离线包，或在运营开放权限后登录受邀网页下载联网版。遇到系统拦截、证书异常或校验不符时，请停止并联系邀请人。</p>
+   <p>社区接单端仅向受邀设备提供，企业版不能用来接社区订单。Windows 伙伴可以向邀请人索取专用离线包，或在运营开放权限后登录受邀网页下载联网版。遇到系统拦截、证书异常或校验不符时，请停止并联系邀请人。</p>
    <a class="jump" href="./guide.html#troubleshoot">Windows 故障排查 <span aria-hidden="true">→</span></a>
   </details>
   <details>
    <summary>电脑能随时暂停接单吗？</summary>
-   <p>可以。在接单端暂停接单，等待当前页回传后再退出。关闭网页不会停止本机接单端。结束合作时，先在受邀网页撤销设备，再在接单端解除绑定。</p>
+   <p>可以。Mac 内测版取消参与并保存后停止领取新页。「停止并退出」会等待当前页结束并保留授权。结束合作可选「撤回本轮授权」。早期 Windows 版请按原邀请说明暂停和解绑。</p>
    <a class="jump" href="./guide.html#quit">暂停与解绑说明 <span aria-hidden="true">→</span></a>
   </details>
   <details id="examples" class="trial">

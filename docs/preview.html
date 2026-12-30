@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HanDocs 2.2 功能预览 · 分批交付与算力对账</title>
+<meta name="description" content="体验 HanDocs 2.2 怎样把已完成的工程先交给客户，再单独补齐缺页。算力伙伴可以逐单核对有效页和模拟分成。">
+<link rel="icon" href="./brand.svg">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./preview.css">
+<script defer src="./shell.js"></script>
+<script defer src="./preview.js"></script>
+</head>
+<body>
+<header class="site-head" data-page="preview"></header>
+<main class="wrap">
+ <div class="release">HanDocs <strong>2.2</strong>　功能预览</div>
+ <nav class="switch" aria-label="选择演示">
+  <a href="#delivery" aria-current="page">工程交付</a>
+  <a href="#billing">算力对账</a>
+ </nav>
+ <section data-mode="delivery" aria-labelledby="project-title">
+  <h1 id="project-title">哪份先完成，<em>哪份先交。</em></h1>
+  <p class="intro">一批 107 页，分成两个工程。缺页单独补，已经交付的工程不用重做。</p>
+  <div class="sheet" id="batch">
+   <div class="summary"><strong>本批交付清单</strong><span id="batch-count">1 / 2 份可取</span></div>
+   <div class="item">
+    <div class="line"><h2>工程 A</h2><span>64 / 64 页</span><b>可取件</b></div>
+    <div class="pages" data-pages="64" aria-hidden="true"></div>
+   </div>
+   <div class="item">
+    <div class="line"><h2>工程 B</h2><span id="second-count">42 / 43 页</span><b id="second-state">缺 1 页</b></div>
+    <div class="pages" data-pages="43" aria-hidden="true"></div>
+   </div>
+   <div class="result">
+    <div role="status" aria-atomic="true"><strong id="batch-total">先取 64 页</strong><p id="batch-note">第二份暂不打包，等缺页补齐再交付。</p></div>
+    <button class="cta" id="patch" type="button" aria-controls="batch">模拟补齐 1 页</button>
+   </div>
+  </div>
+  <p class="caption">每格代表一页，缺页位置仅作示意。示例沿用同机测试的页数，不上传文件，也不创建订单。</p>
+  <div class="next"><a href="./examples.html">查看交付样例 →</a><a href="./project.html">清点我的文档 →</a></div>
+ </section>
+ <section data-mode="billing" aria-labelledby="bill-title" hidden>
+  <h1 id="bill-title">每一笔分成，<em>都能核对。</em></h1>
+  <p class="intro">按验收有效页计算。对照异议处理前后的两笔账，看看哪笔有调整，哪笔仍待确认。</p>
+  <div class="sheet" id="ledger">
+   <div class="summary"><strong>本机模拟账单</strong><span>每页 ¥0.003</span></div>
+   <div class="item">
+    <div class="line"><h2>订单 A</h2><span>15 个有效页</span><b id="a-amount">¥0.045</b></div>
+    <p id="a-note">待核对 · 15 × ¥0.003</p>
+   </div>
+   <div class="item">
+    <div class="line"><h2>订单 B</h2><span>14 个有效页</span><b>¥0.042</b></div>
+    <p>待核对 · 14 × ¥0.003</p>
+   </div>
+   <div class="result">
+    <div role="status" aria-atomic="true"><strong id="bill-total">合计 ¥0.087</strong><p id="bill-note">29 个有效页，未做调整。</p></div>
+    <button class="cta" id="review" type="button" aria-controls="ledger">查看异议处理结果</button>
+   </div>
+  </div>
+  <p class="caption">独立的 29 页对账示例。重试不重复计账，失败页与转给平台重做的页不计分成。仅模拟，无实际付款。</p>
+  <div class="next"><a href="./partner.html#billing">试算设备收益 →</a><a href="./guide.html#billing">查看分成规则 →</a></div>
+ </section>
+ <aside>2.2 正在内测，尚未开放下载。<a href="./enterprise.html#download">下载企业版 2.1 联网测试版 →</a></aside>
+</main>
+</body>
+</html>
