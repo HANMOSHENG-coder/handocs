@@ -1,0 +1,2 @@
+f84ec43734213c90009b83cad0b5e083a975eb919718aa918a1862d71a81f688  HanDocs-2.2-Online-Mac-arm64.dmg
+6b0c3a57c4a17a1b15da7e13a6384c27dfdf5a17a76b809dc9f0e490e53817be  HanDocs-2.2-Online-Windows-x64.exe

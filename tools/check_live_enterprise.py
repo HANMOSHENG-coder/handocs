@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 SITE = 'https://hanmosheng-coder.github.io/handocs/'
-DOWNLOADS = Path(__file__).resolve().parents[1] / 'docs' / 'downloads' / '2.2.0-preview.1'
+DOWNLOADS = Path(__file__).resolve().parents[1] / 'docs' / 'downloads' / '2.2.0-preview.2'
 SUMS = 'SHA256SUMS.txt'
 LINKS = {
     'HanDocs-2.2-Online-Mac-arm64.dmg': '下载 Mac 版',
@@ -76,22 +76,22 @@ def check(browser, base, local, width, touch):
         expect(loc('.release')).to_contain_text('2.2 联网测试版')
         expect(loc('.site-foot')).not_to_contain_text('1.0.0')
         start = loc('.hero .actions a[href="#download"]')
-        expect(start).to_have_accessible_name('下载企业版 2.2')
+        expect(start).to_have_accessible_name('下载 HanDocs 2.2')
         expect(start).to_be_in_viewport()
         press(start)
         layout('enterprise.html#download')
         expect(loc('#download-title')).to_be_in_viewport()
         expect(loc('#download .lead')).to_contain_text('2.2 联网测试版')
         expect(loc('#download .availability')).to_contain_text('免注册试跑 4 页样例')
-        expect(loc('#download a[download][href*="/2.2.0-preview.1/"]')).to_have_count(len(LINKS))
+        expect(loc('#download a[download][href*="/2.2.0-preview.2/"]')).to_have_count(len(LINKS))
         downloaded = {}
         for name, label in LINKS.items():
-            link = loc(f'#download a[download][href="./downloads/2.2.0-preview.1/{name}"]')
+            link = loc(f'#download a[download][href="./downloads/2.2.0-preview.2/{name}"]')
             expect(link).to_have_accessible_name(label)
             with page.expect_download() as capture:
                 press(link)
             file = capture.value
-            if file.suggested_filename != name or file.url != base + 'downloads/2.2.0-preview.1/' + name:
+            if file.suggested_filename != name or file.url != base + 'downloads/2.2.0-preview.2/' + name:
                 raise AssertionError(f'Unexpected download {file.url} as {file.suggested_filename}')
             downloaded[name] = file.path().read_bytes()
             if not downloaded[name] or downloaded[name] != local[name]:
@@ -108,13 +108,17 @@ def check(browser, base, local, width, touch):
         expect(loc('#prepare')).to_be_visible()
         navigate('partner', '提供算力')
         expect(loc('#billing')).to_be_visible()
+        for osid, suffix in [('windows','.exe'), ('mac','.dmg')]:
+            press(loc(f'[data-os="{osid}"]'))
+            name = next(n for n in LINKS if n.endswith(suffix))
+            expect(loc(f'#{osid}-steps a[download]')).to_have_attribute('href',f'./downloads/{DOWNLOADS.name}/{name}')
         # Load the fragment as a fresh navigation, as if opened from a shared link.
         page.goto(base + 'enterprise.html#download')
         layout('enterprise.html#download')
         expect(loc('#download-title')).to_be_in_viewport()
         press(loc('.availability a[href="#preview"]'))
         layout('enterprise.html#preview')
-        for key in ('start','task','devices'):
+        for key in ('start','task','quality','community','devices'):
             press(loc(f'[data-screen="{key}"]'))
             image = loc(f'#{key} img')
             expect(image).to_be_visible()

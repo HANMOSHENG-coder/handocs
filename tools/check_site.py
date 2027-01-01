@@ -55,7 +55,7 @@ def make_sample(root):
 
 def check_downloads(page, base, *, fetch=False):
     action = page.locator('.hero .actions a[href="#download"]')
-    expect(action).to_have_accessible_name("下载企业版 2.2")
+    expect(action).to_have_accessible_name("下载 HanDocs 2.2")
     expect(action).to_be_in_viewport()
     action.click()
     expect(page).to_have_url(base+"enterprise.html#download")
@@ -67,17 +67,17 @@ def check_downloads(page, base, *, fetch=False):
     expect(platforms.locator('a[download]')).to_have_text(['下载 Mac 版','下载 Windows 版'])
     for step in ('打开 DMG', '双击 EXE'):
         expect(platforms).to_contain_text(step)
-    links = page.locator('#download a[download][href*="/2.2.0-preview.1/"]')
+    links = page.locator('#download a[download][href*="/2.2.0-preview.2/"]')
     expect(links).to_have_count(len(ENTERPRISE_DOWNLOADS))
     for link, name in zip(links.all(), ENTERPRISE_DOWNLOADS):
         expect(link).to_be_visible()
-        expect(link).to_have_attribute('href','./downloads/2.2.0-preview.1/'+name)
+        expect(link).to_have_attribute('href','./downloads/2.2.0-preview.2/'+name)
         if fetch:
             with page.expect_download() as event:
                 link.click()
             assert event.value.suggested_filename == name
             downloaded = event.value.path().read_bytes()
-            assert downloaded and downloaded == (DOCS / 'downloads' / '2.2.0-preview.1' / name).read_bytes()
+            assert downloaded and downloaded == (DOCS / 'downloads' / '2.2.0-preview.2' / name).read_bytes()
 
 
 def verify(browser, base, width, sample, save):
@@ -424,7 +424,7 @@ def verify(browser, base, width, sample, save):
         check_downloads(page,base,fetch=base.startswith('http') and width==390)
         loc('.availability a[href="#preview"]').click()
         expect(loc('#preview-title')).to_be_in_viewport()
-        for screen in ('start','task','devices'):
+        for screen in ('start','task','quality','community','devices'):
             button = loc(f'[data-screen="{screen}"]')
             button.click()
             expect(button).to_have_attribute('aria-pressed','true')

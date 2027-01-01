@@ -4,11 +4,11 @@
 
 HanDocs 用 MinerU 识别 PDF 页面，处理设备调度、结果汇总和原页核对。你可以在公司内网自建私有集群，也可以通过原有的批量解析和算力合作入口了解受邀服务。
 
-## [下载 HanDocs 2.2 企业版](https://hanmosheng-coder.github.io/handocs/enterprise.html#download)
+## [下载 HanDocs 2.2 · 联网测试版第 2 版](https://hanmosheng-coder.github.io/handocs/enterprise.html#download)
 
-**[Mac · Apple 芯片](https://hanmosheng-coder.github.io/handocs/downloads/2.2.0-preview.1/HanDocs-2.2-Online-Mac-arm64.dmg)**　**[Windows · x64](https://hanmosheng-coder.github.io/handocs/downloads/2.2.0-preview.1/HanDocs-2.2-Online-Windows-x64.exe)**　[SHA-256](docs/downloads/2.2.0-preview.1/SHA256SUMS.txt)　[GitHub 备用下载](https://github.com/HANMOSHENG-coder/handocs/releases/tag/v2.2.0-preview.1)
+**[Mac · Apple 芯片](https://hanmosheng-coder.github.io/handocs/downloads/2.2.0-preview.2/HanDocs-2.2-Online-Mac-arm64.dmg)**　**[Windows · x64](https://hanmosheng-coder.github.io/handocs/downloads/2.2.0-preview.2/HanDocs-2.2-Online-Windows-x64.exe)**　[SHA-256](docs/downloads/2.2.0-preview.2/SHA256SUMS.txt)　[GitHub 备用下载](https://github.com/HANMOSHENG-coder/handocs/releases/tag/v2.2.0-preview.2)
 
-联网测试版支持单机解析和内网组队。两端都能创建企业或加入算力组。首次安装需联网访问 GitHub 和 PyPI，建议预留 5 GB 空间。
+同一个应用支持单机解析、内网组队、交付复核和受邀社区接单。两端都能创建企业或加入算力组。首次安装需联网访问 GitHub 和 PyPI，建议预留 5 GB 空间。
 
 1. **安装**　macOS 14+ 打开 DMG，将应用拖入「应用程序」，打开后点「下载并安装」。Windows 10 / 11 x64 需要 VC++ v14 x64，双击 EXE 安装后用快捷方式启动。
 2. **试跑**　首次打开可免注册下载约 414 MiB 模型，试跑 4 页内置样例。已有模型可在创建企业后从本机导入。
@@ -16,9 +16,15 @@ HanDocs 用 MinerU 识别 PDF 页面，处理设备调度、结果汇总和原�
 
 [工作台实拍](https://hanmosheng-coder.github.io/handocs/enterprise.html#preview) · [企业使用指南与内网权限](https://hanmosheng-coder.github.io/handocs/guide.html#enterprise) · [2.1 与 Linux 节点](https://hanmosheng-coder.github.io/handocs/enterprise.html#previous)
 
-默认原始 PDF 留在主机，受邀设备可见分配到的完整页图。若选用内网 MinerU 服务，该服务会收到完整 PDF。请先用非敏感资料试跑。旧版任务保留在 2.1。已有 2.2 内测版请先退出并备份工作区。
+在企业工作台，默认原始 PDF 留在主机，受邀设备可见分配到的完整页图。若选用内网 MinerU 服务，该服务会收到完整 PDF。请先用非敏感资料试跑。旧版任务保留在 2.1。已有 2.2 内测版请先退出并备份工作区。
 
 Mac 已在空白用户目录验证联网安装至首屏，应用未经 Apple 公证。Windows 安装包已检查内容，未签名，尚待真机安装和解析验证。Linux 节点沿用 2.1，请搭配 2.1 主机。
+
+### 第 2 版新增
+
+- **[交付复核](https://hanmosheng-coder.github.io/handocs/guide.html#quality)**　从任务或工程 ZIP 打开结果，选择原始 PDF，按页对照表格、图片和公式。锁定或退出前导出 JSON，之后可用同一版本的包继续复核。
+- **[社区算力](https://hanmosheng-coder.github.io/handocs/guide.html#install)**　从工作台进入，独立登录。Mac 和 Windows 提供受邀接单入口。Mac 可创建临时联测，批准设备并核对订单、模拟账单和异议。Windows 仍待真机验证。
+- 社区联测限获准公开的文档，运营主机接收原件，接单设备可见所分配的完整页图。企业任务不会自动转到社区。全程模拟对账，不发生真实支付。
 
 ## [浏览器演示](https://hanmosheng-coder.github.io/handocs/preview.html)
 

@@ -20,7 +20,7 @@
 <main>
  <section class="intro" aria-labelledby="partner-title">
   <h1 id="partner-title">用<em>闲置设备</em>提供算力</h1>
-  <p class="lead">在本机运行 MinerU，可随时暂停接单。<span>目前仅限邀请联测。</span></p>
+  <p class="lead">打开 HanDocs 2.2 的「社区算力」，<span>凭邀请加入联测。</span></p>
   <div class="devices" role="group" aria-label="选择设备，查看接入条件" id="devices">
    <button type="button" data-os="windows" aria-pressed="true" aria-controls="windows-panel windows-steps">
     <svg viewBox="-100 -78 200 156" aria-hidden="true"><use href="#art-desktop"/></svg>Windows
@@ -35,11 +35,11 @@
   <div class="specs" aria-live="polite">
    <article id="windows-panel" data-panel="windows">
     <h2>Windows x64 · 受邀联测</h2>
-    <p>无需独显。建议系统盘预留 6 GB，另备解压空间。<br>早期版本完成过两页异地试单，社区 2.2 接单端仍待 Windows 真机验证。</p>
+    <p>Windows 10 / 11 · VC++ v14 x64 · 预留 5 GB。<br>无需独显。安装包未签名，接单仍待 Windows 真机验证。</p>
    </article>
    <article id="mac-panel" data-panel="mac" hidden>
-    <h2>Apple 芯片 Mac · 桌面端内测</h2>
-    <p>建议 macOS 14 或更高版本，预留 5 GB。应用内含本地模型。<br>仅完成同机验证，跨设备接单需另行联测。</p>
+    <h2>Apple 芯片 Mac · 可接单或管理联测</h2>
+    <p>macOS 14 或更高版本 · 预留 5 GB。<br>首次需联网准备环境和模型。跨设备接单待实测。</p>
    </article>
    <article id="linux-panel" data-panel="linux" hidden>
     <h2>独立 Linux 服务器待验证</h2>
@@ -47,7 +47,8 @@
    </article>
   </div>
   <div class="actions">
-   <a href="#steps" class="cta">查看接入步骤 <span aria-hidden="true">↓</span></a>
+   <a href="./enterprise.html#download" class="cta">下载 HanDocs 2.2 <span aria-hidden="true">↓</span></a>
+   <a href="#steps" class="cta outline">接入步骤</a>
    <a href="#billing" class="cta outline">试算我的收益 <span aria-hidden="true">↓</span></a>
   </div>
  </section>
@@ -84,7 +85,7 @@
     <p class="time"><span id="running"></span><span id="idle"></span></p>
    </div>
   </div>
-  <p class="minor"><a class="jump" href="./preview.html#billing">2.2 预览 · 看两笔订单如何对账 <span aria-hidden="true">→</span></a></p>
+  <p class="minor"><a class="jump" href="./preview.html#billing">看两笔模拟订单如何对账 <span aria-hidden="true">→</span></a></p>
   <div class="rule-row">
   <details class="rules">
    <summary>试算依据和分成规则</summary>
@@ -99,25 +100,27 @@
  <section id="steps" aria-label="接入步骤">
   <div data-steps="windows" id="windows-steps">
    <h2>接入 Windows 电脑</h2>
-   <p class="lead">以下为早期联测版流程，请先向邀请人确认版本。<span>无需预装 Python、MinerU 或 Tailscale。</span></p>
+   <p class="lead">先安装和准备模型，再向运营索取设备邀请。</p>
    <ol>
-    <li><h3>获取离线包</h3><p>与邀请人核对校验值，确认一致后完整解压。</p></li>
-    <li><h3>登录账号</h3><p>在默认浏览器打开邀请链接，激活供应商账号。</p></li>
-    <li><h3>运行接单端</h3><p>接单端会自动准备环境，在本机完成两页自检。</p></li>
-    <li><h3>绑定设备</h3><p>核对站点、账号和配对码。绑定并校准后等候试单。</p></li>
+    <li><h3>安装应用</h3><p>运行 EXE，按提示安装，用快捷方式启动工作台。</p></li>
+    <li><h3>打开社区算力</h3><p>选择接单身份，设置本机密码，准备 MinerU 模型。</p></li>
+    <li><h3>核对邀请</h3><p>导入社区设备邀请，向运营核对地址和证书指纹。</p></li>
+    <li><h3>确认参与</h3><p>完成校准与审批，确认可用时段和最低单价。按有效页核对模拟账单。</p></li>
    </ol>
-   <a class="cta" href="./guide.html#install">安装与配对指南 <span aria-hidden="true">→</span></a>
+   <a class="cta" href="./downloads/2.2.0-preview.2/HanDocs-2.2-Online-Windows-x64.exe" download>下载 Windows 版 <span aria-hidden="true">↓</span></a>
+   <p class="minor"><a href="./guide.html#install">安装、校准与接单指南 →</a>　<a href="./downloads/2.2.0-preview.2/SHA256SUMS.txt">校验清单</a></p>
   </div>
   <div data-steps="mac" id="mac-steps" hidden>
    <h2>接入 Mac</h2>
-   <p class="lead">向运营单独获取 2.2 内测应用和设备邀请。</p>
+   <p class="lead">先安装和准备模型，再向运营索取设备邀请。</p>
    <ol>
-    <li><h3>预约联测</h3><p>告知运营你的芯片型号、系统版本和可用时间。</p></li>
-    <li><h3>打开应用</h3><p>核对来源和校验值，打开「HanDocs 接单」。</p></li>
-    <li><h3>核对邀请</h3><p>选择设备邀请，另行核对运营地址和证书指纹。</p></li>
-    <li><h3>确认接单</h3><p>同意后完成两页自检，等待运营批准，核对排班和底价。</p></li>
+    <li><h3>安装应用</h3><p>打开 DMG，将应用拖入「应用程序」，按提示安装。</p></li>
+    <li><h3>打开社区算力</h3><p>选择接单身份，设置本机密码，准备 MinerU 模型。</p></li>
+    <li><h3>核对邀请</h3><p>导入社区设备邀请，向运营核对地址和证书指纹。</p></li>
+    <li><h3>确认参与</h3><p>完成校准与审批，确认可用时段和最低单价。按有效页核对模拟账单。</p></li>
    </ol>
-   <a class="cta" href="./guide.html#mac">Mac 接入指南 <span aria-hidden="true">→</span></a>
+   <a class="cta" href="./downloads/2.2.0-preview.2/HanDocs-2.2-Online-Mac-arm64.dmg" download>下载 Mac 版 <span aria-hidden="true">↓</span></a>
+   <p class="minor"><a href="./guide.html#install">安装、校准与接单指南 →</a>　<a href="./downloads/2.2.0-preview.2/SHA256SUMS.txt">校验清单</a></p>
   </div>
   <div data-steps="linux" id="linux-steps" hidden>
    <h2>准备 Linux 服务器联测</h2>
@@ -133,17 +136,17 @@
   <button class="jump" id="copyRequest" type="button">复制联测预约模板</button>
   <p id="copyStatus" role="status" hidden></p>
   <p id="requestText" hidden></p>
-  <p class="minor">补全模板后私发给邀请人。首次联测仅使用公开模拟样本。已收到设备邀请的 Windows 伙伴请查看<a href="./guide.html#remote-worker">远程接单步骤 →</a></p>
+  <p class="minor">补全模板后私发给邀请人。仅联测有权公开的资料。已收到设备邀请请查看<a href="./guide.html#remote-worker">受邀接单步骤 →</a></p>
  </section>
  <section class="support" aria-label="联测帮助">
   <details>
    <summary>还没拿到邀请，怎么下载客户端？</summary>
-   <p>社区接单端仅向受邀设备提供。<a href="./enterprise.html#download">企业版 2.2</a> 用于公司内网，不能用来接社区订单。Windows 伙伴可以向邀请人索取专用离线包，或在运营开放权限后登录受邀网页下载联网版。遇到系统拦截、证书异常或校验不符时，请停止并联系邀请人。</p>
+   <p>可以先<a href="./enterprise.html#download">下载 HanDocs 2.2</a>。企业解析和社区算力共用安装包，身份和权限分开。社区接单仍需运营邀请。请勿将企业设备邀请用于社区。</p>
    <a class="jump" href="./guide.html#troubleshoot">Windows 故障排查 <span aria-hidden="true">→</span></a>
   </details>
   <details>
    <summary>电脑能随时暂停接单吗？</summary>
-   <p>可以。Mac 内测版取消参与并保存后停止领取新页。「停止并退出」会等待当前页结束并保留授权。结束合作可选「撤回本轮授权」。早期 Windows 版请按原邀请说明暂停和解绑。</p>
+   <p>可以。关闭参与后停止领取新页。退出前请检查在途页面、账单和授权状态。试点期间不实际转账。</p>
    <a class="jump" href="./guide.html#quit">暂停与解绑说明 <span aria-hidden="true">→</span></a>
   </details>
   <details id="examples" class="trial">
